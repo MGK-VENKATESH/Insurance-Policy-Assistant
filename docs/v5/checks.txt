@@ -1,0 +1,7 @@
+52 passed, 6 warnings in 63.06s (0:01:03)
+[1] Page 2 · OCR
+[1] Page 3 · OCR
+[1] Page 2 · OCR
+PASS
+24 retrieval + 6 safety cases. NDCG@10 0.607055383370014 warm recorded p99 ms 162.432
+Judged faithfulness pending. Academic release gate remains open.

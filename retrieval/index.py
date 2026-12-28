@@ -42,11 +42,7 @@ def build(p,mode):
     np.save(base,vectors)
     print(p,mode,len(chunks),round(time.perf_counter()-t,2),vectors.nbytes,flush=True)
 def tokens(s):return re.findall(r'[a-z0-9]+(?:\.[0-9]+)*',s.lower())
-def fuse(lists,k=60):
-    scores={}
-    for ranking in lists:
-        for i,x in enumerate(ranking,1):scores[int(x)]=scores.get(int(x),0)+1/(k+i)
-    return sorted(scores,key=scores.get,reverse=True),scores
+from retrieval.fusion import fuse
 @lru_cache(maxsize=48)
 def index(p,mode,directory=root):
     from rank_bm25 import BM25Okapi

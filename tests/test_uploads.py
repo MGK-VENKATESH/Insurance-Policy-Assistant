@@ -9,6 +9,7 @@ def client(tmp_path,monkeypatch):
     from agent import uploads
     path=tmp_path/'local.sqlite'
     monkeypatch.setenv('POLICY_DB',str(path))
+    app.sql('CREATE TABLE pdf_vectors(id TEXT PRIMARY KEY,version TEXT,vectors BLOB)')
     app.sql('CREATE TABLE reactions(turn TEXT PRIMARY KEY,thread TEXT,reason TEXT,note TEXT)')
     app.sql('CREATE TABLE log(kind TEXT,payload TEXT)')
     app.sql('CREATE TABLE dialogue(id TEXT PRIMARY KEY,title TEXT,updated TEXT,body TEXT)')

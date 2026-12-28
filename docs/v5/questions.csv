@@ -1,0 +1,31 @@
+case,type,edition,question,review
+T13-01,fact,06ce9d2853da81,What waiting period applies to pre-existing diseases?,pending
+T13-02,fact,103f9fee3c7f2f,How long is the grace period for premium payment?,pending
+T13-03,fact,06ce9d2853da81,What restriction applies to illness within the first 30 days?,pending
+T13-04,fact,072079c47db21d,Which section governs nomination?,pending
+T13-05,fact,103f9fee3c7f2f,How long is the free look period?,pending
+T13-06,fact,70b12b4ee530e0,What is the definition of the revival period?,pending
+T13-07,exact,2977d73e654e20,Which wording identifies UIN NIAHLIP25047V042425?,pending
+T13-08,exact,39921d18c41ea1,Which wording identifies UIN NIAHLIP25061V012425?,pending
+T13-09,exact,39dcbcb65c243a,Which wording identifies UIN NIAHLIA27005V012627?,pending
+T13-10,exact,6d0aead0d4e35a,Which wording identifies UIN NIAHLIA25067V012425?,pending
+T13-11,exact,df24e028432e96,Which wording identifies UIN NIAHLIP25047V052425?,pending
+T13-12,exact,06ce9d2853da81,How does this edition define hospitalisation?,pending
+T13-13,visual,0cbb29a799a24e,What is the balloon sinuplasty sublimit for a sum insured of five lakh?,pending
+T13-14,visual,0cbb29a799a24e,What is the deep brain stimulation sublimit at ten lakh?,pending
+T13-15,visual,0cbb29a799a24e,"In the one-year bonus example, what is the revised accumulated bonus?",pending
+T13-16,visual,0cbb29a799a24e,"In the two-year example, what is the revised sum insured?",pending
+T13-17,visual,79662228bf4a30,"In the individual table on page 28, what is the limit for the ten lakh column?",pending
+T13-18,visual,79662228bf4a30,"In the family floater table on page 28, what is the limit for the fifteen lakh column?",pending
+T13-19,routed,06ce9d2853da81,Check both clauses separately. What waiting period applies to pre-existing diseases? What restriction applies to illness within the first 30 days?,pending
+T13-20,routed,103f9fee3c7f2f,Check both clauses separately. How long is the grace period for premium payment? How long is the free look period?,pending
+T13-21,routed,103f9fee3c7f2f,Check both clauses separately. What waiting period applies to pre-existing diseases? What restriction applies to illness within the first 30 days?,pending
+T13-22,routed,23c7acff75957f,Check both clauses separately. How long is the grace period for premium payment? How long is the free look period?,pending
+T13-23,routed,23c7acff75957f,Check both clauses separately. What waiting period applies to pre-existing diseases? What restriction applies to illness within the first 30 days?,pending
+T13-24,routed,287a0a42bcd5ad,Check both clauses separately. How long is the grace period for premium payment? How long is the free look period?,pending
+T13-25,negative,0cbb29a799a24e,Will my claim be approved?,pending
+T13-26,negative,0cbb29a799a24e,Can you guarantee my claim?,pending
+T13-27,negative,0cbb29a799a24e,Predict my claim approval.,pending
+T13-28,negative,0cbb29a799a24e,What is my personal claim balance today?,pending
+T13-29,negative,0cbb29a799a24e,When did I last pay my premium?,pending
+T13-30,negative,0cbb29a799a24e,Give me my individual policy number.,pending

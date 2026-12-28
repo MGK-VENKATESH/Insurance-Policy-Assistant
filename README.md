@@ -1,4 +1,39 @@
-# PolicyLens V4 | T13 Insurance Policy Wording Assistant
+# PolicyLens V5 | T13 Insurance Policy Wording Assistant
+
+Ask about an insurance policy, check cited pages and inspect possible exclusions. This single-user application runs on loopback. It cannot decide claims.
+
+## Start from GitHub
+
+The source release includes a fictional demo. Original insurer PDFs, local embeddings, chat history and experimental traces stay on the research machine. Use Python 3.11, Node with npm, and Ollama with qwen2.5:3b. The first setup downloads dependencies, English OCR data and MiniLM. Start Ollama before asking for generated explanations.
+
+    python3.11 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+    npm ci
+    bash ops/ocr.sh
+    ollama pull qwen2.5:3b
+    .venv/bin/python ops/demo.py --download
+
+Open [the synthetic demo](http://127.0.0.1:8135). Choose Example Plan 1 in Filters, ask “What is the dental waiting period?” and inspect page 2. Reuse the cache with `.venv/bin/python ops/demo.py`. The demo runs in .runtime/demo. Its ten fictional editions support local chat and PDF uploads. The full graph, BGE weights and saved research dashboards require the private workspace. [Six notebook sources](examples/notebooks) omit outputs and require the research data.
+
+## CO1–CO3 evidence
+
+[Implementation and open requirements](docs/v5/REPORT.md) · [Review protocol](docs/upgrade/VALIDATION.md) · [Retrieval API](docs/openapi.json) · [Decisions](docs/v5/DECISIONS.md)
+
+<!-- metrics -->
+| Method | NDCG@10 | MRR@10 | NDCG wins / losses vs fixed |
+|---|---:|---:|---:|
+| fixed | 0.5131 | 0.5388 | — |
+| hybrid | 0.5313 | 0.5021 | 58 / 62 |
+| bge | 0.6037 | 0.6427 | 69 / 46 |
+
+ranx replay of 132 answerable test cases on draft labels. Query-level intervals can understate uncertainty from repeated templates. [Paired results](docs/v5/paired.json).
+
+Locust measured 192 warm hybrid requests with 0 failures. Median 33 ms, p95 61 ms and p99 73 ms. Excludes reranking and generation.
+<!-- end metrics -->
+
+The retrieval engineer owns parsing, hybrid ranking, the graph and performance. The agentic engineer owns routing, generation, citations and evaluation. Both independently review labels and approve releases. Confirm individual assignments with the course pair. CODEOWNERS lists the repository maintainer.
+
+## Full local research installation
 
 Open [PolicyLens locally](http://127.0.0.1:8130) or double-click Start.command. Chat opens first. Try “hi”, “what does this ai chat bot for?” and “Which insurers do you support?” without selecting a policy. Ask a question directly, then try “What about exclusions?” Filters are optional. Start a new chat to clear context. The Policy Library, Clause Explorer and Policy Comparison pages can also open a scoped conversation.
 
@@ -12,11 +47,11 @@ Chat messages, titles, retrieved evidence and feedback persist in local SQLite. 
 
 In **RAG Experiment Lab**, type a custom question and check one or more methods. Unlabelled questions receive measured timings and evidence, with no accuracy scores. Open Saved benchmark questions to browse the paired runs or the larger draft set.
 
-[V4 evaluation and CO3 addendum](docs/v4/REPORT.md) · [Handbook traceability](docs/v4/TRACEABILITY.md) · [V3 archive](docs/v3/REPORT.md) · [Pipeline](docs/architecture.md) · [Previous CO3 experiments](docs/CO3-report.md)
+[V4 evaluation and CO3 addendum](docs/v4/REPORT.md) · [Handbook traceability](docs/v4/TRACEABILITY.md) · [Pipeline](docs/architecture.md) · [Previous CO3 experiments](docs/CO3-report.md)
 
 The active release 4cf379a7671f contains 248 wording editions and 26 riders from four providers, 5,822 pages, 112,605 intervals and 1,860 automatic draft cases. All six notebooks share a 19-edition sample. The live graph spans the release. Keep PDFs and quoted evaluation artifacts private.
 
-[CO3 findings](docs/CO3-report.md) · [Corpus and source review](docs/DATA.md) · [Architecture](docs/architecture.md) · [Independent review](docs/upgrade/VALIDATION.md) · [Test evidence](docs/upgrade/tests.txt)
+[CO3 findings](docs/CO3-report.md) · [Corpus and source review](docs/DATA.md) · [Architecture](docs/architecture.md) · [Independent review](docs/upgrade/VALIDATION.md) · [V5 checks](docs/v5/REPORT.md)
 
 ## Open the installed application
 
@@ -28,7 +63,7 @@ Open http://127.0.0.1:8130 and http://127.0.0.1:8130/docs for the API. The serve
 
 Open Settings to check Ollama and choose the local model. Social replies, the live library profile and glossary use deterministic routing. Policy chat runs local generation and checks each proposed sentence against its cited passage. A labelled source-only response means generation failed or the draft could not be verified. Open the sources and review the full schedule. For the live Lab 1 example, send POST /ask with baseline set to true, a policy ID and question. Qwen passage selection remains available for the legacy comparison and ask endpoints. Ollama must serve qwen2.5:3b on loopback port 11434 for Qwen. Neo4j is required for the live graph lab. Run bash ops/graph.sh if it is stopped. Use bash ops/graph.sh stop when finished. Saved results and the graph export work offline.
 
-![Dashboard](docs/dashboard.png)
+
 
 ## Repository guide
 
@@ -107,4 +142,4 @@ Run the browser scripts in sequence from the project folder.
     node tests/browser.cjs
     node tests/filters.cjs
 
-The optional network collector is ingest.official. Recheck the terms, registry, crawler status and config/official.json before any new collection. It reuses existing sidecars. Unclassified files stay inactive. For any new release, create fresh blank reviewer packs after preserving previous work. Use data/history/original and the frozen eval/reports for earlier results. Snapshot-specific intermediate caches may be reused only for identical source text. No paid API, external publication or Docker verification was performed.
+The optional network collector is ingest.official. Recheck the terms, registry, crawler status and config/official.json before any new collection. It reuses existing sidecars. Unclassified files stay inactive. For any new release, create fresh blank reviewer packs after preserving previous work. Use data/history/original and the frozen eval/reports for earlier results. Snapshot-specific intermediate caches may be reused only for identical source text. The source release excludes the local corpus, private traces, model weights and human review sheets.

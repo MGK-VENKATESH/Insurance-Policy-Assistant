@@ -283,7 +283,8 @@ def run(x,ctx,method,cfg=None):
                     if text.count('covered')>1 or text.count('up to')>1:continue
                     if tag=='exclusion' and not re.search(r'excluded|not payable|not (?:be )?covered|shall not|will not|not liable',text):continue
                     if len(u['text'])<480 and not u['text'].endswith(':'):
-                        extra.append(u);break
+                        extra.append(u)
+                        if tag!='exclusion' or sum('exclusion' in e['tags'] for e in extra)>=3:break
         # A single coincidental token (e.g. racing) cannot justify answering
         # a question whose other substantive term is absent from the edition.
         if chosen and coverage and not x.clause and x.pipeline=='validated':
@@ -291,7 +292,10 @@ def run(x,ctx,method,cfg=None):
             needed=focus-generic
             if needed and not needed<=vocabulary()[p]:chosen=None
         if chosen and cfg.get('relevance')=='strict' and focus and not focus.intersection(tokens(chosen['text'])) and not x.clause:chosen=None
-        fallback,support=qualify(chosen,us,resolved)
+        # The baseline only sees units associated with the retrieved windows.
+        limited={i:us[i] for h in hits for i in h['ids'] if i in us} if method=='naive' else us
+        if method=='naive':extra=[u for u in extra if u['id'] in limited]
+        fallback,support=qualify(chosen,limited,resolved)
         stages['sufficiency']+=elapsed(t)
         assessment='missing' if not chosen else 'partial' if coverage and not any('exclusion' in u['tags'] for u in extra) else 'sufficient'
         trace={};citations=[];kind='abstention';response='I couldn’t verify enough relevant evidence for that question. Try a specific clause or benefit.'
@@ -326,6 +330,9 @@ def run(x,ctx,method,cfg=None):
                     response+=' I cannot confirm all applicable exclusions.'
             citations=items
             if trace.get('evidence') and draft:citations=[us[i] for i in trace['evidence']]
+            if coverage:
+                from agent.qualifiers import annotate
+                response=annotate(response,citations,extra)
             chosen=primary
             if any(not verify(p,u,d['pages']) for u in citations):raise ValueError('Invalid citation')
             stages['verification']+=elapsed(t)

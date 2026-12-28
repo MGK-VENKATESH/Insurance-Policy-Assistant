@@ -7,7 +7,7 @@ from agent import generation,ocr
 from agent.assistant import safe,verify,elapsed,scope,stop,tokens
 from agent.dialog import restrictions,normal
 
-parser_lock=threading.Lock()
+parser_lock=ocr.pdf_lock
 MAX=20*1024*1024
 def info(sql,key):
     rows=sql("SELECT name,pages,count,json_extract(content,'$.ocr_pages'),json_extract(content,'$.skipped') FROM user_pdf WHERE id=?",(key,))
@@ -54,6 +54,7 @@ def upgrade(sql,key):
 
 def attach(app,sql):
     sql('CREATE TABLE IF NOT EXISTS user_pdf(id TEXT PRIMARY KEY,name TEXT,pages INTEGER,count INTEGER,original BLOB,content TEXT)')
+    sql('CREATE TABLE IF NOT EXISTS pdf_vectors(id TEXT PRIMARY KEY,version TEXT,vectors BLOB)')
     @app.get('/api/uploads')
     def saved():
         return [info(sql,k) for k, in sql('SELECT id FROM user_pdf ORDER BY rowid DESC')]
@@ -83,6 +84,7 @@ def attach(app,sql):
     def remove(key:str,request:Request):
         if request.headers.get('x-confirm')!='remove-pdf':raise HTTPException(409,'Confirm PDF removal.')
         sql('DELETE FROM user_pdf WHERE id=?',(key,))
+        sql('DELETE FROM pdf_vectors WHERE id=?',(key,))
         return {'removed':True}
 
 noise=set('pdf attached attach uploaded file document doc plan summary summarize summarise give need know details detail information info regarding search find get want read tell check explain all main key please here policies policy group insurance aditya birla about document per say says point points mentioned show look like based according list there included includes provide could would understand highlight booklet page pages'.split())
@@ -130,6 +132,9 @@ def answer(sql,x,prev,ctx,cfg):
         if not terms and not pattern and not overview and not (set(intent)&set(index[j]) or re.search('summary|summari[sz]|overview|about|explain|benefit|cover|pdf|document',q)):continue
         ranked.append((len(hit&terms)*5+len(set(index[j])&set(intent)-stop)+max(0,float(scores[j])),j))
     ranked.sort(key=lambda z:-z[0])
+    from retrieval.private import hybrid
+    ranked,backend=hybrid(sql,key,q,units,ranked,cfg.get('chat_bge',True))
+    ctx['pdf_search']=backend
     pool={u['id']:u for u in units}
     facets=restrictions(pool,terms)
     selected=[units[j] for _,j in ranked[:3]]
@@ -154,6 +159,9 @@ def answer(sql,x,prev,ctx,cfg):
             label='The local model is unavailable.' if kind=='unavailable' else 'I couldn’t verify a summary.'
             response=label+' Here’s the original wording from page '+str(selected[0]['page'])+' [1] — “'+selected[0]['text']+'”'
             if coverage:response+=' Check the exclusions and schedule before relying on this passage.'
+    if coverage and selected:
+        from agent.qualifiers import annotate
+        response=annotate(response,selected,[u for u in selected if 'exclusion' in u['tags']])
     ids=[u['id'] for u in selected]
     d=dict(policy=key,pdf=ctx['pdf'],response=response,citations=selected,verified_ids=ids,primary=ids[0] if ids else None,generation=trace,answer_type=kind,restrictions=facets,ranking=[dict(ids=[units[j]['id']],score=score) for score,j in ranked[:6]])
     return dict(method='pdf',documents=[d],metrics=None,status='answer' if selected else 'insufficient',ms=elapsed(start))

@@ -1,3 +1,9 @@
+# V5 additions
+
+The V5 retrieval contract accepts an explicit edition, language, effective date, version, role and top-k. It returns verified intervals, score, page, optional PDF coordinates, local ACL label and separately identified restriction candidates. PDF coordinates may be null where no exact match is found. The reader and researcher roles share the same single-user local library. User PDF IDs are outside this endpoint.
+
+Uploads use versioned local OCR and topic checks. A content fingerprint controls reuse of private MiniLM vectors in SQLite. RRF combines eligible lexical and dense ranks before optional BGE. Removing an upload removes its vector row. Claim checks remain mandatory. See [decisions](v5/DECISIONS.md).
+
 # PolicyLens V4 request flow
 
 ```mermaid

@@ -125,7 +125,7 @@ async function go(i){
  if([0,7,8,9,10].includes(i))await activityPanel(i)
 }
 $('#menu').onclick=()=>$('aside').classList.toggle('open')
-api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(1)})
+api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='V5 · Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(1)})
 function morePlots(perf,rows,m)
 {
  if(!perf&&data.expanded_results?.length){

@@ -16,5 +16,8 @@ def answer(policy,question,config=None):
     # The historical scorecard measures the earlier extractive generator.
     # The generative baseline never substitutes that score for this invocation.
     trace=doc['generation']
-    return dict(snapshot=d.live.snap,policy=policy,question=question,answer=trace.get('answer') or 'not found',
+    result=dict(snapshot=d.live.snap,policy=policy,question=question,answer=trace.get('answer') or 'not found',
         sources=trace.get('evidence',[]),trace=trace,ranking=[dict(ids=h['ids'],score=h['score']) for h in doc['ranking']],stages=result['stages'],ms=d.elapsed(start))
+    from agent.telemetry import record
+    result['trace_saved']=record(result)
+    return result

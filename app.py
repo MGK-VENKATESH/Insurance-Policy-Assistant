@@ -11,7 +11,7 @@ from retrieval.release_graph import connect,traverse
 from datetime import datetime
 from contextlib import closing
 import sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13')
+app=FastAPI(title='PolicyLens · T13',version='5.0.0')
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -181,3 +181,5 @@ def charts():return FileResponse('node_modules/echarts/dist/echarts.min.js')
 
 from agent.conversations import attach
 attach(app,sql,lock,settings)
+from retrieval import contract
+contract.attach(app,lock)

@@ -1,6 +1,7 @@
 """Offline English OCR using the Tesseract engine bundled with PyMuPDF."""
 from pathlib import Path
-import re,math
+import re,math,threading
+pdf_lock=threading.Lock()
 from fastapi import HTTPException
 
 DATA=Path(__file__).resolve().parents[1]/'.runtime/tessdata'

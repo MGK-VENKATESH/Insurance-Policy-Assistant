@@ -1,0 +1,12 @@
+name: CO3 regression
+on: [push, pull_request]
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m compileall -q agent retrieval ingest eval app.py
+      - run: node --check web/app.js
+      - run: node --check web/chat.js
+      - run: python3 -m unittest discover -s tests -p test_portable.py
+      - run: python3 -m eval.v5.gate

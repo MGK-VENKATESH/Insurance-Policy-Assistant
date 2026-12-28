@@ -1,0 +1,1 @@
+Local OTLP capture 6 ['generation', 'restrictions', 'retrieval', 'sufficiency', 't13-baseline', 'verification']

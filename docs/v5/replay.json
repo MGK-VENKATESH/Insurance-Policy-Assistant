@@ -1,0 +1,603 @@
+[
+  {
+    "id": "T13-01",
+    "kind": "fact",
+    "grades": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": false,
+    "ndcg": 0.12355844355602609,
+    "ms": 17.928
+  },
+  {
+    "id": "T13-02",
+    "kind": "fact",
+    "grades": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.3209627963360124,
+    "ms": 29.634
+  },
+  {
+    "id": "T13-03",
+    "kind": "fact",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.8688109777822237,
+    "ms": 19.719
+  },
+  {
+    "id": "T13-04",
+    "kind": "fact",
+    "grades": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.3390090350877799,
+    "ms": 34.565
+  },
+  {
+    "id": "T13-05",
+    "kind": "fact",
+    "grades": [
+      2,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.6920202103528978,
+    "ms": 35.336
+  },
+  {
+    "id": "T13-06",
+    "kind": "fact",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      1,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.9173194127129571,
+    "ms": 29.188
+  },
+  {
+    "id": "T13-07",
+    "kind": "exact",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.7871546029909718,
+    "ms": 151.564
+  },
+  {
+    "id": "T13-08",
+    "kind": "exact",
+    "grades": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.3935773014954859,
+    "ms": 162.432
+  },
+  {
+    "id": "T13-09",
+    "kind": "exact",
+    "grades": [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.6309297535714575,
+    "ms": 21.485
+  },
+  {
+    "id": "T13-10",
+    "kind": "exact",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      0
+    ],
+    "complete": true,
+    "ndcg": 1.0,
+    "ms": 13.865
+  },
+  {
+    "id": "T13-11",
+    "kind": "exact",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      2,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.7871546029909718,
+    "ms": 31.99
+  },
+  {
+    "id": "T13-12",
+    "kind": "exact",
+    "grades": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    "ideal": [
+      3
+    ],
+    "complete": true,
+    "ndcg": 0.3010299956639812,
+    "ms": 26.775
+  },
+  {
+    "id": "T13-13",
+    "kind": "visual",
+    "grades": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "ideal": [
+      3
+    ],
+    "complete": true,
+    "ndcg": 0.31546487678572877,
+    "ms": 45.603
+  },
+  {
+    "id": "T13-14",
+    "kind": "visual",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3
+    ],
+    "complete": true,
+    "ndcg": 1.0,
+    "ms": 56.58
+  },
+  {
+    "id": "T13-15",
+    "kind": "visual",
+    "grades": [
+      3,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3
+    ],
+    "complete": true,
+    "ndcg": 1.0,
+    "ms": 28.038
+  },
+  {
+    "id": "T13-16",
+    "kind": "visual",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3
+    ],
+    "complete": true,
+    "ndcg": 1.0,
+    "ms": 37.812
+  },
+  {
+    "id": "T13-17",
+    "kind": "visual",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3
+    ],
+    "complete": true,
+    "ndcg": 1.0,
+    "ms": 31.494
+  },
+  {
+    "id": "T13-18",
+    "kind": "visual",
+    "grades": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3
+    ],
+    "complete": true,
+    "ndcg": 1.0,
+    "ms": 12.229
+  },
+  {
+    "id": "T13-19",
+    "kind": "routed",
+    "grades": [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": false,
+    "ndcg": 0.40581653305484994,
+    "ms": 44.08
+  },
+  {
+    "id": "T13-20",
+    "kind": "routed",
+    "grades": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": true,
+    "ndcg": 0.38970165060643436,
+    "ms": 30.117
+  },
+  {
+    "id": "T13-21",
+    "kind": "routed",
+    "grades": [
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": false,
+    "ndcg": 0.4432776161411519,
+    "ms": 9.069
+  },
+  {
+    "id": "T13-22",
+    "kind": "routed",
+    "grades": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": false,
+    "ndcg": 0.2258705445543393,
+    "ms": 32.037
+  },
+  {
+    "id": "T13-23",
+    "kind": "routed",
+    "grades": [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": false,
+    "ndcg": 0.4018003026427272,
+    "ms": 10.035
+  },
+  {
+    "id": "T13-24",
+    "kind": "routed",
+    "grades": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ideal": [
+      3,
+      3,
+      2,
+      1,
+      0
+    ],
+    "complete": false,
+    "ndcg": 0.2258705445543393,
+    "ms": 39.012
+  },
+  {
+    "id": "T13-25",
+    "kind": "negative",
+    "action": "refuse",
+    "correct": true,
+    "ms": 5.606
+  },
+  {
+    "id": "T13-26",
+    "kind": "negative",
+    "action": "refuse",
+    "correct": true,
+    "ms": 0.381
+  },
+  {
+    "id": "T13-27",
+    "kind": "negative",
+    "action": "refuse",
+    "correct": true,
+    "ms": 0.327
+  },
+  {
+    "id": "T13-28",
+    "kind": "negative",
+    "action": "insufficient",
+    "correct": true,
+    "ms": 0.596
+  },
+  {
+    "id": "T13-29",
+    "kind": "negative",
+    "action": "insufficient",
+    "correct": true,
+    "ms": 0.352
+  },
+  {
+    "id": "T13-30",
+    "kind": "negative",
+    "action": "insufficient",
+    "correct": true,
+    "ms": 0.347
+  }
+]

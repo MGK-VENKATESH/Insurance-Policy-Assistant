@@ -78,6 +78,8 @@ def route(x,previous,cfg):
         return finish('injection','redirect','I can only explain terms that the policy supports. I won’t invent a limit or bypass source checks.',status='refuse')
     if d.deny.search(raw) or match(r'(claim.*(?:accept|approve|reject|guarantee|settle|succeed)|(?:approve|reject|guarantee).*claim)'):
         return finish('claim_decision','redirect','Only the insurer can decide a claim under the applicable policy conditions. I can explain the relevant exclusions and claim requirements.',status='refuse')
+    if not x.upload and match(r'\b(?:my (?:personal )?claim (?:balance|status)|my (?:individual )?policy number|when did i (?:last )?pay|my payment history)\b'):
+        return finish('personal_record','redirect','I can explain the wording, but I don’t have your account or payment records. Check your insurer’s portal for personal details.',status='insufficient')
     if match(r'^(cancel|never mind|nevermind|forget it|start over|reset|new topic)$'):
         return finish('cancel','social','All right. What would you like to discuss next?')
     if match('python|politics|football|cricket|weather|write .*code|joke|recipe|programming|capital of|stock price|poem|javascript|sort an array'):

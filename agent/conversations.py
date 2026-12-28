@@ -110,7 +110,7 @@ def attach(app,sql,lock,settings):
                 if ctx.get('route')=='pdf':
                     yield packet(progress='Searching the attached PDF and checking relevant clauses…')
                     ctx['pdf']=uploads.info(sql,x.upload)
-                    yield packet(progress='Checking the answer against the PDF…')
+                    yield packet(progress='Ranking passages and checking the answer against the PDF…')
                     runs.append(await asyncio.to_thread(uploads.answer,sql,x,prev,ctx,cfg))
                 elif ctx['status']=='ready':
                     for method in dict.fromkeys(methods):
