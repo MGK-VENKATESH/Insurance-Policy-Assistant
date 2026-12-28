@@ -1,0 +1,13 @@
+mode,frequency,severity,effort,priority,trace,stage,fix,status,hybrid_remaining
+Missing exception,11,5,2,27.5,fixed.jsonl#Q006,ranking,Fetch restrictions independently,review,8
+Code mismatch,6,4,1,24.0,fixed.jsonl#Q008,ranking,Boost exact clause and code,review,0
+Partial span,12,4,2,24.0,fixed.jsonl#Q018,assembly,Reassemble source span at page offset,review,5
+Incomplete multi-hop,19,5,3,31.67,fixed.jsonl#Q011,assembly,Retrieve each required clause,review,19
+semantic evidence omitted,19,4,2,38.0,fixed.jsonl#Q001,ranking,Expand insurance synonyms,review,16
+definition evidence omitted,13,4,2,26.0,fixed.jsonl#Q002,ranking,Filter by definition headings,review,1
+limit evidence omitted,3,4,2,6.0,fixed.jsonl#Q063,assembly,Keep unit with cap,review,0
+waiting evidence omitted,9,4,2,18.0,fixed.jsonl#Q006,ranking,Attach waiting period to benefit,review,9
+coverage evidence omitted,2,4,2,4.0,fixed.jsonl#Q093,ranking,Retrieve exclusion sub-items,review,0
+fact evidence omitted,2,4,2,4.0,fixed.jsonl#Q066,assembly,Match numeric tokens,review,0
+Lost after retrieval,45,5,3,75.0,fixed.jsonl#Q004,assembly,Verify evidence after selection,review,31
+No gold in context,25,5,2,62.5,fixed.jsonl#Q001,ranking,Test hybrid candidates,review,11

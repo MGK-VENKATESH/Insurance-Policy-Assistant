@@ -1,0 +1,110 @@
+# PolicyLens V4 | T13 Insurance Policy Wording Assistant
+
+Open [PolicyLens locally](http://127.0.0.1:8130) or double-click Start.command. Chat opens first. Try “hi”, “what does this ai chat bot for?” and “Which insurers do you support?” without selecting a policy. Ask a question directly, then try “What about exclusions?” Filters are optional. Start a new chat to clear context. The Policy Library, Clause Explorer and Policy Comparison pages can also open a scoped conversation.
+
+### Ask about your own PDF
+
+Choose **Attach PDF**, pick an unlocked PDF (up to 20 MB and 400 pages), then ask a question. While the filename is visible, policy searches stay within that PDF. Expand the page references to read the supporting text. Use **Detach** to return to the verified library, or **My PDFs** to reopen or remove a file. English scans are read automatically on this device. OCR markers identify scanned passages. On a new installation, run `bash ops/ocr.sh` once to fetch and verify the English data. [OCR validation and T13 review](docs/ocr/CO1-CO3.md). Check the original for tables, missing pages and exceptions.
+
+Uploads are stored immediately in the local SQLite database, including in temporary chat mode. Use redacted copies. Removing a PDF deletes the saved file and its index from the collection. Saved chat excerpts remain until the corresponding chats are deleted. [Implementation and validation](docs/pdf-chat/README.md).
+
+Chat messages, titles, retrieved evidence and feedback persist in local SQLite. Avoid personal and medical information. Use History to rename, continue or delete a chat. Deletion removes the active conversation and its feedback. This local research app has no multi-user authentication. Keep the service bound to loopback.
+
+In **RAG Experiment Lab**, type a custom question and check one or more methods. Unlabelled questions receive measured timings and evidence, with no accuracy scores. Open Saved benchmark questions to browse the paired runs or the larger draft set.
+
+[V4 evaluation and CO3 addendum](docs/v4/REPORT.md) · [Handbook traceability](docs/v4/TRACEABILITY.md) · [V3 archive](docs/v3/REPORT.md) · [Pipeline](docs/architecture.md) · [Previous CO3 experiments](docs/CO3-report.md)
+
+The active release 4cf379a7671f contains 248 wording editions and 26 riders from four providers, 5,822 pages, 112,605 intervals and 1,860 automatic draft cases. All six notebooks share a 19-edition sample. The live graph spans the release. Keep PDFs and quoted evaluation artifacts private.
+
+[CO3 findings](docs/CO3-report.md) · [Corpus and source review](docs/DATA.md) · [Architecture](docs/architecture.md) · [Independent review](docs/upgrade/VALIDATION.md) · [Test evidence](docs/upgrade/tests.txt)
+
+## Open the installed application
+
+From this folder in Terminal, run the command below if the app is stopped. You can also double-click Start.command.
+
+    .venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log
+
+Open http://127.0.0.1:8130 and http://127.0.0.1:8130/docs for the API. The server reads existing indexes. Select a specific edition in AI Assistant and try “What are the ambulance charges?” Expand restrictions and click a page reference. Use the library for the issuer URL. History omits arbitrary query text. Avoid entering personal data.
+
+Open Settings to check Ollama and choose the local model. Social replies, the live library profile and glossary use deterministic routing. Policy chat runs local generation and checks each proposed sentence against its cited passage. A labelled source-only response means generation failed or the draft could not be verified. Open the sources and review the full schedule. For the live Lab 1 example, send POST /ask with baseline set to true, a policy ID and question. Qwen passage selection remains available for the legacy comparison and ask endpoints. Ollama must serve qwen2.5:3b on loopback port 11434 for Qwen. Neo4j is required for the live graph lab. Run bash ops/graph.sh if it is stopped. Use bash ops/graph.sh stop when finished. Saved results and the graph export work offline.
+
+![Dashboard](docs/dashboard.png)
+
+## Repository guide
+
+| Folder | Contents |
+|---|---|
+| data | Local original PDFs, manifest, processed pages, indexes, graph caches and SQLite |
+| ingest, retrieval, agent | Collection, extraction, version selection, search and verified quotes |
+| config | Baseline, validation selection, model checksums and source lists |
+| notebooks | Six executed labs with inline results |
+| eval | Review cases, grades, triples, regression and benchmark modules |
+| eval/v2/reports | CSV, JSON and query traces. Each JSONL line is a case. |
+| web, app.py | Browser application, ECharts and FastAPI |
+| tests, ops | Pytest, Playwright, local services, models and load generation |
+| docs | Charter, DATA, profiling, decisions, failure catalogue, OpenAPI, test evidence and CO3 report |
+
+## Original lab scorecard
+
+Test set of seven policies. Automatic evidence labels await human review. Complete and exclusion recall refer to source ID inclusion. Timings are from paired experiments, separate from the API load test.
+
+| Method | NDCG@10 | MRR@10 | Context recall | Complete | Exclusion recall | Median ms |
+|---|---:|---:|---:|---:|---:|---:|
+| fixed | 0.512 | 0.512 | 0.774 | 0.381 | 0.314 | 40.674 |
+| overlap | 0.525 | 0.532 | 0.756 | 0.488 | 0.371 | 31.840 |
+| dense | 0.543 | 0.584 | 0.720 | 0.607 | 0.600 | 4.327 |
+| bm25 | 0.496 | 0.455 | 0.619 | 0.512 | 0.600 | 2.234 |
+| hybrid | 0.582 | 0.628 | 0.750 | 0.548 | 0.600 | 26.571 |
+| bge5 | 0.626 | 0.722 | 0.750 | 0.667 | 0.600 | 620.338 |
+| bge3 | 0.635 | 0.714 | 0.744 | 0.667 | 0.600 | 620.311 |
+| bge | 0.635 | 0.714 | 0.821 | 0.667 | 0.600 | 620.335 |
+| graph | 0.625 | 0.679 | 0.833 | 0.655 | 0.600 | 622.436 |
+
+## Environment setup
+
+Use macOS arm64 with Python 3.11, Node and npm, Java 21, Ollama, curl and Chrome. Dependency lock files reflect the tested Mac. Docker configuration is supplied for the core app with local mounts and has not been tested. The git repository excludes local data, service binaries, model files, supplied briefs and environments. Keep this folder to retain all offline material.
+
+    python3.11 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -U pip
+    python -m pip install -r requirements.lock
+    npm ci --ignore-scripts
+    python -m ipykernel install --prefix="$PWD/.venv" --name python3
+    mkdir -p .runtime
+    bash ops/models.sh
+    bash ops/graph.sh
+    ollama pull qwen2.5:3b
+
+Start Ollama separately if needed. Check the model identifier with ollama list. The original tag resolved to 357c53fb659c. MiniLM uses revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41. BGE files are checked against config/bge.sha256. The LlamaIndex tokenizer may need network access on its first run.
+
+## Reproduce on this machine
+
+The original data, local source sidecars, cached models and history under data/ are required. The source tree by itself cannot reproduce the licensed corpus. Start Neo4j before graph extraction. Use a maintenance window and keep a separate copy of evaluation outputs and annotations before refreshing. A running service pins its startup snapshot. Restart it after rebuilding. Do not run historical corpus commands against the live directory.
+
+    source .venv/bin/activate
+    python -m ingest.audit
+    python -m ingest.upgrade
+    python -m retrieval.release_graph
+    python -m eval.prepare
+    python -m eval.benchmark
+    python -m eval.diagnostics
+    MPLBACKEND=Agg python -m eval.notebooks 1 2 3 4 5 6
+
+To rerun service checks, start the server on port 8130 in another terminal with Hybrid and quotations selected.
+
+    python -m eval.live_check
+    python -m ops.load
+    python -m eval.release_report
+    python -m pytest -q
+    
+For browser checks start an isolated server in a second terminal. Never use your personal conversation database for these checks.
+
+    POLICY_DB=v3-browser.sqlite .venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8131 --no-access-log
+
+Run the browser scripts in sequence from the project folder.
+
+    node tests/chat.cjs
+    node tests/browser.cjs
+    node tests/filters.cjs
+
+The optional network collector is ingest.official. Recheck the terms, registry, crawler status and config/official.json before any new collection. It reuses existing sidecars. Unclassified files stay inactive. For any new release, create fresh blank reviewer packs after preserving previous work. Use data/history/original and the frozen eval/reports for earlier results. Snapshot-specific intermediate caches may be reused only for identical source text. No paid API, external publication or Docker verification was performed.

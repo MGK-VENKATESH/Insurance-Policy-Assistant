@@ -1,0 +1,9 @@
+# V3 technical audit before implementation
+
+Section 2 and T13 of the original RAGS handbook were reviewed, including the milestone calendar and Steps 1–14. T13 assigns visual RAG. The existing GraphRAG labs do not satisfy that later requirement.
+
+The browser sends every message to POST /api/converse. agent/conversations.py passed the last stored context to dialog.resolve. This was a policy resolver without a conversational gate. Unknown inputs defaulted to wording, and no remaining keywords caused expansion to coverage benefits. For “hi” the local reproduction produced “hi coverage benefits benefits payable sum insured”, selected 18e02cc5a4ca0a and 287a0a42bcd5ad by vocabulary and size, and returned unrelated accident and sum-insured wording. Both candidates entered the stored context. The next chatbot purpose question then hit the multiple-policy clarification branch. This is routing and state corruption before generation. RRF orders results even when none is relevant.
+
+BM25 and normalized MiniLM-L6-v2 vectors retrieve evidence. RRF merges ranks and the local BGE cross-encoder optionally reorders them. Tag-based restrictions and intervals augment context. Entity matching, rewriting and topic selection were deterministic. The active Neo4j graph uses typed lexical mentions. Earlier graph experiments used Qwen. Neither retrieval nor reranking generates language. explain, qualify and plain rendered fragments or rules. The legacy assistant used Qwen2.5 3B only for a passage index. Lab 1 and eval/benchmark.score selected up to three spans without generative inference. ID and offset verification checked source fidelity, not entailment. The Step 2 generator was missing.
+
+Plan in order: preserve V3 and reproduce the incidents, test local generation, introduce a pre-retrieval router, separate candidates and confirmations, verify evidence and generated sentences, integrate chat and research pages, evaluate and document residual risks.

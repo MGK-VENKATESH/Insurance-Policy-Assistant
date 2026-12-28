@@ -1,0 +1,127 @@
+{
+  "snapshot": "4cf379a7671f",
+  "reference": "Native PDF text, machine reference only",
+  "total": {
+    "chars": 30634,
+    "edits": 2426,
+    "numbers": 138,
+    "matched": 130,
+    "recognized": 139,
+    "seconds": 10.205000000000002,
+    "cer": 0.07919305347000065,
+    "numeric_recall": 0.9420289855072463,
+    "numeric_precision": 0.935251798561151
+  },
+  "rows": [
+    {
+      "policy": "01cd5ec4257e2d",
+      "insurer": "lic",
+      "page": 1,
+      "chars": 1914,
+      "edits": 157,
+      "numbers": 11,
+      "matched": 11,
+      "recognized": 11,
+      "seconds": 0.625
+    },
+    {
+      "policy": "0318296c19b889",
+      "insurer": "lic",
+      "page": 1,
+      "chars": 2557,
+      "edits": 118,
+      "numbers": 11,
+      "matched": 11,
+      "recognized": 11,
+      "seconds": 0.896
+    },
+    {
+      "policy": "033ae5d9984775",
+      "insurer": "lic",
+      "page": 1,
+      "chars": 2258,
+      "edits": 4,
+      "numbers": 7,
+      "matched": 7,
+      "recognized": 7,
+      "seconds": 0.78
+    },
+    {
+      "policy": "0269e69ee82648",
+      "insurer": "nia",
+      "page": 2,
+      "chars": 2696,
+      "edits": 29,
+      "numbers": 14,
+      "matched": 13,
+      "recognized": 15,
+      "seconds": 0.871
+    },
+    {
+      "policy": "06ce9d2853da81",
+      "insurer": "nia",
+      "page": 1,
+      "chars": 2902,
+      "edits": 1,
+      "numbers": 15,
+      "matched": 15,
+      "recognized": 15,
+      "seconds": 1.031
+    },
+    {
+      "policy": "0707eaac3d071e",
+      "insurer": "nia",
+      "page": 1,
+      "chars": 2325,
+      "edits": 20,
+      "numbers": 14,
+      "matched": 14,
+      "recognized": 17,
+      "seconds": 0.843
+    },
+    {
+      "policy": "20f75be1fc98a1",
+      "insurer": "ergo",
+      "page": 1,
+      "chars": 4427,
+      "edits": 659,
+      "numbers": 11,
+      "matched": 10,
+      "recognized": 11,
+      "seconds": 1.285
+    },
+    {
+      "policy": "26b795aa05f8fc",
+      "insurer": "ergo",
+      "page": 1,
+      "chars": 4411,
+      "edits": 458,
+      "numbers": 14,
+      "matched": 11,
+      "recognized": 11,
+      "seconds": 1.378
+    },
+    {
+      "policy": "2c0749c98f92e0",
+      "insurer": "ergo",
+      "page": 1,
+      "chars": 4508,
+      "edits": 855,
+      "numbers": 17,
+      "matched": 14,
+      "recognized": 17,
+      "seconds": 1.379
+    },
+    {
+      "policy": "0cbb29a799a24e",
+      "insurer": "star",
+      "page": 2,
+      "chars": 2636,
+      "edits": 125,
+      "numbers": 24,
+      "matched": 24,
+      "recognized": 24,
+      "seconds": 1.117
+    }
+  ]
+}

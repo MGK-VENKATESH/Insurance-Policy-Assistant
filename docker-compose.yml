@@ -1,0 +1,8 @@
+services:
+  dashboard:
+    build: .
+    ports: ["127.0.0.1:8130:8130"]
+    volumes:
+      - ./data:/project/data
+      - ./.runtime/bge:/project/.runtime/bge:ro
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface:ro

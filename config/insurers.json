@@ -1,0 +1,436 @@
+[
+  {
+    "id": "hdfclife",
+    "name": "HDFC Life Insurance Company Limited",
+    "aliases": [
+      "HDFC Life"
+    ],
+    "sector": "life",
+    "domain": "hdfclife.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.hdfclife.com/terms-and-conditions?source=M_DB"
+  },
+  {
+    "id": "sbilife",
+    "name": "SBI Life Insurance Company Limited",
+    "aliases": [
+      "SBI Life"
+    ],
+    "sector": "life",
+    "domain": "sbilife.co.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "icicilife",
+    "name": "ICICI Life Insurance Limited",
+    "aliases": [
+      "ICICI Prudential Life"
+    ],
+    "sector": "life",
+    "domain": "iciciprulife.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "axismax",
+    "name": "Axis Max Life Insurance Limited",
+    "aliases": [
+      "Max Life"
+    ],
+    "sector": "life",
+    "domain": "axismaxlife.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "tataaia",
+    "name": "Tata AIA Life Insurance Company Limited",
+    "aliases": [
+      "Tata AIA"
+    ],
+    "sector": "life",
+    "domain": "tataaia.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://servicesplatform.tataaia.com/azureblob/policy-servicing/3387838a-2585-4341-be16-bed75552b7b5/PolicyDocument_C244937133_20261102135753597.pdf?se=2026-11-03T17%3A44%3A42Z&sig=6hGYVE8wmHbn%2FaPlZs8ZWBNBZIC34TfRz%2BkjX%2Bt2wyg%3D&sp=r&sr=b&st=2026-11-02T13%3A57%3A02Z&sv=2025-01-05#page=25"
+  },
+  {
+    "id": "bajajlife",
+    "name": "Bajaj Life Insurance Limited",
+    "aliases": [
+      "Bajaj Allianz Life"
+    ],
+    "sector": "life",
+    "domain": "bajajlifeinsurance.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "kotaklife",
+    "name": "Kotak Mahindra Life Insurance Company Limited",
+    "aliases": [
+      "Kotak Life"
+    ],
+    "sector": "life",
+    "domain": "kotaklife.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "pnbmetlife",
+    "name": "PNB MetLife India Insurance Company Limited",
+    "aliases": [
+      "PNB MetLife"
+    ],
+    "sector": "life",
+    "domain": "pnbmetlife.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.pnbmetlife.com/content/dam/pnb-metlife/docs/withdrawn-insurance-plans/117L059V01-Met%20Pension%20Plus_tcm47-69934.pdf#page=34"
+  },
+  {
+    "id": "canara",
+    "name": "Canara HSBC Life Insurance Company Limited",
+    "aliases": [
+      "Canara HSBC Life"
+    ],
+    "sector": "life",
+    "domain": "canarahsbclife.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "national",
+    "name": "National Insurance Company Limited",
+    "aliases": [
+      "National Insurance"
+    ],
+    "sector": "general",
+    "domain": "nationalinsurance.nic.co.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "oriental",
+    "name": "The Oriental Insurance Company Limited",
+    "aliases": [
+      "Oriental Insurance"
+    ],
+    "sector": "general",
+    "domain": "orientalinsurance.org.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": null
+  },
+  {
+    "id": "uiic",
+    "name": "United India Insurance Company Limited",
+    "aliases": [
+      "United India"
+    ],
+    "sector": "general",
+    "domain": "uiic.co.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://uiic.co.in/web/sites/default/files/Policy-Document/UVGR_prospectus.pdf#page=13"
+  },
+  {
+    "id": "lombard",
+    "name": "ICICI Lombard General Insurance Company Limited",
+    "aliases": [
+      "ICICI Lombard"
+    ],
+    "sector": "general",
+    "domain": "icicilombard.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.icicilombard.com/docs/default-source/default-document-library/prospectus_complete_home_protect8c0007ff45fd68ff8a0df0055fa7b85c.pdf#page=11"
+  },
+  {
+    "id": "ergo",
+    "name": "HDFC ERGO General Insurance Company Limited",
+    "aliases": [
+      "HDFC ERGO"
+    ],
+    "sector": "general",
+    "domain": "hdfcergo.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": "https://customer-portal.hdfcergo.com/terms-conditions",
+    "decision": "private non-commercial local downloads only, no redistribution",
+    "lead": "https://communicationhost.hdfcergo.com/terms-conditions/terms"
+  },
+  {
+    "id": "tataaig",
+    "name": "Tata AIG General Insurance Company Limited",
+    "aliases": [
+      "Tata AIG"
+    ],
+    "sector": "general",
+    "domain": "tataaig.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.tataaig.com/s3/home_protect_policy_prospectus_d6c1f2afff.pdf#page=9"
+  },
+  {
+    "id": "bajajgeneral",
+    "name": "Bajaj General Insurance Limited",
+    "aliases": [
+      "Bajaj Allianz General"
+    ],
+    "sector": "general",
+    "domain": "bajajgeneralinsurance.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.bajajgeneralinsurance.com/telugu/download-documents/individual-cyber-safe-insurance/Individual-Cyber-Safe-Policy-Wording.pdf#page=8"
+  },
+  {
+    "id": "indusind",
+    "name": "IndusInd General Insurance Company Limited",
+    "aliases": [
+      "Reliance General"
+    ],
+    "sector": "general",
+    "domain": "indusindinsurance.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.indusindinsurance.com/travel-insurance/morocco-travel-insurance"
+  },
+  {
+    "id": "royal",
+    "name": "Royal Sundaram General Insurance Company Limited",
+    "aliases": [
+      "Royal Sundaram"
+    ],
+    "sector": "general",
+    "domain": "royalsundaram.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://my.royalsundaram.in/home-insurance/pdf/Home%20Building%20and%20contents%20Insurance.pdf#page=11"
+  },
+  {
+    "id": "acko",
+    "name": "ACKO General Insurance Limited",
+    "aliases": [
+      "ACKO"
+    ],
+    "sector": "general",
+    "domain": "acko.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "no automated extraction",
+    "lead": "https://www.acko.com/terms-and-conditions/"
+  },
+  {
+    "id": "digit",
+    "name": "Go Digit General Insurance Limited",
+    "aliases": [
+      "Go Digit"
+    ],
+    "sector": "general",
+    "domain": "godigit.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "no automated extraction",
+    "lead": "https://www.godigit.com/privacy-policy/app"
+  },
+  {
+    "id": "sbigeneral",
+    "name": "SBI General Insurance Company Limited",
+    "aliases": [
+      "SBI General"
+    ],
+    "sector": "general",
+    "domain": "sbigeneral.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://content.sbigeneral.in/uploads/81c2fbea97874b82b3ac31a07f5b643e.pdf#page=2"
+  },
+  {
+    "id": "zurich",
+    "name": "Zurich Kotak General Insurance Company (India) Limited",
+    "aliases": [
+      "Kotak Mahindra General"
+    ],
+    "sector": "general",
+    "domain": "zurichkotak.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://cms.zurichkotak.com/uploads/Cyber_Secure_Policy_Wordings_4d9db36a5d.pdf#page=3"
+  },
+  {
+    "id": "star",
+    "name": "Star Health and Allied Insurance Company Limited",
+    "aliases": [
+      "Star Health"
+    ],
+    "sector": "standalone health",
+    "domain": "starhealth.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": "https://www.starhealth.in/terms-of-usage/",
+    "decision": "private non-commercial local downloads only, no redistribution",
+    "lead": "https://www.starhealth.in/terms-of-usage/"
+  },
+  {
+    "id": "care",
+    "name": "Care Health Insurance Limited",
+    "aliases": [
+      "Religare Health"
+    ],
+    "sector": "standalone health",
+    "domain": "careinsurance.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.careinsurance.com/disclaimer.html"
+  },
+  {
+    "id": "niva",
+    "name": "Niva Bupa Health Insurance Company Limited",
+    "aliases": [
+      "Max Bupa"
+    ],
+    "sector": "standalone health",
+    "domain": "nivabupa.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.nivabupa.com/content/dam/nivabupa/PDF/health-premia/Health%20premia%20-Policy%20wordings.pdf#page=73"
+  },
+  {
+    "id": "abhi",
+    "name": "Aditya Birla Health Insurance Co. Limited",
+    "aliases": [
+      "Aditya Birla Health"
+    ],
+    "sector": "standalone health",
+    "domain": "adityabirlahealthinsurance.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.adityabirlahealthinsurance.com/term-conditions?fromApp=1"
+  },
+  {
+    "id": "cigna",
+    "name": "ManipalCigna Health Insurance Company Limited",
+    "aliases": [
+      "ManipalCigna"
+    ],
+    "sector": "standalone health",
+    "domain": "manipalcigna.com",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.manipalcigna.com/answers/average-health-insurance-cost-for-a-family-of-four-in-india"
+  },
+  {
+    "id": "narayana",
+    "name": "Narayana Health Insurance Limited",
+    "aliases": [
+      "Narayana Health"
+    ],
+    "sector": "standalone health",
+    "domain": "narayanahealth.insurance",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.narayanahealth.insurance/wp-content/uploads/2024/06/Terms-of-Use.pdf#page=1"
+  },
+  {
+    "id": "galaxy",
+    "name": "Galaxy Health Insurance Company Limited",
+    "aliases": [
+      "Galaxy Health"
+    ],
+    "sector": "standalone health",
+    "domain": "galaxyhealth.com",
+    "verification": "https://www.galaxyhealth.com/contact-us",
+    "status": "issuer states IRDAI 167",
+    "terms": null,
+    "decision": "not cleared for collection",
+    "lead": "https://www.galaxyhealth.com/terms-and-conditions"
+  },
+  {
+    "id": "lic",
+    "name": "Life Insurance Corporation of India",
+    "aliases": [
+      "LIC"
+    ],
+    "sector": "life",
+    "domain": "licindia.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": "https://www.licindia.in/web/guest/copyright-policy",
+    "decision": "existing attributed local corpus",
+    "lead": null
+  },
+  {
+    "id": "nia",
+    "name": "The New India Assurance Company Limited",
+    "aliases": [
+      "New India Assurance"
+    ],
+    "sector": "general",
+    "domain": "newindia.co.in",
+    "verification": "https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount",
+    "status": "IRDAI insurer directory listing, licence status not independently certified",
+    "terms": "https://wwwtr.newindia.co.in/terms-and-conditions",
+    "decision": "existing attributed local corpus",
+    "lead": null
+  }
+]
