@@ -77,3 +77,12 @@ nav details button{padding:8px 10px}
 .composer [hidden]{display:none!important}
 .composer .row{gap:4px}
 @media(max-width:540px){.composer button{padding:8px 6px;font-size:12px}.composer{padding:9px}.pdfActions{gap:3px}.helper{font-size:11px}}
+
+.filters select{width:100%;min-width:0;margin:4px 0;font-size:14px}
+.filters>div{min-width:0}
+.filters [aria-invalid=true]{border-color:#d87446}
+#filterWarning{color:var(--accent);font-size:14px}
+#matches,#scopeNote{overflow-wrap:anywhere}
+#scopeNote{display:flex;gap:4px;flex-wrap:wrap;max-height:116px;overflow:auto}
+#scopeNote button{padding:4px 7px;max-width:100%;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:650px){dialog .filters{grid-template-columns:1fr}#scopeNote{max-height:72px}}

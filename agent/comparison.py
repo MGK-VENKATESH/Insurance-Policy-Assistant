@@ -133,6 +133,21 @@ def rank(x,p,doc,q,cfg,trace):
 def answer(x,ctx,p,doc,cfg,trace):
     q=ctx['resolved']
     ids,us=rank(x,p,doc,q,cfg,trace)
+    if ctx.get('overview'):
+        # Only use source-verified edition intervals. Supplement the actual ranking
+        # with operative wording, since broad queries often rank headings first.
+        fields={
+            'purpose':r'company undertakes|insuring clause|we (?:will|shall) (?:pay|indemnify)|shall indemnify|death benefit',
+            'eligibility':r'entry age|age at entry|eligible to|eligibility|who can be insured',
+            'restriction':r'waiting period.*(?:shall|apply)|shall not be (?:covered|payable)|will not (?:cover|pay)|expenses.*excluded until'}
+        trace['overview_sources']={}
+        for name,pat in fields.items():
+            ordered=list(dict.fromkeys(ids+list(us)))
+            matches=[i for i in ordered if 65<len(us[i]['text'])<=1300 and re.search(pat,us[i]['text'],re.I) and us[i]['text'].endswith('.')]
+            if matches:
+                if name=='purpose':matches.sort(key=lambda i:us[i]['page'])
+                trace['overview_sources'][name]=matches[0]
+        trace['overview_ids']=list(trace['overview_sources'].values())
     cuts=d.restrictions(us,d.keywords(q))
     intent=ctx['intent'] if not x.upload else d.topic(q.lower())
     selected=ids[:x.top]
@@ -144,30 +159,61 @@ def answer(x,ctx,p,doc,cfg,trace):
         primary=us[x.clause]
     if not x.clause and anchors and not anchors&relevant:primary=None
     if not x.clause and not anchors and not any(d.keywords(q)&d.keywords(us[i]['text']) for i in selected):primary=None
+    if ctx.get('overview'):
+        primary=us.get(trace['overview_sources'].get('purpose')) or next((us[i] for i in selected if 'benefit' in us[i]['tags'] and 'exclusion' not in us[i]['tags']),primary)
     sensitive=bool(re.search('cover|benefit|payable|exclu|waiting|limit|eligible',q,re.I))
     g={};response=None
     if primary:
-        evidence=[primary['id']]
+        evidence=[primary['id'],*trace.get('overview_ids',[])]
         for part in parts(q)[1:]:
             extra=d.select(hits,us,part.lower(),d.topic(part.lower()),'')
             if extra:evidence.append(extra['id'])
-        if sensitive:
+        if sensitive and not ctx.get('overview'):
             for group in cuts.values():
                 match=next((i for i in group if d.keywords(q)&d.keywords(us[i]['text'])),None)
                 if match:evidence.append(match)
         evidence=list(dict.fromkeys(evidence+selected))[:6]
         t=time.perf_counter()
         # Edition IDs route the request. They are not quantities to describe.
-        prompt=q
+        prompt='Explain the main insurance protection in plain English, including conditions and restrictions supported by the evidence.' if ctx.get('overview') else q
         if p in d.P and d.P[p].get('uin'):
-            prompt=' '.join(re.sub(re.escape(d.P[p]['uin']),'',q,flags=re.I).split())
+            prompt=' '.join(re.sub(re.escape(d.P[p]['uin']),'',prompt,flags=re.I).split())
+        if ctx.get('followup_style'):
+            # Identify previous verified passages only when this run retrieved them again.
+            previous=[i for i in ctx['prior_support'] if i in evidence]
+            trace['revisited_sources']=previous
+            style='Use simpler wording.' if ctx['followup_style']=='simplify' else 'Add a supporting condition if available.'
+            prompt+=' '+style
+            if previous:prompt+=' Previously cited evidence in this result: '+', '.join(previous)
         trace['generation_question']=prompt
         response=generation.compose(prompt,p,[us[i] for i in evidence],cfg,g,sensitive,doc if x.upload else None)
-        if not response and not sensitive and len(evidence)>1 and g.get('rejected') and len(parts(q))==1:
+        # Generic exclusion follow-ups can return no claims when the remaining passages
+        # discuss benefits. Retry on the retrieved exclusion without mixing other topics.
+        exclusion_only=bool(re.fullmatch(r'(?:what about |what are the |show |list )?(?:the |its )?exclusions?',d.normal(q))
+                            and re.search(r'\bexclud|\bexclusion',primary['text'],re.I))
+        option=next((us[i] for i in evidence if re.search(r'additional premium.*reduction of waiting period',us[i]['text'],re.I)),None)
+        reduced=bool(option and 'waiting period' in q.lower() and 'pre existing' in d.normal(q)
+                     and re.search(r'pre[- ]existing',option['text'],re.I))
+        if not response and len(evidence)>1 and len(parts(q))==1 and (
+                (not sensitive or ctx.get('overview')) and g.get('rejected') or exclusion_only or reduced):
             # A narrower retry uses the very same pipeline, evidence and checks.
             trace['first_attempt']={k:v for k,v in g.items() if k not in ('system','prompt','draft','answer')}
             g={}
-            response=generation.compose(prompt,p,[primary],cfg,g,False,doc if x.upload else None)
+            retry=[primary]
+            if exclusion_only:
+                prompt='What does the exclusion clause explicitly exclude?'
+            elif reduced:
+                prompt='Explain the standard waiting period in the first clause and the optional reduction for additional premium in the second clause. Cite both separately.'
+                retry=[primary,option]
+            elif ctx.get('overview'):
+                prompt='Describe the subject of the first clause in one short sentence beginning This clause describes. Identify the type of benefit or costs discussed. Do not promise payment or infer eligibility. Mention a restriction separately if supplied.'
+                payer=re.search(r'\bthe (TPA|company|insurer) (?:will|shall) (?:pay|reimburse|indemnify)',primary['text'],re.I)
+                if payer:prompt=f'What does the {payer[1]} pay for? State the exact conditions from the text.'
+                retry=[us[i] for i in dict.fromkeys([primary['id'],*trace['overview_ids']])]
+            trace['retry_question']=prompt
+            response=generation.compose(prompt,p,retry,cfg,g,sensitive,doc if x.upload else None)
+            if reduced and option['id'] not in [a['source'] for a in g.get('verified',[])]:
+                response=None
         trace['generation_ms']=d.elapsed(t)
     trace['generation']={k:v for k,v in g.items() if k not in ('system','prompt','draft','answer')}
     refs=g.get('evidence',selected[:3])
@@ -188,6 +234,12 @@ def answer(x,ctx,p,doc,cfg,trace):
     if response and required and not required.issubset(set(topics(cited))):
         response=None
         trace['incomplete_topics']=sorted(required-set(topics(cited)))
+    if response and ctx.get('overview'):
+        restriction=trace['overview_sources'].get('restriction')
+        if restriction in refs and restriction not in support:
+            response+='\n\nRestriction to check · “'+us[restriction]['text']+'” ['+str(refs.index(restriction)+1)+']'
+    if response and ctx.get('overview') and trace['overview_sources'].get('eligibility') not in support:
+        response+=' I could not verify entry eligibility from the cited passages.'
     return dict(policy=p,primary=primary,verified_ids=refs,restrictions=cuts,support=support,pdf=ctx.get('pdf'),
         citations=[us[i] for i in refs],response=response or 'I could not verify an answer in this edition. Please specify the clause or narrow your question.',answered=bool(response))
 

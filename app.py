@@ -98,7 +98,9 @@ def health():
     return dict(snapshot=snap,refresh='active' if (D/'active').read_text().strip()==snap else 'restart required',indexed=sum(indexed(p) for p in policies),ollama=live(11434),neo4j=live(17687),bge=Path('.runtime/bge/model.safetensors').exists())
 @app.get('/api/overview')
 def overview():
-    a=library()
+    from agent.selection import rows
+    meta=rows()
+    a=[dict(r,product_id=meta[r['id']]['product'],product_label=meta[r['id']]['product_label']) if r['id'] in meta else r for r in library()]
     return dict(sample=sample,graph=artifact(V/'graph.json'),historical=artifact(Path('eval/reports/summary.json')),sectors=Counter(r['sector'] for r in a),inactive=len(read('docs/upgrade/inactive.jsonl')),evaluation=len(read(V/'questions.jsonl')),groups=read(R/'groups.jsonl') if (R/'groups.jsonl').exists() else [],live_results=artifact(V/'live-summary.json') if (V/'live.jsonl').exists() and snap in (V/'live-summary.json').read_text() else None,expanded_results=json.loads(Path('eval/v2/summary.json').read_text()) if Path('eval/v2/summary.json').exists() and (D/'active').exists() else [],policies=a,insurers=Counter(r['insurer'] for r in a),kinds=Counter(r['kind'] for r in a),lab_snapshot=frozen_lab.snap,default=subset[4],settings=settings(),snapshot=snap,indexed=sum(r['indexed'] for r in a),units=sum(r['units'] for r in a if r['indexed']),pages=sum(r['pages'] for r in a),categories=Counter(r['category'] for r in a),books=len(list(Path('notebooks').glob('Lab_*.ipynb'))),triples=artifact(V/'graph.json')['mentions'],results=artifact(R/'summary.json',[]),paired=artifact(R/'paired.json',{}),questions=[dict(id=k,question=v['question']) for k,v in questions.items()],config=json.loads(Path('config/current.json').read_text()))
 def handle(p,q,kind="query"):
     if p=='auto':

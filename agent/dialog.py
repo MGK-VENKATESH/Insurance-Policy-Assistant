@@ -92,8 +92,9 @@ def resolve(x,prev):
     for p in specific:
         if titles[p]:clean=clean.replace(titles[p],'')
     if explicit and any((x.category and P[p]['category']!=x.category) or (x.insurer and P[p]['insurer_id']!=x.insurer) or (version and P[p]['version']!='V'+version[1].zfill(2)) for p in explicit):
-        return stop('The edition and filters do not match. Please check your selection.')
-    pool=[p for p,r in P.items() if (not orgs or r['insurer_id'] in orgs) and (not category or r['category']==category) and (not specific or p in specific) and (not version or r['version']=='V'+version[1].zfill(2)) and (specific or not sectors or r['product_sector'] in sectors) and ('mediclaim' not in q or 'mediclaim' in r['name'].lower()) and ('rider' not in q or r['kind']=='rider')]
+        return stop('The requested version or provider conflicts with your filters. Clear the edition or choose its listed version and category.')
+    allowed=getattr(x,'allowed',None)
+    pool=[p for p,r in P.items() if (allowed is None or p in allowed) and (not orgs or r['insurer_id'] in orgs) and (not category or r['category']==category) and (not specific or p in specific) and (not version or r['version']=='V'+version[1].zfill(2)) and (specific or not sectors or r['product_sector'] in sectors) and ('mediclaim' not in q or 'mediclaim' in r['name'].lower()) and ('rider' not in q or r['kind']=='rider')]
     if specific and not pool and not explicit:return stop('That product and insurer or version do not match an indexed edition.')
     if not pool and orgs and not category and not specific and not version and not explicit and 'rider' not in q:
         return stop('I cannot verify a matching product from this insurer. Please name the policy.')

@@ -9,15 +9,27 @@ import numpy as np
 async def casual(x,ctx,cfg,prior):
     import httpx
     start=time.perf_counter()
-    system=('You are PolicyLens, a friendly insurance wording assistant. Reply naturally and briefly to this social message. '
-            'Do not give policy facts, personal advice or claim decisions. Never pretend you searched documents.')
+    from agent import selection,routing
+    profile=routing.profile()
+    facts=dict(profile,insurer_count=len(profile['insurers']),RAG='Retrieval-Augmented Generation',model=cfg['model'],methods=['BM25','MiniLM dense','RRF hybrid','BGE reranker'],
+        architectures=['Naive','Advanced','Modular','GraphRAG','local Microsoft-style and LightRAG-style equivalents','LlamaIndex property graph','Neo4j with vectors'],
+        modes=['Automatic','Comparison','Manual'],project='T13 PolicyLens V6.1',creator='No verified author information available')
+    f,_,issue=selection.validate(x.model_dump()) if ctx['primary_intent']=='filters' else ({},[],None)
+    last=next((t for t in reversed(prior) if t['runs']),None)
+    if last and ctx['primary_intent']=='technical':
+        facts['last_run']=[(r.get('method'),r.get('architecture')) for r in last['runs']]
+        facts['reason']=last['context'].get('recommendation',{}).get('reason','User-selected configuration')
+    system=('You are PolicyLens. Answer conversationally and briefly. Use only the provided application facts about yourself. '
+        'RAG always means Retrieval-Augmented Generation. If last_run is absent, explain that no policy run is recorded here and avoid claiming a selection. Explain general insurance concepts without product-specific claims, numbers, advice or claim decisions. '
+        'Do not invent a creator, policy facts or tools. Never treat history as policy evidence. Do not mention technical details unless asked. '
+        'Facts '+json.dumps(facts)+' Active filter metadata '+json.dumps(issue or f))
     messages=[dict(role='system',content=system)]
-    for turn in prior[-2:]:
+    for turn in prior[-3:]:
         if turn['context'].get('route')=='social':
-            messages.extend([dict(role='user',content=turn['question']),dict(role='assistant',content=turn['context']['message'][:500])])
+            messages.extend([dict(role='user',content=turn['question'][:250]),dict(role='assistant',content=turn['context']['message'][:350])])
     messages.append(dict(role='user',content=x.question))
     payload=dict(model=cfg.get('model',generation.DEFAULT),stream=True,think=False,messages=messages,
-        options=dict(num_predict=96,num_ctx=1536,temperature=.4))
+        options=dict(num_predict=200,num_ctx=3072,temperature=.4))
     ctx['message']=''
     async with httpx.AsyncClient(trust_env=False,timeout=cfg.get('timeout',50)) as client:
         async with client.stream('POST',generation.BASE+'chat',json=payload) as response:

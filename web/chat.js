@@ -29,16 +29,6 @@ function modal(html){
  dlg.innerHTML=html;document.body.append(dlg);dlg.onclose=()=>dlg.remove();dlg.showModal()
  return dlg
 }
-function filters(){
- const dlg=modal('<h2>Limit this chat</h2><p>Leave fields blank for automatic matching.</p>'+filterFields('scope',scopeFilter)+'<p role="alert"></p><div class="row"><button id="apply" class="primary">Apply</button><button id="clear">Clear all</button><button id="cancel">Cancel</button></div>')
- $('#apply').onclick=()=>{try{scopeFilter=readFilters('scope');dlg.close();showFilter()}catch(e){dlg.querySelector('[role=alert]').textContent=e.message}}
- $('#clear').onclick=()=>{scopeFilter={};dlg.close();showFilter()}
- $('#cancel').onclick=()=>dlg.close()
-}
-function showFilter(){
- $('#filterChat').textContent=Object.keys(scopeFilter).length?'Filters •':'Filters'
- $('#scopeNote').textContent=[scopeFilter.insurer,scopeFilter.category,scopeFilter.policy&&edition(byId(scopeFilter.policy)),scopeFilter.other&&edition(byId(scopeFilter.other)),scopeFilter.clause&&'Selected clause'].filter(Boolean).join(' · ')
-}
 async function historyModal(){
  const list=await api('chats')
  const dlg=modal('<div class="row"><h2>Conversations</h2><button id="close">Close</button></div><input id="findChat" placeholder="Search conversations"><div id="past"></div>')
@@ -94,7 +84,7 @@ async function stream(payload,progress,partial=()=>{}){
    const lines=buf.split('\n');buf=lines.pop()
    for(const line of lines){
     const e=JSON.parse(line)
-    if(e.error)throw Error(e.error)
+    if(e.error)throw Object.assign(Error(e.error),{validation:e.validation})
     if(e.result)return e
     if(e.delta||e.verified_branch){partial(e);continue}
     progress(e.progress,e.method)
@@ -108,6 +98,7 @@ async function chat(){
  threadData=current?(threadData?.id===current&&!cfg.persist?threadData:await api('chats/'+current).catch(()=>{sessionId='';sessionStorage.removeItem('lastThread');return null})):{title:'AI Assistant',turns:[],feedback:{}}
  if(!threadData)return startChat()
  if((idx!==1&&!currentArch())||current!==sessionId)return
+ if(current&&threadData.filters)scopeFilter={...threadData.filters}
  const starters=['How long is the waiting period for pre-existing diseases?','Does HDFC ERGO cover ambulance charges?','What if I miss a LIC premium payment?']
  app.innerHTML='<div class="chatbar"><strong id="threadTitle">'+esc(threadData.title)+'</strong><button id="pastChats">History</button><button id="newChat">＋ New chat</button></div><div class="thread" id="conversation" role="log"></div><div id="progress" class="pending" role="status"></div><form class="composer"><small id="scopeNote"></small><div id="pdfNote" aria-live="polite"></div><input type="file" hidden accept=".pdf,application/pdf" id="pdfFile"><textarea id="message" maxlength="800" rows="2" aria-label="Message PolicyLens" placeholder="Ask about a policy, benefit or exclusion…" required></textarea><div class="row"><div class="pdfActions"><button type="button" id="attachPdf" title="Save a PDF on this device">＋ Attach PDF</button><button type="button" id="savedPdf">My PDFs</button><button type="button" id="filterChat">Filters</button></div><button class="primary" id="send" disabled>Send ↑</button></div></form><div class="helper">'+(cfg.persist?'Saved on this device.':'Temporary conversation.')+' PDFs are saved locally. Remove personal details before uploading.</div>'
  const box=$('#conversation'),input=$('#message'),send=$('#send'),progress=$('#progress')
@@ -122,7 +113,7 @@ async function chat(){
  const picker=$('#pdfFile'),pdfNote=$('#pdfNote')
  function choosePdf(doc){
   attached=doc
-  if(doc)scopeFilter={}
+  if(doc){scopeFilter={};threadData.filters={}}
   showFilter()
   $('#filterChat').hidden=!!doc
   pdfNote.innerHTML=doc?'<span>Searching only <b>'+esc(doc.name)+'</b> · '+doc.pages+' pages'+(doc.ocr_pages?.length?' · OCR on '+doc.ocr_pages.length:'')+(doc.skipped?.length?' · '+doc.skipped.length+' unreadable or blank':'')+'</span><button type="button" id="detachPdf">Detach</button>':''
@@ -176,8 +167,8 @@ async function chat(){
   }
  }
  const scroll=()=>box.scrollTop=box.scrollHeight
- scroll();showFilter()
- $('#pastChats').onclick=historyModal;$('#newChat').onclick=()=>{if(currentArch()){sessionId='';scopeFilter={};chat()}else startChat()};$('#filterChat').onclick=filters
+ scroll();showFilter(threadData.filter_issue?.message||'')
+ $('#pastChats').onclick=historyModal;$('#newChat').onclick=()=>{if(currentArch()){sessionId='';scopeFilter={};chat()}else startChat()};$('#filterChat').onclick=()=>filters()
  input.oninput=()=>{send.disabled=uploading||input.value.trim().length<2;input.style.height='auto';input.style.height=input.scrollHeight+'px'}
  function draft(v){input.value=v;input.oninput();input.focus()}
  if(pendingDraft){draft(pendingDraft);pendingDraft=''}
@@ -190,7 +181,7 @@ async function chat(){
   box.querySelector('.pick')?.remove()
   $('#draft')?.remove()
   const options=selection
-  const payload={...scopeFilter,upload:attached?.id||'',question,thread:sessionId,regenerate,top:cfg.top,...mode.payload(),...original,...options}
+  const payload={insurer:'',category:'',sector:'',product:'',policy:'',...scopeFilter,upload:attached?.id||'',question,thread:sessionId,regenerate,top:cfg.top,...mode.payload(),...original,...options}
   box.querySelector('.welcome')?.remove()
   box.insertAdjacentHTML('beforeend','<div class="exchange" id="draft"><div class="mine">'+esc(question)+'</div></div>');scroll()
   input.value='';input.disabled=true;send.disabled=false;send.textContent='Stop';progress.classList.add('busy')
@@ -220,6 +211,7 @@ async function chat(){
   }catch(e){
    if(!box.isConnected)return
    $('#draft')?.remove();progress.textContent=e.name==='AbortError'?'Stopped.':e.message;input.value=question
+   if(e.validation)setTimeout(()=>filters(e.validation),0)
   }finally{progress.classList.remove('busy');send.textContent='Send ↑';input.disabled=false;input.oninput();input.focus()}
  }
  async function rate(el,reason){

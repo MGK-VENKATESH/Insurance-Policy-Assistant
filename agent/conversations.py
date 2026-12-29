@@ -38,6 +38,8 @@ class Prompt(BaseModel):
     other:str=''
     clause:str=''
     category:str=''
+    sector:str=''
+    product:str=Field(default='',max_length=600)
     insurer:str=''
     top:int=Field(default=6,ge=1,le=20)
     chunking:Literal['structure','fixed','overlap']='structure'
@@ -59,6 +61,18 @@ def attach(app,sql,lock,settings):
     uploads.attach(app,sql)
     sql('CREATE TABLE IF NOT EXISTS dialogue(id TEXT PRIMARY KEY,title TEXT,updated TEXT,body TEXT)')
     sql('CREATE TABLE IF NOT EXISTS reactions(turn TEXT PRIMARY KEY,thread TEXT,reason TEXT,note TEXT)')
+    from agent import selection,understand
+    @app.get('/filters.js')
+    def filter_script():return FileResponse('web/filters.js',media_type='text/javascript')
+    @app.post('/api/filters')
+    def validate_filters(values:dict[str,str]):
+        f,hits,issue=selection.validate(values)
+        if not issue and values.get('thread'):
+            thread=values['thread']
+            get(thread)
+            sql('CREATE TABLE IF NOT EXISTS chat_scope(thread TEXT PRIMARY KEY, body TEXT)')
+            sql('INSERT OR REPLACE INTO chat_scope VALUES(?,?)',(thread,json.dumps(f)))
+        return dict(filters=f,count=len(hits),validation=issue)
     @app.get('/chat.js')
     def script():return FileResponse('web/chat.js',media_type='text/javascript')
     @app.get('/chat.css')
@@ -66,11 +80,19 @@ def attach(app,sql,lock,settings):
     @app.get('/api/chats')
     def chats():
         return [dict(id=i,title=t,updated=u) for i,t,u in sql('SELECT id,title,updated FROM dialogue ORDER BY updated DESC')]
-    @app.get('/api/chats/{key}')
-    def get(key:str):
+    def history(key):
         a=sql('SELECT title,body FROM dialogue WHERE id=?',(key,))
         if not a:raise HTTPException(404,'Chat unavailable')
-        return dict(id=key,title=a[0][0],turns=json.loads(a[0][1]),feedback=dict(sql('SELECT turn,reason FROM reactions WHERE thread=?',(key,))))
+        turns=json.loads(a[0][1])
+        sql('CREATE TABLE IF NOT EXISTS chat_scope(thread TEXT PRIMARY KEY, body TEXT)')
+        saved=sql('SELECT body FROM chat_scope WHERE thread=?',(key,))
+        raw=json.loads(saved[0][0]) if saved else turns[-1]['input'] if turns else {}
+        return a[0][0],turns,raw
+    @app.get('/api/chats/{key}')
+    def get(key:str):
+        title,turns,raw=history(key)
+        filters,_,issue=selection.validate(raw)
+        return dict(id=key,title=title,turns=turns,filters=filters,filter_issue=issue,feedback=dict(sql('SELECT turn,reason FROM reactions WHERE thread=?',(key,))))
     @app.post('/api/chats/{key}/rename')
     def rename(key:str,x:Title):
         if not x.title.strip():raise HTTPException(422,'Enter a title')
@@ -78,6 +100,7 @@ def attach(app,sql,lock,settings):
     @app.delete('/api/chats/{key}')
     def delete(key:str,request:Request):
         if request.headers.get('x-confirm')!='delete':raise HTTPException(409,'Confirmation required')
+        get(key);sql('DELETE FROM chat_scope WHERE thread=?',(key,))
         sql('DELETE FROM dialogue WHERE id=?',(key,));sql('DELETE FROM reactions WHERE thread=?',(key,))
         return dict(deleted=key)
     @app.post('/api/chats/{key}/feedback/{turn}')
@@ -105,20 +128,28 @@ def attach(app,sql,lock,settings):
     ephemeral={}
     @app.post('/api/converse')
     async def converse(x:Prompt,request:Request):
-        if any(p and p not in dialog.P for p in [x.policy,x.other]) or x.clause and not x.clause.startswith(x.policy+':'):raise HTTPException(422,'Invalid edition or clause')
-        if x.other and (not x.policy or x.other==x.policy):raise HTTPException(422,'Select two different policies')
-        if x.insurer and x.insurer not in dialog.active:raise HTTPException(422,'Unknown insurer')
-        if x.category and x.category not in {r['category'] for r in dialog.P.values()}:raise HTTPException(422,'Invalid category')
+        if not x.interactive:
+            clean,_,problem=selection.validate(x.model_dump())
+            if problem:raise HTTPException(422,problem)
+            x=x.model_copy(update=clean)
         if x.thread and x.methods:raise HTTPException(422,'Run custom experiments separately')
         cfg=settings()
-        prior=(ephemeral[x.thread] if x.thread in ephemeral else get(x.thread)['turns']) if x.thread else []
+        # Loading history is independent of filter validation. Only a policy turn needs that check.
+        prior,saved=[],{}
+        if x.thread in ephemeral:
+            prior=ephemeral[x.thread]
+            saved=prior[-1]['input']
+        elif x.thread:
+            _,prior,saved=history(x.thread)
+        if x.interactive and x.thread and not x.regenerate and not x.upload and not x.model_fields_set.intersection(selection.FIELDS):
+            x=x.model_copy(update={k:saved[k] for k in (*selection.FIELDS,'other') if saved.get(k)})
         if x.methods and x.interactive:raise HTTPException(422,'Interactive mode cannot run a legacy batch')
         if not x.methods and not x.interactive:x=x.model_copy(update={'top':cfg['top'],'rerank':cfg['chat_bge']})
         if x.regenerate:
             if not prior:raise HTTPException(422,'No previous question')
             x=Prompt(**prior[-1]['input']).model_copy(update={'thread':x.thread,'regenerate':True})
         if x.upload:
-            if x.methods or x.policy or x.other or x.insurer or x.category or x.clause:raise HTTPException(422,'Detach the PDF before applying library filters.')
+            if x.methods or x.policy or x.other or x.insurer or x.category or x.sector or x.product or x.clause:raise HTTPException(422,'Detach the PDF before applying library filters.')
             uploads.info(sql,x.upload)
         prev=prior[-1]['previous'] if x.regenerate else prior[-1]['context'] if prior else {}
         key=x.thread or uuid.uuid4().hex
@@ -130,14 +161,18 @@ def attach(app,sql,lock,settings):
                 yield packet(progress='Understanding question')
                 methods=x.methods or [cfg['mode']]
                 yield packet(progress='Identifying relevant policies')
-                ctx=await asyncio.to_thread(routing.route,x,prev,cfg)
+                if x.interactive:
+                    ctx=await asyncio.to_thread(understand.route,x,prev,cfg,prior[:-1] if x.regenerate else prior)
+                    if ctx.get('validation'):
+                        yield packet(error=ctx['message'],validation=ctx['validation']);return
+                else:ctx=await asyncio.to_thread(routing.route,x,prev,cfg)
                 if x.interactive and not x.methods:
                     from agent import interactive as ui,comparison
                     if ctx['route']=='social' or x.question.lower().strip('!. ') in ('ok','okay','how are you','nice','cool','great'):
                         ctx.update(route='social',status='answer',requires_retrieval=False,message='')
                         yield packet(progress='Writing a reply with the local model…')
                         try:
-                            async for delta in ui.casual(x,ctx,cfg,prior):
+                            async for delta in ui.casual(x,ctx,cfg,prior[:-1] if x.regenerate else prior):
                                 yield packet(delta=delta)
                         except Exception:
                             ctx.update(status='failed',message='The local chat model did not respond. Check Ollama and the installed model in Settings.')
@@ -207,5 +242,10 @@ def attach(app,sql,lock,settings):
                 if x.thread:
                     sql('UPDATE dialogue SET updated=?,body=? WHERE id=?',(turn['time'],body,key))
                 else:sql('INSERT INTO dialogue VALUES(?,?,?,?)',(key,x.question[:64],turn['time'],body))
+            if turn['persisted'] and x.interactive and not x.regenerate and ctx.get('route')!='social':
+                f,_,issue=selection.validate(x.model_dump())
+                if not issue:
+                    sql('CREATE TABLE IF NOT EXISTS chat_scope(thread TEXT PRIMARY KEY, body TEXT)')
+                    sql('INSERT OR REPLACE INTO chat_scope VALUES(?,?)',(key,json.dumps(f)))
             yield packet(result=turn,thread=key if not x.methods else '')
         return StreamingResponse(events(),media_type='application/x-ndjson',headers={'Cache-Control':'no-store'})
