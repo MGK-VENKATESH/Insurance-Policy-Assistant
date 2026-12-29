@@ -1,0 +1,106 @@
+[
+  {
+    "architecture": "naive",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 6798.3,
+    "rss_mb": 492.437504,
+    "tokens": 855,
+    "error": null,
+    "linked": 0,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  },
+  {
+    "architecture": "modular",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 4808.06,
+    "rss_mb": 492.486656,
+    "tokens": 855,
+    "error": null,
+    "linked": 0,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  },
+  {
+    "architecture": "graph",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 5576.25,
+    "rss_mb": 453.410816,
+    "tokens": 886,
+    "error": null,
+    "linked": 6,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  },
+  {
+    "architecture": "property",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 6192.28,
+    "rss_mb": 447.758336,
+    "tokens": 947,
+    "error": null,
+    "linked": 6,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  },
+  {
+    "architecture": "neo",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 5495.06,
+    "rss_mb": 430.800896,
+    "tokens": 840,
+    "error": null,
+    "linked": 5,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  },
+  {
+    "architecture": "light",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 6814.82,
+    "rss_mb": 170.131456,
+    "tokens": 1101,
+    "error": null,
+    "linked": 6,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  },
+  {
+    "architecture": "microsoft",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 16347.55,
+    "rss_mb": 25.280512,
+    "tokens": 1877,
+    "error": null,
+    "linked": 2,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  },
+  {
+    "architecture": "advanced",
+    "case": "Q001",
+    "status": "answer",
+    "ms": 22563.69,
+    "rss_mb": 29.704192,
+    "tokens": 879,
+    "error": null,
+    "linked": 0,
+    "citations": [
+      "d796069c81e092:9:1497"
+    ]
+  }
+]

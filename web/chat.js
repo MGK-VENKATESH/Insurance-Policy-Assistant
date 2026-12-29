@@ -61,9 +61,9 @@ async function historyModal(){
  }
 }
 function sources(d){
- if(!d.primary)return ''
+ if(!d.primary&&!d.citations?.length)return ''
  const r=byId(d.policy)
- return details('Sources & restrictions · '+d.citations.length,'<small>'+esc(r.insurer)+' · '+esc(r.uin||'UIN unavailable')+' · '+esc(r.version||'Version unavailable')+'</small>'+d.citations.map((u,i)=>'<p class="tag">['+(i+1)+'] '+(i&&!d.support?.includes(u.id)?'Check applicability · '+esc(u.tags.join(' / ')):'Answer source')+'</p>'+cite(u)).join('')+details('All restriction candidates',Object.entries(d.restrictions).map(([tag,ids])=>'<p>'+esc(tag)+' · '+ids.length+'</p>'+ids.map(id=>'<a href="/api/pdf/'+d.policy+'#page='+id.split(':')[1]+'" target="_blank">'+esc(id)+'</a> ').join('')).join('')))
+ return details('Sources & restrictions · '+d.citations.length,'<small>'+esc(r.insurer)+' · '+esc(r.uin||'UIN unavailable')+' · '+esc(r.version||'Version unavailable')+'</small>'+d.citations.map((u,i)=>'<p class="tag">['+(i+1)+'] '+(!d.support?.includes(u.id)?'Check applicability · '+esc(u.tags.join(' / ')):'Answer source')+'</p>'+cite(u)).join('')+details('All restriction candidates',Object.entries(d.restrictions).map(([tag,ids])=>'<p>'+esc(tag)+' · '+ids.length+'</p>'+ids.map(id=>'<a href="/api/pdf/'+d.policy+'#page='+id.split(':')[1]+'" target="_blank">'+esc(id)+'</a> ').join('')).join('')))
 }
 function answerHTML(run){
  if(run.documents?.[0]?.pdf){
@@ -78,9 +78,9 @@ function answerHTML(run){
 }
 function turnHTML(t,rating){
  const text=t.error||t.context.message
- return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+(text?'<p>'+esc(text)+'</p>':'')+t.runs.map(answerHTML).join('')+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
+ return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+(text?'<p>'+esc(text)+'</p>':'')+studioRuns(t)+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
 }
-async function stream(payload,progress){
+async function stream(payload,progress,partial=()=>{}){
  if(job)throw Error('A request is already running.')
  const controller=new AbortController();job=controller
  try{
@@ -96,6 +96,7 @@ async function stream(payload,progress){
     const e=JSON.parse(line)
     if(e.error)throw Error(e.error)
     if(e.result)return e
+    if(e.delta||e.verified_branch){partial(e);continue}
     progress(e.progress,e.method)
    }
   }
@@ -106,11 +107,16 @@ async function chat(){
  const current=sessionId
  threadData=current?(threadData?.id===current&&!cfg.persist?threadData:await api('chats/'+current).catch(()=>{sessionId='';sessionStorage.removeItem('lastThread');return null})):{title:'AI Assistant',turns:[],feedback:{}}
  if(!threadData)return startChat()
- if(idx!==1||current!==sessionId)return
+ if((idx!==1&&!currentArch())||current!==sessionId)return
  const starters=['How long is the waiting period for pre-existing diseases?','Does HDFC ERGO cover ambulance charges?','What if I miss a LIC premium payment?']
  app.innerHTML='<div class="chatbar"><strong id="threadTitle">'+esc(threadData.title)+'</strong><button id="pastChats">History</button><button id="newChat">＋ New chat</button></div><div class="thread" id="conversation" role="log"></div><div id="progress" class="pending" role="status"></div><form class="composer"><small id="scopeNote"></small><div id="pdfNote" aria-live="polite"></div><input type="file" hidden accept=".pdf,application/pdf" id="pdfFile"><textarea id="message" maxlength="800" rows="2" aria-label="Message PolicyLens" placeholder="Ask about a policy, benefit or exclusion…" required></textarea><div class="row"><div class="pdfActions"><button type="button" id="attachPdf" title="Save a PDF on this device">＋ Attach PDF</button><button type="button" id="savedPdf">My PDFs</button><button type="button" id="filterChat">Filters</button></div><button class="primary" id="send" disabled>Send ↑</button></div></form><div class="helper">'+(cfg.persist?'Saved on this device.':'Temporary conversation.')+' PDFs are saved locally. Remove personal details before uploading.</div>'
  const box=$('#conversation'),input=$('#message'),send=$('#send'),progress=$('#progress')
  box.innerHTML=threadData.turns.map(t=>turnHTML(t,threadData.feedback[t.id])).join('')||'<section class="welcome"><span class="tag">◈ &nbsp; PolicyLens</span><h2>What would you like to know?</h2><p>Hello! I’m PolicyLens. I can explain insurance terms, check exclusions and compare policies using the original wording.</p><div class="suggestions">'+starters.map((s,i)=>'<button data-fill="'+i+'"><span>0'+(i+1)+'</span>'+esc(s)+'</button>').join('')+'</div></section>'
+ if(currentArch()){
+  const [name,path,limit]=architectures[currentArch()]
+  box.insertAdjacentHTML('afterbegin','<div class="pathway">'+name+' · '+path+'<p>'+limit+'</p>'+technical('Historical architecture replay · draft labels',studioData?.replay?.methods?.find(r=>r.method===currentArch())||'No replay loaded')+'</div>')
+ }
+ const mode=modePanel(box)
  const originalStarters=[...starters]
  let attached=null,uploading=false
  const picker=$('#pdfFile'),pdfNote=$('#pdfNote')
@@ -171,24 +177,43 @@ async function chat(){
  }
  const scroll=()=>box.scrollTop=box.scrollHeight
  scroll();showFilter()
- $('#pastChats').onclick=historyModal;$('#newChat').onclick=()=>startChat();$('#filterChat').onclick=filters
+ $('#pastChats').onclick=historyModal;$('#newChat').onclick=()=>{if(currentArch()){sessionId='';scopeFilter={};chat()}else startChat()};$('#filterChat').onclick=filters
  input.oninput=()=>{send.disabled=uploading||input.value.trim().length<2;input.style.height='auto';input.style.height=input.scrollHeight+'px'}
  function draft(v){input.value=v;input.oninput();input.focus()}
  if(pendingDraft){draft(pendingDraft);pendingDraft=''}
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!send.disabled&&!job)submit()}}
  $('.composer').onsubmit=e=>{e.preventDefault();if(job){job.abort();return}submit()}
- async function submit(regenerate=false){
+ async function submit(regenerate=false,selection={},original=null){
   if(job||uploading)return
   const question=regenerate?threadData.turns.at(-1).question:input.value.trim()
   if(question.length<2)return
-  const payload={...scopeFilter,upload:attached?.id||'',question,thread:sessionId,regenerate,top:cfg.top}
+  box.querySelector('.pick')?.remove()
+  $('#draft')?.remove()
+  const options=selection
+  const payload={...scopeFilter,upload:attached?.id||'',question,thread:sessionId,regenerate,top:cfg.top,...mode.payload(),...original,...options}
   box.querySelector('.welcome')?.remove()
   box.insertAdjacentHTML('beforeend','<div class="exchange" id="draft"><div class="mine">'+esc(question)+'</div></div>');scroll()
   input.value='';input.disabled=true;send.disabled=false;send.textContent='Stop';progress.classList.add('busy')
   try{
-   const r=await stream(payload,v=>progress.textContent=v)
+   const r=await stream(payload,v=>progress.textContent=v,e=>{
+    if(!box.isConnected)return
+    if(!$('#draft .reply'))$('#draft').insertAdjacentHTML('beforeend','<div class="reply"></div>')
+    if(e.delta)$('#draft .reply').append(document.createTextNode(e.delta))
+    if(e.verified_branch)$('#draft .reply').innerHTML=card('Your choice',answerHTML(e.verified_branch))
+    scroll()
+   })
    if(!box.isConnected)return
-   sessionId=r.thread;threadData.id=sessionId;if(r.result.persisted)sessionStorage.setItem('lastThread',sessionId);threadData.turns.push(r.result)
+   if(r.result.pick){
+    progress.textContent=''
+    pipelinePicker(box,r.result,payload,changes=>{
+     draft(question)
+     submit(false,{...selection,...changes},payload)
+    })
+    scroll();return
+   }
+   sessionId=r.thread;mode.save()
+
+   threadData.id=sessionId;if(r.result.persisted&&!currentArch())sessionStorage.setItem('lastThread',sessionId);threadData.turns.push(r.result)
    if(threadData.turns.length===1)$('#threadTitle').textContent=question.slice(0,64)
    $('#draft').outerHTML=turnHTML(r.result,'')
    progress.textContent='';delete scopeFilter.clause;showFilter();scroll()
@@ -203,7 +228,7 @@ async function chat(){
   await api('chats/'+sessionId+'/feedback/'+item.dataset.turn,{reason,note})
   item.querySelector('.tools small').textContent='Saved · '+reason
  }
- box.onchange=e=>{if(e.target.matches('select')&&e.target.value)rate(e.target,e.target.value)}
+ box.onchange=e=>{if(e.target.matches('.tools select')&&e.target.value)rate(e.target,e.target.value)}
  box.onclick=async e=>{
   const el=e.target.closest('button');if(!el||job)return
   const {act,fill,choice}=el.dataset
@@ -211,7 +236,7 @@ async function chat(){
   const item=el.closest('.exchange'),t=threadData.turns.find(v=>v.id==item?.dataset.turn)
   if(choice){scopeFilter={policy:choice};showFilter();draft(t.context.state?.pending?.question||t.question);submit();return}
   if(!t?.persisted&&t?.persisted===false&&act==='good')return el.textContent='Temporary chat';if(act==='good')return rate(el,'Helpful')
-  if(act==='again'){if(t===threadData.turns.at(-1))submit(true);else{draft(t.question);submit()}}
+  if(act==='again'){if(t===threadData.turns.at(-1)&&t.input?.assistant_mode===mode.payload().assistant_mode&&t.input?.interactive&&(t.input.solo?t.input.architecture:'')===currentArch())submit(true);else{draft(t.question);submit()}}
   if(act==='copy'){await navigator.clipboard.writeText([t.context.message,...t.runs.flatMap(r=>r.documents.map(d=>d.pdf?d.pdf.name+'\n'+d.response:edition(byId(d.policy))+'\n'+d.response+'\n'+byId(d.policy).source))].join('\n'));el.textContent='Copied'}
  }
 }
@@ -284,7 +309,21 @@ async function activityPanel(i){
  if(i===9||i===10){
   const list=i===9?a.failures:a.recent
   host.insertAdjacentHTML('afterbegin',card(i===9?'Live issues and clarifications':'Conversation traces',list.map(x=>'<details data-thread="'+x.thread+'" data-id="'+x.id+'"><summary>'+esc(x.status+' · '+x.question+' · '+x.ms+' ms')+'</summary><div></div></details>').join('')||'No entries yet.'))
+  if(i===10){
+   const filters=['thread','question','mode','retrieval','architecture','models','status','measured']
+   const container=document.createElement('div')
+   container.className='row'
+   container.innerHTML=filters.map(k=>'<label>'+esc(k==='measured'?'Ground truth available':k)+'<input type="search" data-match="'+k+'"></label>').join('')+'<label>Maximum ms<input type="number" id="timeCap" min="0"></label>'
+   host.querySelector('article h2').after(container)
+   container.oninput=()=>{
+    const cap=$('#timeCap').value
+    const checks=[...container.querySelectorAll('[data-match]')]
+    host.querySelectorAll('[data-thread]').forEach((el,j)=>{
+     const item=list[j]
+     el.hidden=!!((cap&&item.ms>+cap)||checks.some(f=>!String(item[f.dataset.match]??'').toLowerCase().includes(f.value.toLowerCase())))
+    })
+   }
+  }
   document.querySelectorAll('[data-thread]').forEach(d=>d.ontoggle=async()=>{if(d.open){const chat=await api('chats/'+d.dataset.thread);d.querySelector('div').innerHTML=raw({...chat.turns.find(t=>t.id===d.dataset.id),feedback:chat.feedback[d.dataset.id]})}})
  }
 }
-

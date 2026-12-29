@@ -17,3 +17,5 @@ nbformat
 ipykernel
 matplotlib
 psutil
+
+networkx>=3.2,<4

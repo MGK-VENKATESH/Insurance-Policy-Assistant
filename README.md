@@ -2,6 +2,12 @@
 
 Ask about an insurance policy, check cited pages and inspect possible exclusions. This single-user application runs on loopback. It cannot decide claims.
 
+## Three assistant modes
+
+Open [Overview](http://127.0.0.1:8130) and select **AI Assistant**. Automatic chooses one approach. Comparison pauses for search and evidence inspection, then runs your choice followed by the independent recommendation. Manual exposes one configurable pipeline. A dedicated architecture page locks that choice.
+
+[Architecture, API and runbook](docs/v6/MODES.md) · [Measurements and gaps](docs/v6/MODE-REPORT.md) · [Executed supplements](notebooks/v6) · [Change history](docs/v6/MODE-CHANGELOG.md)
+
 ## Research workspace
 
 [CO1–CO3 status](docs/v6/REPORT.md) · [Human validation guide](docs/v6/REVIEW.md) · [Open local dashboard](http://127.0.0.1:8130/review)
@@ -41,7 +47,7 @@ The retrieval engineer owns parsing, hybrid ranking, the graph and performance. 
 
 ## Full local research installation
 
-Open [PolicyLens locally](http://127.0.0.1:8130) or double-click Start.command. Chat opens first. Try “hi”, “what does this ai chat bot for?” and “Which insurers do you support?” without selecting a policy. Ask a question directly, then try “What about exclusions?” Filters are optional. Start a new chat to clear context. The Policy Library, Clause Explorer and Policy Comparison pages can also open a scoped conversation.
+Open [PolicyLens locally](http://127.0.0.1:8130) or double-click Start.command. Choose AI Assistant from Overview. Try “hi”, “what does this ai chat bot for?” and “Which insurers do you support?” without selecting a policy. Ask a question directly, then try “What about exclusions?” Filters are optional. Start a new chat to clear context. The Policy Library, Clause Explorer and Policy Comparison pages can also open a scoped conversation.
 
 ### Ask about your own PDF
 
@@ -67,7 +73,7 @@ From this folder in Terminal, run the command below if the app is stopped. You c
 
 Open http://127.0.0.1:8130 and http://127.0.0.1:8130/docs for the API. The server reads existing indexes. Select a specific edition in AI Assistant and try “What are the ambulance charges?” Expand restrictions and click a page reference. Use the library for the issuer URL. History omits arbitrary query text. Avoid entering personal data.
 
-Open Settings to check Ollama and choose the local model. Social replies, the live library profile and glossary use deterministic routing. Policy chat runs local generation and checks each proposed sentence against its cited passage. A labelled source-only response means generation failed or the draft could not be verified. Open the sources and review the full schedule. For the live Lab 1 example, send POST /ask with baseline set to true, a policy ID and question. Qwen passage selection remains available for the legacy comparison and ask endpoints. Ollama must serve qwen2.5:3b on loopback port 11434 for Qwen. Neo4j is required for the live graph lab. Run bash ops/graph.sh if it is stopped. Use bash ops/graph.sh stop when finished. Saved results and the graph export work offline.
+Open Settings to check Ollama and choose the local model. Social replies use the local chat model. The library profile and glossary use deterministic routing. Policy chat runs local generation and checks each proposed sentence against its cited passage. Interactive modes abstain on unverified answers. Separate historical experiments may show labelled source-only results. Open the sources and review the full schedule. For the live Lab 1 example, send POST /ask with baseline set to true, a policy ID and question. Qwen passage selection remains available for the legacy comparison and ask endpoints. Ollama must serve qwen2.5:3b on loopback port 11434 for Qwen. Neo4j is required for the live graph lab. Run bash ops/graph.sh if it is stopped. Use bash ops/graph.sh stop when finished. Saved results and the graph export work offline.
 
 
 

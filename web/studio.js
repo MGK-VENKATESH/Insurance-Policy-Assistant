@@ -1,0 +1,132 @@
+const architectures={
+ naive:['Naive RAG','Rank → top passages → verified answer','Single search. Lower-ranked dependencies may be missed.'],
+ advanced:['Advanced RAG','Rank → BGE cross-encoder → verified answer','Rescoring the shortlist costs extra CPU. It cannot recover absent candidates.'],
+ modular:['Modular RAG','Split → retrieve each part → interleave → check restrictions','Question boundaries and duration rules are heuristic.'],
+ graph:['GraphRAG','Rank → passage → shared topic → linked clauses','Term links are evidence leads, not coverage decisions.'],
+ microsoft:['Microsoft GraphRAG','Edition graph → nested communities → local or global reports → synthesis','Local equivalent with bounded reports. No Microsoft SDK, DRIFT or cross-edition search.'],
+ light:['LightRAG','Local entity search + global relation search → combine linked passages','Local dual-level equivalent using rule-extracted keywords, not the official package.'],
+ property:['LlamaIndex Property Graph RAG','Entity → typed relations → source nodes → answer','LlamaIndex SimplePropertyGraphStore scoped to one edition. Rule extraction can miss paraphrases.'],
+ neo:['Neo4j Graph + Vector RAG','Vector candidates + Neo4j paths → rank fusion → answer','Requires dense or hybrid retrieval and a live indexed Neo4j release. Library only.']
+}
+for(const key of ['light','microsoft'])architectures[key][0]+=' · local equivalent'
+const archIds=Object.keys(architectures)
+const currentArch=()=>archIds[idx-12]||''
+function navigation(i){
+ const groups=[['Workspace',[0,1]],['Corpus',[2,3,4]],['RAG Architectures',archIds.map((_,j)=>j+12)],['Research & Experiments',[5,6,7,8,9,10]]]
+ const icons=['▦','◌','▤','§','⇄','⚗','⌘','✓','↗','△','◷','⚙']
+ const name=j=>j>=12?architectures[archIds[j-12]][0]:j===10?'Query History & Traces':pages[j]
+ const item=j=>'<button data-view="'+j+'" '+(j===i?'aria-current="page" class="on"':'')+' onclick="go('+j+')"><b aria-hidden="true">'+(icons[j]||'◇')+'</b>'+name(j)+'</button>'
+ $('h1').textContent=name(i)
+ $('nav').innerHTML=groups.map(([label,items],k)=>'<details data-group="'+k+'" '+(items.includes(i)||(localStorage['group'+k]??(k<2?'1':'0'))==='1'?'open':'')+'><summary>'+label+'</summary>'+items.map(item).join('')+(k===3?'<a href="/review">Validation Workspace ↗</a>':'')+'</details>').join('')+item(11)
+ document.querySelectorAll('nav details').forEach(d=>d.ontoggle=()=>{if(d.isConnected)localStorage['group'+d.dataset.group]=d.open?'1':'0'})
+ if(!$('#fold')){
+  $('header').insertAdjacentHTML('afterbegin','<button id="fold" aria-label="Toggle sidebar">☰</button>')
+  document.body.classList.toggle('folded',localStorage.fold==='1')
+  $('#fold').onclick=()=>{localStorage.fold=document.body.classList.toggle('folded')?'1':'0';window.onresize()}
+ }
+}
+const fmt=x=>x==null?'—':x.toLocaleString()
+const technical=(label,value)=>details(label,raw(value))
+let studioData
+async function overview(rows){
+ const a=data
+ const measures={'Active documents':a.indexed,'Indexed passages':a.units,'Source pages':a.pages,'Evaluation questions':a.evaluation,'Policy wordings':a.kinds.wording,'Riders':a.kinds.rider,'Providers':Object.keys(a.insurers).length,'Sectors':Object.keys(a.sectors).length,'Graph nodes':a.graph?.current?.nodes,'Graph relationships':a.graph?.current?.edges,'Categories':Object.keys(a.categories).length}
+ const panels=[['providersChart','Documents by provider'],['sectorChart','Sectors'],['passages','Indexed passages by provider'],['categoryChart','Categories · document count'],['quality','Retrieval · historical test, K = 10'],['architecture','Architecture replay · draft evidence'],['latencies','Answer timing · latest requests (ms)'],['relations','Knowledge graph · release snapshot'],['validationChart','Independent validation · lead decisions'],['failuresChart','Replay misses by architecture · draft labels'],['runtimeChart','Recorded median by architecture · ms'],['graphChart','Graph snapshot · counts']]
+ app.innerHTML='<div class="hero"><div><small>POLICYLENS / RESEARCH LIBRARY</small><h2>Explore policy wording</h2><p>Find a clause, compare editions or inspect the evidence behind an answer.</p></div><button onclick="go(1)">Ask a question ↗</button></div><div class="shortcuts">'+[[2,'Policy library'],[4,'Compare policies'],[12,'RAG architectures'],[7,'Experimental results']].map(([j,t])=>'<button onclick="go('+j+')">'+t+' ↗</button>').join('')+'</div><section class="summary">'+Object.entries(measures).map(([k,v])=>'<div><small>'+k+'</small><strong>'+fmt(v)+'</strong></div>').join('')+'</section><div class="dashgrid">'+panels.map(([id,title])=>card(title,'<div role="img" aria-label="'+title+'" class="plot" id="'+id+'"></div>')).join('')+'</div>'
+ const s=studioData=await api('studio')
+ if(idx!==0)return
+ function draw(id,opt){chart(id,{aria:{enabled:true},...opt})}
+ function horizontal(id,values,scroll=false){
+  const pairs=Object.entries(values).sort((a,b)=>b[1]-a[1])
+  if(!pairs.length){$('#'+id).textContent='No measurements recorded yet.';return}
+  const names=pairs.map(x=>x[0])
+  draw(id,{grid:{containLabel:true,left:4,right:50,top:6,bottom:20},xAxis:{type:'value',min:0},yAxis:{type:'category',inverse:true,data:names,axisLabel:{width:110,overflow:'truncate'}},dataZoom:scroll?[{type:'slider',yAxisIndex:0,startValue:0,endValue:5,width:10,right:0}]:[],series:[{type:'bar',barMaxWidth:21,data:pairs.map(x=>x[1]),label:{show:true,position:'right'}}]})
+ }
+ const group={}
+ for(const p of a.policies)if(p.indexed)group[issuer(p)]=(group[issuer(p)]||0)+p.units
+ horizontal('providersChart',Object.fromEntries(Object.entries(a.insurers).map(([k,v])=>[issuer(a.policies.find(p=>p.insurer===k)),v])))
+ horizontal('passages',group)
+ horizontal('categoryChart',a.categories,true)
+ draw('sectorChart',{legend:{bottom:0,type:'scroll'},series:[{type:'pie',radius:['38%','64%'],center:['50%','43%'],label:{formatter:'{c}'},data:Object.entries(a.sectors).map(([name,value])=>({name,value}))}]})
+ draw('quality',bars(rows.filter(r=>['dense','bm25','hybrid','bge'].includes(r.method)),['ndcg10','mrr10']))
+ const replay=(s.replay?.methods||[]).filter(r=>r.scoring&&r.completed)
+ if(replay.length)draw('architecture',bars(replay,['recall','ndcg']))
+ else $('#architecture').textContent='No comparable architecture replay yet.'
+ if(!s.history.length)$('#latencies').textContent='No completed comparison timings yet.'
+ else draw('latencies',{legend:{bottom:0},grid:{containLabel:true,left:5,right:12,top:12,bottom:50},xAxis:{type:'category',data:s.history.map(x=>x.time.slice(11,19))},yAxis:{type:'value'},series:['retrieval','generation'].map(name=>({name,type:'line',data:s.history.map(r=>r[name])}))})
+ horizontal('relations',s.graph,true)
+ horizontal('failuresChart',Object.fromEntries(replay.map(r=>[r.method,r.failures])))
+ horizontal('runtimeChart',Object.fromEntries(Object.entries(s.performance).map(([k,v])=>[k,v.p50_ms])))
+ draw('graphChart',{legend:{bottom:0},series:[{type:'pie',radius:['35%','60%'],data:Object.entries(a.graph?.current||{}).map(([name,value])=>({name,value}))}]})
+ if(s.validation.length)draw('validationChart',bars(s.validation,['sealed','pending']))
+ else $('#validationChart').textContent='Review data unavailable.'
+}
+async function research(i){
+ const s=await api('studio')
+ if(idx!==i)return
+ app.insertAdjacentHTML('afterbegin',card('V6 · measured results', '<p>V6 notebooks · '+s.labs.map(n=>'<a href="/api/studio/labs/'+n+'">Lab '+n+'</a>').join(' · ')+'</p><p>Draft labels · '+esc(s.snapshot)+' · compare only within the same sample and cutoff.</p>'+table(s.replay?.methods||[],['method','n','completed','failures','recall','ndcg','p50','p95'])+technical('Architecture replay and failures',s.replay)+technical('RRF weight sweep · validation',s.weights)+technical('Recent pipeline times and percentiles',s.performance)+technical('Graph distribution',s.graph)+technical('Review progress',s.validation)+technical('Adjudicated graph metrics and human agreement',{relations:s.relations,agreement:s.agreement})+technical('Historical validation · separate configurations',s.bench)))
+}
+
+const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}
+function pipelinePicker(box,r,payload,retry){
+ const panel=document.createElement('div')
+ panel.className='pick'
+ const only=currentArch()
+
+ if(r.pick==='method'){
+  panel.innerHTML='<h3>How should I search?</h3><p>'+r.scope.map(policyLink).join(' · ')+'</p>'+
+  '<p>BM25 finds exact terms and clause numbers. Dense matches paraphrases. Hybrid combines both rankings.</p>'+
+  '<label>Chunking <select id="split">'+opts(['structure','fixed','overlap','sentence','semantic'])+'</select></label>'+
+  '<label>Candidates <input id="depth" type="number" required min="1" max="40" value="20"></label>'+
+  '<label>Top K <input id="top" type="number" required min="1" max="20" value="'+cfg.top+'"></label>'+
+  '<label>RRF constant <input id="fusion" type="number" required min="1" max="200" value="20"></label>'+
+  '<div id="chunkOpts"></div><small>Semantic splitting uses embeddings. RRF applies to hybrid or graph fusion only.</small><br>'+
+  Object.entries(methodNames).map(([id,name])=>'<button data-method="'+id+'" '+(only==='neo'&&id==='bm25'?'disabled':'')+'>'+name+'</button>').join('')
+  const split=panel.querySelector('#split')
+  split.onchange=()=>{
+   panel.querySelector('#chunkOpts').innerHTML=split.value==='semantic'?'<label>Similarity <input type="number" required id="threshold" min="0" max="1" step=".01" value=".45"></label>':
+   ['fixed','overlap'].includes(split.value)?'<label>Words <input type="number" required id="size" min="32" max="512" value="256"></label>'+(split.value==='overlap'?'<label>Overlap <input type="number" required id="overlap" min="0" max="256" value="32"></label>':''):''
+  }
+ }else{
+  panel.innerHTML='<h3>'+methodNames[payload.retrieval]+' · evidence preview</h3>'+
+  r.preview.map(p=>'<p>'+ (payload.upload?'Attached PDF':policyLink(p.policy))+' · '+p.count+' candidates · '+p.ms+' ms</p>'+
+  p.sources.map(u=>details('Page '+u.page+' · clause '+(u.clause||'—')+' · score '+u.score.toFixed(4),'<p>'+esc(u.text)+'</p><small>'+esc(u.id)+'</small>'+raw({sources:u.source_ids,scores:u.signals}))).join('')).join('')+
+  '<p>Graph pipelines only <label>Rank weight <input id="weight" type="number" value="1" min=".1" max="5" step=".1"></label><label>Property depth <input id="hops" type="number" value="2" min="1" max="3"></label></p>'+
+  '<small>Advanced uses BGE. Other architectures skip cross-encoding. Ranking scores are not accuracy. Final runs repeat retrieval independently.</small><h3>'+(only?'Confirm this architecture':'Choose an architecture')+'</h3>'+
+  '<button data-reset="true">Change search</button>'+
+  (!only||only==='microsoft'?'<label>Microsoft equivalent mode <select id="gmode">'+opts(['local','global'])+'</select></label>':'')+
+  (only?[only]:archIds).map(id=>'<div><button data-arch="'+id+'" '+(id==='neo'&&(payload.upload||payload.retrieval==='bm25')?'disabled':'')+'>'+architectures[id][0]+'</button> <small>'+architectures[id][2]+'</small></div>').join('')
+ }
+ panel.onclick=e=>{
+  const {method,arch,reset}=e.target.dataset
+  if([...panel.querySelectorAll("input")].some(el=>!el.reportValidity()))return
+  if(reset){retry({retrieval:'',remember:false});return}
+  if(method){
+   if(!$('#depth').reportValidity()||!$('#fusion').reportValidity())return
+   retry({retrieval:method,split:$('#split').value,depth:+$('#depth').value,fusion_k:+$('#fusion').value,top:+$('#top').value,size:Number($('#size')?.value||256),overlap:Number($('#overlap')?.value??32),threshold:Number($('#threshold')?.value??.45)})
+  }
+  if(arch)retry({architecture:arch,confirmed:true,graph_mode:arch==='microsoft'?$('#gmode').value:'local',graph_weight:+$('#weight').value,traversal:+$('#hops').value})
+ }
+ box.append(panel)
+}
+function studioRuns(t){
+ if(!t.runs[0]?.architecture)return t.runs.map(answerHTML).join('')
+ const rec=t.context.recommendation,dual=t.runs.length===2
+ const rows=t.runs.map(r=>({
+  retrieval:r.method,architecture:r.architecture,chunking:r.split,reranker:r.traces.some(a=>a.reranker)?'BGE':'—',
+  graph:r.traces.some(a=>a.graph)?r.architecture:'—',evidence:r.documents.reduce((n,d)=>n+d.citations.length,0),
+  grounding:r.status,validation_ndcg10:rec?.historical_validation?.[r.method]?.ndcg10??'N/A',
+  claim_pass:r.traces.map(a=>a.estimate?.claim_pass_rate?.toFixed(2)??'—').join(' / '),
+  term_coverage:r.traces.map(a=>a.estimate?.query_term_coverage?.toFixed(2)??'—').join(' / '),
+  recall:r.traces.map(a=>a.ground_truth?.recall??'N/A').join(' / '),tokens:r.tokens??'—',...r.timings
+ }))
+ return (dual?'<p><b>AI recommendation · '+esc(rec.retrieval+' / '+rec.architecture)+'</b> '+esc(rec.reason)+'</p>'+technical('Selection signals and historical validation · not live quality',rec):'')+
+ '<div class="'+(dual?'dual':'single')+'">'+t.runs.map((r,i)=>card((dual?(i?'AI choice':'Your choice'):rec?'Automatic':'Manual')+' · '+architectures[r.architecture][0],
+ answerHTML(r)+'<p><small>'+methodNames[r.method]+' · '+esc(r.split)+' · '+esc(r.configuration?.reranker||'none')+' reranking · '+r.timings.total+' ms</small></p>'+
+ technical('Executed configuration and limitations',{...r.configuration,limit:architectures[r.architecture][2]})+
+ (!dual&&rec?details('Why this approach?',esc(rec.reason)+raw(rec)):'')+
+ r.traces.map(a=>details('Evaluation and evidence estimates','<p>Ground truth</p>'+(typeof a.ground_truth==='string'?esc(a.ground_truth):raw(a.ground_truth||'Unavailable'))+
+ technical('Evidence estimates · lexical coverage and claim checks',a.estimate))+technical('Technical details · ranking, paths, timings and generation',a)).join(''))).join('')+'</div>'+
+ (dual?(t.context.agreement?'<p>Both approaches chose the same configuration. Each ran independently.</p>':'')+'<h3>Comparison · time in milliseconds</h3><p>Validation NDCG@10 describes historical retrieval only. Term coverage and claim pass rates are estimates. Runs execute sequentially and may share cached embeddings.</p>'+table(rows,Object.keys(rows[0]))+'<p>'+esc(t.context.verdict)+'</p>':'')+
+ technical('End-to-end time and process resources',{ms:t.ms,...t.resources,routing:t.context.timings,first_token:'Unavailable · non-streaming model',cost:'No configured price'})
+}

@@ -60,7 +60,9 @@ def settings():return Settings(**(recent('settings',1) or [{}])[0]).model_dump()
 def model_status():
     from agent.generation import health
     from agent.routing import profile
-    return dict(**health(),profile=profile(),evaluation=artifact(Path('docs/v4/metrics.json')))
+    from huggingface_hub import try_to_load_from_cache
+    cached=try_to_load_from_cache('sentence-transformers/all-MiniLM-L6-v2','config.json')
+    return dict(encoder_available=isinstance(cached,str),**health(),profile=profile(),evaluation=artifact(Path('docs/v4/metrics.json')))
 @app.post('/api/settings')
 def configure(s:Settings):
     if s.model!=settings()['model'] and s.model not in model_status()['models']:raise HTTPException(422,'Select an installed local generation model')
@@ -186,3 +188,6 @@ contract.attach(app,lock)
 
 from agent.review import router as review_router
 app.include_router(review_router)
+
+from agent import studio
+studio.attach(app,sql)

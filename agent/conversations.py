@@ -12,6 +12,26 @@ Method=Literal['naive','bm25','dense','hybrid','bge','graph']
 class Prompt(BaseModel):
     model_config=ConfigDict(str_strip_whitespace=True,extra='forbid')
     question:str=Field(min_length=2,max_length=800)
+    interactive:bool=False
+    assistant_mode:Literal['automatic','comparison','manual']='automatic'
+    size:int=Field(default=256,ge=32,le=512)
+    overlap:int=Field(default=32,ge=0,le=256)
+    threshold:float=Field(default=.45,ge=0,le=1)
+    traversal:int=Field(default=2,ge=1,le=3)
+    graph_weight:float=Field(default=1,gt=0,le=5)
+    llm:str=Field(default='',max_length=120)
+    temperature:float=Field(default=0,ge=0,le=.5)
+    budget:int=Field(default=3072,ge=2048,le=4096)
+    output_limit:int=Field(default=256,ge=96,le=512)
+    reranker:Literal['','none','bge']=''
+    retrieval:Literal['','bm25','dense','hybrid']=''
+    architecture:Literal['','naive','advanced','modular','graph','microsoft','light','property','neo']=''
+    solo:bool=False
+    confirmed:bool=False
+    split:Literal['structure','fixed','overlap','sentence','semantic']='structure'
+    fusion_k:int=Field(default=20,ge=1,le=200)
+    depth:int=Field(default=20,ge=1,le=40)
+    graph_mode:Literal['local','global']='local'
     thread:str=''
     upload:str=Field(default='',pattern=r'^(?:pdf-[0-9a-f]{64})?$')
     policy:str=''
@@ -69,7 +89,10 @@ def attach(app,sql,lock,settings):
         a=[]
         for key,body in sql('SELECT id,body FROM dialogue'):
             for t in json.loads(body):
-                a.append(dict(thread=key,**{k:t[k] for k in ('time','question','status','ms','id')}))
+                a.append(dict(thread=key,mode=t['input'].get('assistant_mode','legacy'),
+                        retrieval=[r['method'] for r in t['runs']],architecture=[r.get('architecture','legacy') for r in t['runs']],
+                        models=[r.get('configuration',{}).get('llm') for r in t['runs']] or [t['context'].get('model')],
+                        measured=any(isinstance(v.get('ground_truth'),dict) for r in t['runs'] for v in r.get('traces',[])),**{k:t[k] for k in ('time','question','status','ms','id')}))
         a.sort(key=lambda x:x['time'],reverse=True)
         return dict(registry=len(dialog.registry),chats=len(chats()),queries=len(a),average=round(sum(x['ms'] for x in a)/len(a),1) if a else None,
             statuses=dialog.Counter(x['status'] for x in a),feedback=dict(sql('SELECT reason,count(*) FROM reactions GROUP BY reason')),recent=a[:100],failures=[x for x in a if x['status']!='answer'][:50])
@@ -89,7 +112,8 @@ def attach(app,sql,lock,settings):
         if x.thread and x.methods:raise HTTPException(422,'Run custom experiments separately')
         cfg=settings()
         prior=(ephemeral[x.thread] if x.thread in ephemeral else get(x.thread)['turns']) if x.thread else []
-        if not x.methods:x=x.model_copy(update={'top':cfg['top'],'rerank':cfg['chat_bge']})
+        if x.methods and x.interactive:raise HTTPException(422,'Interactive mode cannot run a legacy batch')
+        if not x.methods and not x.interactive:x=x.model_copy(update={'top':cfg['top'],'rerank':cfg['chat_bge']})
         if x.regenerate:
             if not prior:raise HTTPException(422,'No previous question')
             x=Prompt(**prior[-1]['input']).model_copy(update={'thread':x.thread,'regenerate':True})
@@ -107,7 +131,51 @@ def attach(app,sql,lock,settings):
                 methods=x.methods or [cfg['mode']]
                 yield packet(progress='Identifying relevant policies')
                 ctx=await asyncio.to_thread(routing.route,x,prev,cfg)
-                if ctx.get('route')=='pdf':
+                if x.interactive and not x.methods:
+                    from agent import interactive as ui,comparison
+                    if ctx['route']=='social' or x.question.lower().strip('!. ') in ('ok','okay','how are you','nice','cool','great'):
+                        ctx.update(route='social',status='answer',requires_retrieval=False,message='')
+                        yield packet(progress='Writing a reply with the local model…')
+                        try:
+                            async for delta in ui.casual(x,ctx,cfg,prior):
+                                yield packet(delta=delta)
+                        except Exception:
+                            ctx.update(status='failed',message='The local chat model did not respond. Check Ollama and the installed model in Settings.')
+                    elif ctx.get('clarification') and ctx['status']=='ready':
+                        ctx.update(status='clarify',route='clarify',message='Which edition matches your policy? Choose its UIN below.')
+                    elif ctx['status']=='ready':
+                        mode=x.assistant_mode
+                        if x.solo and mode!='manual':
+                            yield packet(error='Architecture pages require a locked manual configuration.');return
+                        if mode!='automatic':
+                            if mode=='comparison' and not x.retrieval:
+                                yield packet(result=dict(pick='method',scope=ctx['policies']));return
+                            issue=ui.incompatible(x)
+                            if issue:
+                                yield packet(error=issue);return
+                            if mode=='comparison' and not x.confirmed:
+                                yield packet(progress='Retrieving evidence with '+x.retrieval)
+                                samples=await asyncio.to_thread(ui.preview,x,ctx,sql)
+                                yield packet(result=dict(pick='architecture',preview=samples));return
+                        docs=await asyncio.to_thread(ui.corpus,x,ctx,sql)
+                        plans=[] if mode=='automatic' else [x]
+                        if mode!='manual':
+                            yield packet(progress='Checking the question and available evidence')
+                            auto,rec=await asyncio.to_thread(comparison.plan,x,ctx,docs,cfg)
+                            ctx['recommendation']=rec
+                            plans.append(auto)
+                        ctx['execution_order']=['selected','recommended'] if mode=='comparison' else [mode]
+                        for plan in plans:
+                            if await request.is_disconnected():return
+                            yield packet(progress='Checking sources · '+plan.retrieval+' / '+plan.architecture)
+                            options=dict(cfg,model=plan.llm or cfg['model'],temperature=plan.temperature,context_size=plan.budget,max_tokens=plan.output_limit)
+                            runs.append(await asyncio.to_thread(comparison.run,plan,ctx,docs,options))
+                            if mode=='comparison' and len(runs)==1:
+                                yield packet(verified_branch=runs[0])
+                        if mode=='comparison':
+                            ctx['agreement']=runs[0]['configuration']==runs[1]['configuration']
+                            ctx['verdict']=comparison.verdict(runs)
+                elif ctx.get('route')=='pdf':
                     yield packet(progress='Searching the attached PDF and checking relevant clauses…')
                     ctx['pdf']=uploads.info(sql,x.upload)
                     yield packet(progress='Ranking passages and checking the answer against the PDF…')
@@ -141,4 +209,3 @@ def attach(app,sql,lock,settings):
                 else:sql('INSERT INTO dialogue VALUES(?,?,?,?)',(key,x.question[:64],turn['time'],body))
             yield packet(result=turn,thread=key if not x.methods else '')
         return StreamingResponse(events(),media_type='application/x-ndjson',headers={'Cache-Control':'no-store'})
-
