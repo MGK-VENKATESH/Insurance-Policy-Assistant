@@ -73,7 +73,7 @@ async function research(i){
     'Recall@5':m.context_recall5.toFixed(4),'Recall@10':m.context_recall10.toFixed(4)})),
     ['method','NDCG@10','MRR@10','Recall@5','Recall@10'])).join('')
  const pending=s.v62?.benchmark?'':'<p>Independent retrieval scores are pending review and adjudication.</p>'
- app.insertAdjacentHTML('afterbegin',card('V6.2 · Retrieval evaluation',reports+pending+
+ app.insertAdjacentHTML('afterbegin',card('V6.3 · Retrieval evaluation',reports+pending+
   '<p>These measures track retrieved evidence. Answer support and complete exclusions require separate checks.</p>'))
 }
 

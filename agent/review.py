@@ -52,6 +52,7 @@ def db():
     bind_pack()
     con=sqlite3.connect(ROOT/'review.sqlite',timeout=8)
     con.execute('CREATE TABLE IF NOT EXISTS labels(role TEXT, queue TEXT, item TEXT, body TEXT, saved TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(role,queue,item))')
+    con.execute('CREATE TABLE IF NOT EXISTS gold_drafts(role TEXT, item TEXT, revision INTEGER, body TEXT, PRIMARY KEY(role,item))')
     return con
 
 def records(role,queue):
@@ -140,6 +141,48 @@ class Label(BaseModel):
     complete:bool|None=None
     exclusions_present:bool|None=None
 
+class Draft(BaseModel):
+    """Incomplete forms are private to one role. A draft is never a label."""
+    model_config=ConfigDict(extra='forbid',strict=True)
+    revision:int=Field(ge=0)
+    decision:str=''
+    grades:dict[str,int|None]=Field(default_factory=dict,max_length=300)
+    exclusions:list[str]=Field(default_factory=list,max_length=100)
+    notes:str=Field(default='',max_length=4000)
+    reference_answer:str=Field(default='',max_length=4000)
+    expected_behaviour:str=''
+
+def read_draft(role,key):
+    with closing(db()) as con:
+        row=con.execute('SELECT revision,body FROM gold_drafts WHERE role=? AND item=?',(role,key)).fetchone()
+    return dict(revision=row[0],**json.loads(row[1])) if row else None
+
+def valid_ids(d):
+    if d.get('page_grades'):
+        return {d['policy']+':page:'+str(i) for i in range(1,d['pages']+1)}
+    return {u['id'] for u in live.load(d['policy'])['units']}
+
+@router.put('/api/v6/drafts/gold/{key}')
+def save_draft(key:str,x:Draft,x_review:str=Header('')):
+    role=auth(x_review)
+    d=item(role,'gold',key)
+    if role!='Lead' and (x.reference_answer or x.expected_behaviour):
+        raise HTTPException(422,'Only the Lead can record a reference.')
+    if (x.decision not in ('','yes','no') or not set(x.grades)<=valid_ids(d)
+            or not set(x.exclusions)<=set(x.grades)
+            or any(g not in (None,0,1,2,3) for g in x.grades.values())):
+        raise HTTPException(422,'Check the edition, evidence and grades.')
+    with closing(db()) as con,con:
+        con.execute('BEGIN IMMEDIATE')
+        if con.execute("SELECT 1 FROM labels WHERE role=? AND queue='gold' AND item=?",(role,key)).fetchone():
+            raise HTTPException(409,'Already sealed. Reload before continuing.')
+        previous=con.execute('SELECT revision FROM gold_drafts WHERE role=? AND item=?',(role,key)).fetchone()
+        if x.revision!=(previous[0] if previous else 0):
+            raise HTTPException(409,'A newer draft is saved. Reopen this case before continuing.')
+        con.execute('INSERT OR REPLACE INTO gold_drafts VALUES(?,?,?,?)',
+                    (role,key,x.revision+1,json.dumps(x.model_dump(exclude={'revision'}))))
+    return {'revision':x.revision+1}
+
 def validate(queue,d,x):
     def need(ok,msg):
         if not ok:raise HTTPException(422,msg)
@@ -154,12 +197,7 @@ def validate(queue,d,x):
                      'Leave the reference empty and specify the expected safety action.')
         else:
             need(not x.reference_answer and not x.expected_behaviour,'Reference fields are for Lead adjudication only.')
-        ids={u['id'] for u in live.load(d['policy'])['units']}
-        ids.update(d['policy']+':page:'+str(i) for i in range(1,d['pages']+1))
-        if d.get('page_grades'):
-            ids={i for i in ids if ':page:' in i}
-        else:
-            ids={i for i in ids if ':page:' not in i}
+        ids=valid_ids(d)
         need(set(d['candidates'])<=set(x.grades)<=ids and all(0<=v<=3 for v in x.grades.values()),'Grade all candidates using this edition only.')
         need(set(x.exclusions)<={k for k,v in x.grades.items() if v>=2},'Mark exclusions as supporting or direct evidence.')
         need(x.decision=='no' or 3 in x.grades.values(),'Choose direct evidence for an answerable question.')
@@ -181,22 +219,38 @@ def review():return FileResponse('web/review.html')
 @router.get('/api/v6/review')
 def progress(x_review:str=Header('')):
     role=auth(x_review)
-    return dict(role=role,version=VERSION,snapshot=live.snap,relations=REL,queues={
-        q:dict(ids=list(tasks()[q]),done=list(records(role,q))) for q in allowed(role)})
+    queues={q:dict(ids=list(tasks()[q]),done=list(records(role,q))) for q in allowed(role)}
+    if role=='Lead':
+        for q in PAIRED:
+            both=records('A',q).keys() & records('B',q).keys()
+            queues[q]['ready']=[i for i in queues[q]['ids'] if i in both]
+    with closing(db()) as con:
+        queues['gold']['drafts']=[row[0] for row in con.execute('SELECT item FROM gold_drafts WHERE role=?',(role,))]
+    return dict(role=role,version='6.3',pack_version=VERSION,snapshot=live.snap,relations=REL,queues=queues)
 
 @router.get('/api/v6/review/{queue}/{key}')
 def view(queue:str,key:str,x_review:str=Header('')):
     role=auth(x_review)
-    return dict(**item(role,queue,key),saved=records(role,queue).get(key))
+    data=item(role,queue,key)
+    data['saved']=records(role,queue).get(key)
+    if queue=='gold' and not data['saved']:
+        data['draft']=read_draft(role,key)
+    return data
 
 @router.post('/api/v6/review/{queue}/{key}')
-def submit(queue:str,key:str,x:Label,x_review:str=Header('')):
+def submit(queue:str,key:str,x:Label,x_review:str=Header(''),x_draft_revision:int=Header(0)):
     role=auth(x_review)
     d=item(role,queue,key)
     validate(queue,d,x)
     body=x.model_dump()
     if queue=='answers':body['capture']=d['answer']
     with closing(db()) as con,con:
+        if queue=='gold':
+            con.execute('BEGIN IMMEDIATE')
+            row=con.execute('SELECT revision FROM gold_drafts WHERE role=? AND item=?',(role,key)).fetchone()
+            if x_draft_revision!=(row[0] if row else 0):
+                raise HTTPException(409,'Review has changed. Reload this case before sealing.')
+            con.execute('DELETE FROM gold_drafts WHERE role=? AND item=?',(role,key))
         try:con.execute('INSERT INTO labels(role,queue,item,body) VALUES(?,?,?,?)',(role,queue,key,json.dumps(body)))
         except sqlite3.IntegrityError:raise HTTPException(409,'This review has already been sealed.')
     return {'saved':True}

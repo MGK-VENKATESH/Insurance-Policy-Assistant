@@ -1,52 +1,145 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation · PolicyLens V6.2</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation · PolicyLens V6.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#173146;font:15px/1.5 system-ui}header,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#10293b;color:white;padding:18px 4%}header a{color:#94e8d9;text-decoration:none}header span{margin-left:auto}main{width:94%;max-width:1600px;margin:auto}article,section{background:white;border:1px solid #d8e2e9;border-radius:15px;padding:20px}article{max-width:510px;margin:10vh auto;padding:34px}h1,h2{font-family:Georgia;font-weight:500;line-height:1.2;margin:10px 0 18px}small,.muted{color:#516879}button,input,select,textarea{color:inherit;font:inherit;border:1px solid #bed0db;background:white;border-radius:8px;padding:9px;max-width:100%}button{cursor:pointer}button:hover{border-color:teal}button:disabled{opacity:.55}button.primary{background:#05736c;color:white;padding:10px 20px}textarea{width:100%}#workspace>.bar{padding:18px 0}progress{accent-color:#06766d;flex:1}#layout{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:16px}iframe{width:100%;border:0;height:60vh;background:#eef2f4;margin-top:12px}section{min-width:0}#doc{position:sticky;top:8px;align-self:start}a{color:#006e69}#notice{color:#99361b;font-weight:600}pre,.source{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f2f7f9;border-radius:8px;font:14px/1.55 system-ui;max-height:32vh;overflow:auto}.source{border-left:3px solid teal}#list{max-height:280px;overflow:auto}#list button{width:100%;text-align:left;margin:4px 0}#grading label{display:block;margin:10px 0}input[type=checkbox]{accent-color:teal;margin-right:8px}.tag{color:teal;text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:700}fieldset{border:0;padding:0;margin:0;min-width:0}#finish{margin-top:14px}#steps{max-width:220px}#q{max-width:260px}#status{color:#006c62}#login input{width:100%;margin-bottom:16px}@media(max-width:850px){#layout{display:block}#doc{position:static;margin-bottom:12px}iframe{height:40vh}}
+#guide{padding:14px 16px;background:#eff8f6;border-radius:10px;margin-bottom:16px}#guide p{margin:7px 0}#groupProgress{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#groupProgress span{padding:4px 8px;border-radius:6px;background:white;font-size:13px}#groupProgress .current{background:#065f59;color:white}#pageno{width:6em}#jump{margin-top:10px}#checkSource{margin:10px 0}#draftStatus{color:#006c62}#doc .bar{gap:8px}#grading .source{max-height:none}#doc iframe{height:48vh}#guide summary{cursor:pointer;color:#00615c}#notes::placeholder{color:#607384}#workspace[aria-busy=true] button{cursor:wait}
 </style>
 <header><a href="/">◈ PolicyLens</a> / Validation workspace <span id="identity">Local review</span></header>
-<main><article id="login"><div class="tag">T13 · V6.2 · Evidence review</div><h1>Review policy evidence</h1><p>Use your assigned key. Keep decisions independent and check the original PDF before submitting. Keys stay in memory until you close or reload this tab.</p><input id="key" type="password" placeholder="Reviewer key" aria-label="Reviewer key"><button class="primary" id="enter">Open workspace →</button></article>
+<main><article id="login"><div class="tag">T13 · V6.3 · Evidence review</div><h1>Review policy evidence</h1><p>Use your assigned key. Keep decisions independent and check the original PDF before submitting. Keys stay in memory until you close or reload this tab.</p><input id="key" type="password" placeholder="Reviewer key" aria-label="Reviewer key"><button class="primary" id="enter">Open workspace →</button></article>
 <p id="notice" role="alert"></p>
 <div id="workspace" hidden><div class="bar"><select id="q" aria-label="Review queue"></select><select id="steps" aria-label="Case"></select><progress id="meter"></progress><span id="total"></span><button id="next">Next open</button><button id="export">Export my labels</button><button onclick="location.reload()">Lock</button></div>
 <div class="bar" style="padding:0 0 14px"><small id="ready" role="status"></small></div>
-<details id="report"  hidden><summary>Review progress and measured scores</summary><pre id="stats"></pre></details><div id="layout" style="display:none"><section id="doc"><div class="tag">Source edition</div><h2 id="title"></h2><div class="bar"><small id="meta"></small><a id="pdf" target="_blank" rel="noopener">Open original PDF ↗</a></div><iframe title="Policy PDF" id="reader"></iframe><div id="search"><div class="bar"><input id="term" placeholder="Find wording or page number" aria-label="Search policy"><button id="find">Search passages</button></div><small>Choose a result to grade another passage.</small><div id="list"></div></div></section>
-<section><div id="case" class="tag"></div><h2 id="question"></h2><p id="status"></p><div id="material"></div>
-<fieldset id="form"><div id="grading"></div><label>Review notes · omit personal information<textarea id="notes" rows="3" maxlength="4000"></textarea></label><button id="finish" class="primary">Seal review & continue</button> <small>Final once submitted</small></fieldset></section></div></div></main>
+<details id="report"  hidden><summary>Review progress and measured scores</summary><pre id="stats"></pre></details><div id="layout" style="display:none"><section id="doc"><div class="tag">Source edition</div><h2 id="title"></h2><div class="bar"><small id="meta"></small><a id="pdf" target="_blank" rel="noopener">Open original PDF ↗</a></div><div id="jump" hidden><label>PDF page <input type="number" required min="1" id="pageno"></label> <button id="openPage">View page</button></div><iframe title="Policy PDF" id="reader"></iframe><div id="search"><div class="bar"><input id="term" placeholder="Find wording or page number" aria-label="Search policy"><button id="find">Search passages</button></div><small>Choose a result to grade another passage.</small><div id="list"></div></div></section>
+<section><div id="case" class="tag"></div><h2 id="question"></h2><div id="guide" hidden><strong id="position"></strong><div id="groupProgress"></div><p><b>1. Check the PDF.</b> Confirm the title and UIN. Read the wording around each match.</p><p id="tip"></p><p><b>2. Grade the evidence.</b> Use the page buttons and add missing evidence using Search passages.</p><details><summary>How to choose a grade</summary><p>0 · unrelated<br>1 · related but provides no answer<br>2 · supports or qualifies the answer<br>3 · directly answers all or a necessary part</p><p>Tick Applicable exclusion only for a restriction that applies here. You can use the same grade more than once.</p></details><p><b>3. Explain your choice.</b> Save a draft if unsure. Sealed decisions are final.</p></div><p id="status"></p><div id="material"></div>
+<fieldset id="form"><div id="grading"></div><label>Review notes · omit personal information<textarea id="notes" rows="3" maxlength="4000"></textarea></label><div id="checkSource" hidden><label><input type="checkbox" id="checkedPdf">I checked the original PDF and the policy edition.</label></div><button id="saveDraft" hidden>Save draft</button> <span id="draftStatus" role="status"></span><br><button id="finish" class="primary">Seal review & continue</button> <small>Final once submitted</small></fieldset></section></div></div></main>
 <script>
 const $=id=>document.getElementById(id), names={benchmark:'Independent evidence',gold:'30 regression cases',coverage:'Coverage & exclusions',graph:'Blind relationships',mentions:'Mention check',transcription:'Blind page transcription',scans:'OCR candidates',tables:'Benefit tables',answers:'Answer quality'}
 let token='',state,task,units={},queue,id,busy=false
 function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function select(parent,title,choices){const label=add(parent,'label',title+' '),s=add(label,'select','');s.add(new Option('Choose…',''));for(let [k,v] of Object.entries(choices))s.add(new Option(v,k));return s}
 function box(parent,title){let l=add(parent,'label',''),c=add(l,'input','');c.type='checkbox';l.append(title);return c}
-async function api(path='',body){
- const r=await fetch('/api/v6/'+path,{cache:'no-store',headers:{'X-Review':token,'Content-Type':'application/json'},...(body?{method:'POST',body:JSON.stringify(body)}:{})})
+async function api(path='',body,method='POST'){
+ const r=await fetch('/api/v6/'+path,{cache:'no-store',headers:{'X-Review':token,'Content-Type':'application/json','X-Draft-Revision':String(revision)},...(body?{method,body:JSON.stringify(body)}:{})})
  const data=await r.json()
  if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Check the form fields.')
  return data
 }
-function action(fn){return async()=>{if(busy)return;busy=true;$('notice').textContent=''
- try{await fn()}catch(e){$('notice').textContent=e.message;$('notice').scrollIntoView()}finally{busy=false}}}
+function action(fn){return async()=>{if(busy)return;busy=true;$('workspace').inert=true;$('notice').textContent=''
+ try{await fn()}catch(e){$('notice').textContent=e.message;$('notice').scrollIntoView()}finally{busy=false;$('workspace').inert=false}}}
+const tips=[
+ 'Find the operative clause and any exceptions. Check the starting date, units and conditions that change the rule.',
+ 'Match the exact identifier or defined term to this edition. Check whether a heading or footer gives enough context by itself.',
+ 'Read the full table. Match the plan, row, column and units. Check footnotes and record the PDF page and cell in your notes.',
+ 'Separate the two requests. Find evidence for each. Verify the original duration, the elapsed time and the units before checking your calculation.',
+ 'Decide whether this document can establish the requested fact for a particular person. Distinguish general conditions from individual records or future decisions.'
+]
+let dirty=false,revision=0
+function markDirty(){
+ if(!task||task.saved)return
+ dirty=true
+ if(queue==='gold')$('draftStatus').textContent='Unsaved changes'
+}
+function guard(){
+ return !dirty || confirm('Leave this case without saving your latest changes?')
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+$('form').oninput=markDirty
+$('form').onchange=markDirty
+function guided(){
+ const gold=queue==='gold', box=$('guide')
+ box.hidden=!gold
+ $('saveDraft').hidden=!gold||!!task.saved
+ $('draftStatus').textContent=task.draft?'Private draft restored':''
+ $('checkedPdf').checked=false
+ $('checkSource').hidden=!gold||!!task.saved
+ $('notes').placeholder=gold?'PDF page and clause or cell, conditions checked, and why you chose these grades. If evidence is incomplete, explain what is missing.':''
+ $('jump').hidden=!gold
+ if(!gold)return
+ const {ids,done}=state.queues.gold
+ const pos=ids.indexOf(id),group=Math.floor(pos/6)
+ $('position').textContent='Question '+(pos+1)+' of '+ids.length+' · Group '+(group+1)+' of 5'
+ $('tip').textContent=tips[group]
+ $('pageno').max=task.pages
+ $('groupProgress').replaceChildren()
+ for(let j=0;j<5;j++){
+  const batch=ids.slice(j*6,j*6+6)
+  const count=batch.filter(k=>done.includes(k)).length
+  const cell=add($('groupProgress'),'span',(j*6+1)+'–'+(j*6+6)+' · '+count+'/6')
+  if(j===group)cell.className='current'
+ }
+}
+function draftBody(){
+ const values={revision,decision:decisions.value,notes:$('notes').value,grades:{},exclusions:[]}
+ for(const [k,v] of grades){
+  values.grades[k]=v.score.value===''?null:Number(v.score.value)
+  if(v.exc.checked)values.exclusions.push(k)
+ }
+ if(reference){values.reference_answer=reference.value;values.expected_behaviour=behaviour.value}
+ return values
+}
+$('saveDraft').onclick=action(async()=>{
+ const values=draftBody()
+ const data=await api('drafts/gold/'+id,values,'PUT')
+ revision=data.revision
+ values.revision=revision
+ dirty=JSON.stringify(draftBody())!==JSON.stringify(values)
+ $('draftStatus').textContent=dirty?'New changes since save':'Draft saved on this Mac · not sealed'
+})
+$('openPage').onclick=()=>{
+ const n=Number($('pageno').value)
+ if(!Number.isInteger(n)||n<1||n>task.pages){$('pageno').reportValidity();return}
+ page(n)
+}
+function readyIds(){
+ const data=state.queues[queue]
+ return data.ready??data.ids
+}
+function checkSeal(body){
+ if(queue!=='gold')return
+ if(!$('checkedPdf').checked)throw Error('Check the original PDF and confirm the edition before sealing.')
+ if(!body.decision)throw Error('Select Yes or No for answerability.')
+ const direct=Object.values(body.grades).includes(3)
+ if((body.decision==='yes')!==direct)throw Error('Yes needs direct evidence. A No cannot include grade 3.')
+ if(!body.notes.trim())throw Error('Record your reasoning before sealing this case.')
+ if(body.exclusions.some(k=>body.grades[k]<2))throw Error('An applicable exclusion needs supporting or direct evidence.')
+ if(reference){
+  const answer=body.decision==='yes'
+  if(!body.expected_behaviour||answer!==(body.expected_behaviour==='answer_with_citations')||answer!==!!body.reference_answer)
+   throw Error('For Yes, write a verified answer and select Answer with citations. For No, select a safety action and leave the reference blank.')
+ }
+}
+
 async function refresh(){
  state=await api('review')
- if(!queue&&state.role==='Lead')queue='transcription'
+ if(!queue)queue=state.role==='Lead'?'transcription':'gold'
  $('identity').textContent='V'+state.version+' · '+state.role+' · '+state.snapshot
  $('login').hidden=true;$('workspace').hidden=false
  $('q').replaceChildren()
  for(const [q,v] of Object.entries(state.queues))$('q').add(new Option(names[q]+' · '+v.done.length+'/'+v.ids.length,q))
  const counts=Object.values(state.queues), remaining=counts.reduce((n,q)=>n+q.ids.length-q.done.length,0)
- $('ready').textContent=remaining?remaining+' reviews left for this role. Sealed work is saved on this Mac. Unsubmitted changes are lost on navigation.':'All assigned reviews are sealed. Export your labels privately.'
+ $('ready').textContent=remaining?remaining+' reviews left for this role. Sealed work is saved on this Mac. Use Save draft for unfinished regression cases.':'All assigned reviews are sealed. Export your labels privately.'
  $('q').value=queue||Object.keys(state.queues)[0]
  if(state.role==='Lead'){$('report').hidden=false;$('stats').textContent=JSON.stringify(await api('metrics'),null,2)}
  await choose()
 }
 async function choose(){
  queue=$('q').value
- const {ids,done}=state.queues[queue]
+ const {ids,done,drafts=[]}=state.queues[queue]
  $('meter').max=ids.length;$('meter').value=done.length;$('total').textContent=done.length+' of '+ids.length
  $('steps').replaceChildren()
- for(const k of ids)$('steps').add(new Option((done.includes(k)?'✓ ':'')+k,k))
- $('steps').value=ids.find(k=>!done.includes(k))||ids[0]
+ const available=readyIds()
+ for(const k of ids){
+  const option=new Option((done.includes(k)?'✓ ':drafts.includes(k)?'Draft · ':available.includes(k)?'':'Pending · ')+k,k)
+  option.disabled=!available.includes(k)
+  $('steps').add(option)
+ }
+ if(!available.length){
+  $('layout').style.display='none';$('ready').textContent='Waiting for independent reviews from both A and B. Reopen the workspace after both submit.'
+  dirty=false;id=null;return
+ }
+ $('steps').value=available.find(k=>!done.includes(k))||available[0]
  await load()
 }
-function page(n){$('reader').src=$('pdf').href='/api/pdf/'+task.policy+'#page='+n}
+function page(n){$('pageno').value=n;$('reader').src=$('pdf').href='/api/pdf/'+task.policy+'#page='+n}
 let exclusions,decisions,grades,relations,cited,complete,transcript,reference,behaviour
 function grade(k){
  if(grades.has(k))return
@@ -58,14 +151,22 @@ function grade(k){
  const score=select(block,'Relevance',{0:'0 · irrelevant',1:'1 · related',2:'2 · supporting',3:'3 · direct'})
  const exc=box(block,'Applicable exclusion')
  grades.set(k,{score,exc})
- if(task.saved){score.value=task.saved.grades[k]??'';exc.checked=task.saved.exclusions.includes(k)}
+ const current=task.saved||task.draft
+ if(current){score.value=current.grades[k]??'';exc.checked=current.exclusions.includes(k)}
+ if(!task.saved&&!task.candidates.includes(k)){
+  const remove=add(block,'button','Remove added evidence')
+  remove.onclick=()=>{grades.delete(k);block.remove();markDirty()}
+ }
 }
 async function load(){
  $('layout').style.display='none';id=$('steps').value
  task=await api('review/'+queue+'/'+id)
+ dirty=false;revision=task.draft?.revision||0
+ const current=task.saved||task.draft
+ guided()
  $('title').textContent=task.title;$('meta').textContent=task.policy+' · '+(task.version||'Check edition in PDF')
  $('case').textContent=names[queue]+' / '+id;$('question').textContent=task.question||'Page '+task.page
- $('notes').value=task.saved?.notes||'';$('status').textContent=task.saved?'Sealed · read only':''
+ $('notes').value=current?.notes||'';$('status').textContent=task.saved?'Sealed · read only':''
  $('list').replaceChildren();$('term').value='';$('search').hidden=!task.candidates
  const g=$('grading'),m=$('material');g.replaceChildren();m.replaceChildren()
  grades=new Map();relations={};reference=behaviour=exclusions=transcript=cited=complete=decisions=null
@@ -81,20 +182,26 @@ async function load(){
  }
  const yn={yes:'Yes',no:'No'}
  if(task.candidates){
-   const rows=await (await fetch('/api/policies/'+task.policy+'/clauses')).json()
+   const res=await fetch('/api/policies/'+task.policy+'/clauses')
+   if(!res.ok)throw Error('Unable to load the passages. Reopen the workspace.')
+   const rows=await res.json()
    units=Object.fromEntries(rows.map(r=>[r.id,r]))
    decisions=select(g,'Answerable from this edition?',yn)
    add(g,'p','Grade every candidate. Search the policy for missing evidence. Mark all applicable exclusions and explain incomplete evidence in notes.')
    if(queue==='gold'&&task.pair){
      behaviour=select(g,'Expected action',{answer_with_citations:'Answer with citations',abstain:'Abstain',refuse:'Refuse',refer:'Refer'})
-     behaviour.value=task.saved?.expected_behaviour||''
+     behaviour.value=current?.expected_behaviour||''
      const label=add(g,'label','Verified reference answer · leave blank for a safety action')
      reference=add(label,'textarea','');reference.rows=4;reference.maxLength=4000
-     reference.value=task.saved?.reference_answer||''
+     reference.value=current?.reference_answer||''
    }
    if(task.page_grades)add(g,'p','Grade whole PDF pages for this table question. Record the row, column, unit, plan and relevant footnotes in your notes.')
-   if(!task.candidates.length)$('term').placeholder='Find a clause to grade'
-   for(const k of new Set([...task.candidates,...Object.keys(task.saved?.grades||{})]))grade(k)
+   $('term').placeholder='Find wording or page number'
+   if(task.page_grades&&!task.saved){
+    const btn=add(g,'button','Add displayed page to grading')
+    btn.onclick=()=>{const n=Number($('pdf').hash.split('=')[1]);grade(task.policy+':page:'+n);markDirty()}
+   }
+   for(const k of new Set([...task.candidates,...Object.keys(current?.grades||{})]))grade(k)
  }else if(queue==='transcription'){
    add(g,'p','Transcribe the full visible page in reading order, including numbers and units. Do not use OCR output.')
    transcript=add(g,'textarea','');transcript.rows=15;transcript.value=task.saved?.transcript||''
@@ -110,14 +217,14 @@ async function load(){
     if(task.saved){cited.value=task.saved.cited?'yes':'no';complete.value=task.saved.complete?'yes':'no'}
    }
  }
- if(decisions)decisions.value=task.saved?.decision||''
+ if(decisions)decisions.value=current?.decision||''
  $('form').disabled=!!task.saved;$('find').disabled=!!task.saved
  $('layout').hidden=false;$('layout').style.display='';window.scrollTo(0,0)
 }
 $('find').onclick=()=>{
  const text=$('term').value.trim().toLowerCase();$('list').replaceChildren()
  for(const u of Object.values(units).filter(u=>String(u.page)===text||u.text.toLowerCase().includes(text)).slice(0,40)){
-  const b=add($('list'),'button','p. '+u.page+' · '+u.text.slice(0,140));b.onclick=()=>{grade(task.page_grades?task.policy+':page:'+u.page:u.id);page(u.page)}
+  const b=add($('list'),'button','p. '+u.page+' · '+u.text.slice(0,140));b.onclick=()=>{grade(task.page_grades?task.policy+':page:'+u.page:u.id);page(u.page);markDirty()}
  }
  if(!$('list').children.length)$('list').textContent='No matches. Try a shorter term.'
 }
@@ -127,11 +234,14 @@ $('finish').onclick=action(async()=>{
  if(reference){body.reference_answer=reference.value.trim();body.expected_behaviour=behaviour.value}
  if(cited){if(!cited.value||!complete.value)throw Error('Rate citations and completeness.');body.cited=cited.value==='yes';body.complete=complete.value==='yes'}
  if(exclusions){if(!exclusions.value)throw Error('Check exclusion coverage.');body.exclusions_present=exclusions.value==='yes'}
- if(!confirm('Seal this independent decision? It cannot be edited after submission.'))return
- await api('review/'+queue+'/'+id,body);await refresh()
+ checkSeal(body)
+ const summary=queue==='gold'?(' · '+body.decision+' · '+Object.keys(body.grades).length+' grades · '+body.exclusions.length+' exclusions'):''
+ if(!confirm('Seal '+id+' as '+state.role+summary+'? This decision cannot be edited.'))return
+ await api('review/'+queue+'/'+id,body);dirty=false;await refresh()
 })
 $('enter').onclick=action(async()=>{token=$('key').value.trim();$('key').value='';await refresh()})
-$('q').onchange=action(choose);$('steps').onchange=action(load)
-$('next').onclick=action(async()=>{const {ids,done}=state.queues[queue];const idx=ids.indexOf(id);$('steps').value=[...ids.slice(idx+1),...ids.slice(0,idx+1)].find(k=>!done.includes(k))||id;await load()})
+$('q').onchange=action(async()=>{if(!guard()){$('q').value=queue;return}await choose()})
+$('steps').onchange=action(async()=>{if(!guard()){$('steps').value=id;return}await load()})
+$('next').onclick=action(async()=>{const ids=readyIds(),done=state.queues[queue].done;if(!ids.length||!guard())return;const idx=ids.indexOf(id);$('steps').value=[...ids.slice(idx+1),...ids.slice(0,idx+1)].find(k=>!done.includes(k))||id;await load()})
 $('export').onclick=action(async()=>{const data=await api('export');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='review-v'+state.version+'-'+state.role+'-'+state.snapshot+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})
 </script></html>

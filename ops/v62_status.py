@@ -31,7 +31,7 @@ def main():
     import live_corpus as live
     from eval.v62_dataset import ROOT,load_pack
     from agent import review
-    print('PolicyLens 6.2 •', live.snap, '•', len(live.policies),'editions')
+    print('PolicyLens 6.3 •', live.snap, '•', len(live.policies),'editions')
     print('Run from a Mac terminal for local service checks.')
     for service,port in [('Dashboard',8130),('Ollama',11434),('Neo4j',17687),('Langfuse',3000)]:
         print(service,port,'listener available' if available(port) else 'no listener')
@@ -49,7 +49,7 @@ def main():
         state='recorded' if score.exists() else 'pending'
         if partial:state+=f', {len(partial)} resumable run(s)'
         print(split,'scorecard',state)
-    print('Check docs/v6.2/PROGRESS.md and docs/v6.2/REVIEW.md before continuing.')
+    print('Check docs/v6.3/PROGRESS.md and docs/v6.3/REVIEW.md before continuing.')
 
 if __name__=='__main__':
     main()

@@ -1,4 +1,12 @@
-# PolicyLens V6.2 | T13 Insurance Policy Wording Assistant
+# PolicyLens V6.3 | T13 Insurance Policy Wording Assistant
+
+## Independent regression review
+
+From the research Mac, use `bash ops/v63_review.sh A` as Reviewer A. The helper replaces the clipboard with the assigned private key. Use the [30-case guide](docs/v6.3/REVIEW.md) before reading development outputs. Drafts are editable and private to the role in the app. Only sealed decisions enter evaluation. V6.3 retains the frozen V6.2 question set. [Checkpoint](docs/v6.3/PROGRESS.md) · [Coordinator report](docs/v6.3/REPORT.md)
+
+The retrieval engineer owns corpus provenance, indexing, six facts, six exact lookups and three safety cases. The agentic engineer owns routing, generation, six table questions, six calculations and three safety cases. Both check each other's work and record contributions privately. The second contributor and the independent reviewer assignments still need confirmation.
+
+## Assistant
 
 Ask about an insurance policy, check cited pages and inspect possible exclusions. This single-user application runs on loopback. It cannot decide claims.
 

@@ -27,7 +27,7 @@ const {chromium}=require('playwright'), fs=require('fs'),assert=require('assert'
   await page.goto(process.env.POLICY_TEST_URL||'http://127.0.0.1:8130')
   await page.waitForSelector('#validationChart canvas')
   await page.evaluate(()=>go(7))
-  await page.getByText('V6.2 · Retrieval evaluation',{exact:true}).first().waitFor({timeout:7000})
+  await page.getByText('V6.3 · Retrieval evaluation',{exact:true}).first().waitFor({timeout:7000})
   const content=await page.innerText('body')
   const scores=JSON.parse(fs.readFileSync('docs/v6.2/draft-scores.json','utf8'))
   for(const method of Object.values(scores.results))assert(content.includes(method.ndcg10.toFixed(4)))
@@ -37,7 +37,7 @@ const {chromium}=require('playwright'), fs=require('fs'),assert=require('assert'
     [...document.querySelectorAll('main *')].filter(el=>!el.closest('.scroll')&&el.getBoundingClientRect().right>innerWidth+1)
     .slice(0,10).map(el=>[el.tagName,el.id,el.className,Math.round(el.getBoundingClientRect().right)])])
   assert(overflow[0]<=overflow[1]+1,JSON.stringify(overflow))
-  console.log('Verified V6.2 retrieval scorecard and mobile width')
+  console.log('Verified V6.3 retrieval scorecard and mobile width')
   assert.deepEqual(errors,[])
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.message);process.exitCode=1})
