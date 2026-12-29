@@ -43,6 +43,7 @@ def check(fact,sources):
         elif insurers-{live.policies[p]['insurer_id']} or editions-{p}:return 'foreign edition'
     quantities=lambda t:set(re.findall(r'\d+(?:[.,]\d+)*(?:\s*(?:%|days?|months?|years?|hours?))?',t))
     if not quantities(text)<=quantities(src):return 'number or unit mismatch'
+    if re.search(r'\b(?:no|without) (?:waiting period|exclusion|restriction|limit)s?\b',text) and not re.search(r'\b(?:no|without) (?:waiting period|exclusion|restriction|limit)s?\b',src):return 'unsupported absence'
     if not set(tokens(src))&set(tokens(text)):return 'no textual support'
     if re.search(r'not covered|not payable|shall not|excluded until|not liable',src) and not re.search(r'not |no |exclu|only|unless|after |until|cannot|waiting|doesn.t',text):return 'missing qualification'
     return 'candidate'
@@ -95,4 +96,3 @@ def compose(question,p,items,cfg,trace,coverage=False,uploaded=None):
         answer+='\n\nI can’t establish every applicable exclusion from these passages. Check the exclusions and schedule before relying on this answer.'
     trace['answer']=answer
     return answer
-

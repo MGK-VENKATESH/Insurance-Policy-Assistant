@@ -55,7 +55,14 @@ def bbox(p,i):
         for region in regions[1:]:rect.include_rect(region)
         return list(rect)
 
-def retrieve(x):
+@lru_cache(maxsize=256)
+def ordered(policy,query,rerank):
+    # Cache only local library rankings in RAM. Never store uploads or human labels.
+    from retrieval.clauses import rank
+    return tuple(rank(policy,query,lambda q:d.retrieve(policy,q,'hybrid','structure',20),
+                      d.rerank if rerank else None))
+
+def retrieve(x,v6=False):
     start=time.perf_counter()
     p=x.policy;r=d.P.get(p)
     if not r or any(getattr(x,k) and getattr(x,k)!=r.get(k) for k in ('insurer_id','version','language','effective_date')):
@@ -64,14 +71,18 @@ def retrieve(x):
     if names-{r['insurer_id']} or (codes and p not in codes) or d.bad.search(x.query):
         raise HTTPException(422,'Check the question and selected edition.')
     units=checked(p)
-    ranked=d.retrieve(p,x.query,'hybrid','structure',x.k)
-    if x.rerank:ranked=d.rerank(x.query,ranked[:max(x.k,10)])
+    def fetch(q):return d.retrieve(p,q,'hybrid','structure',x.k)
+    if v6:
+        ranked=ordered(p,x.query,x.rerank)
+    else:
+        ranked=fetch(x.query)
+        if x.rerank:ranked=d.rerank(x.query,ranked[:max(x.k,10)])
     hits=[]
     for h in ranked[:x.k]:
         i=h['ids'][0]
         if i not in units:continue
         u=units[i]
-        hits.append(Hit(id=i,text=u['text'],score=h.get('rerank',h['score']),page=u['page'],
+        hits.append(Hit(id=i,text=u['text'],score=1/(1+len(hits)) if v6 else h.get('rerank',h['score']),page=u['page'],
                         bbox=bbox(p,i) if x.regions else None,tags=u['tags'],section=u.get('section') or ''))
     facets=d.restrictions(units,d.keywords(x.query))
     return Result(snapshot=d.live.snap,policy=p,version=r.get('version'),hits=hits,
@@ -82,3 +93,8 @@ def attach(app,lock):
     def search(x:Search):
         # Roles are descriptive. Both have identical local read-only access.
         with lock:return retrieve(x)
+
+    @app.post('/api/v6/retrieve',response_model=Result)
+    def search_v6(x:Search):
+        """V6 score is reciprocal final rank after merging clause streams."""
+        with lock:return retrieve(x,True)

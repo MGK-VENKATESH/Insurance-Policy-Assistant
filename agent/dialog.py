@@ -247,9 +247,17 @@ def run(x,ctx,method,cfg=None):
         resolved=q
         if 'health insurance' in q and 'life insurance' in q and 'insurance benefits payable' in q:
             resolved='death benefit payable sum assured' if P[p]['product_sector']=='life' else 'hospitalisation treatment reimbursement medical expenses'
-        hits=retrieve(p,resolved,method,mode,x.top,stages)
+        from retrieval.clauses import rank,parts,topics
+        sections=parts(x.question)
+        enhanced=method in ('hybrid','bge') and mode=='structure' and not x.clause
+        multi=enhanced and len(sections)>1
+        direct=multi and all(len(topics(part))==1 for part in sections) and len(set(topics(x.question)))==len(sections) and not re.search(r'defin|meaning|reduc|waiv|cover|exclu',x.question,re.I)
+        if multi:
+            hits=rank(p,x.question,lambda part:retrieve(p,part,method,mode,x.top,stages),
+                      rerank if method=='bge' or x.rerank else None)
+        else:hits=retrieve(p,resolved,method,mode,x.top,stages)
         stages['retrieval']+=elapsed(t)
-        if method in ('bge','graph') or x.rerank:
+        if not multi and (method in ('bge','graph') or x.rerank):
             yield 'Reranking evidence'
             t=time.perf_counter();hits=rerank(q,hits[:max(x.top,10)])
             stages['reranking']+=elapsed(t)
@@ -259,6 +267,7 @@ def run(x,ctx,method,cfg=None):
             with connect() as db:ids=traverse(db,p,[w for w in tokens(q) if len(w)>3])
             hits=[dict(text=us[i]['text'],ids=[i],score=None,graph=True) for i in ids if i in us]+[h for h in hits if not set(h['ids'])&set(ids)]
             stages['graph']+=elapsed(t)
+        if enhanced and not multi:hits=rank(p,resolved,lambda _:hits)
         hits=hits[:x.top]
         if x.clause and x.clause not in us:raise ValueError('Unknown source interval')
         yield 'Checking exclusions and conditions'
@@ -269,11 +278,16 @@ def run(x,ctx,method,cfg=None):
             # If top-k omits a restriction, check the independent evidence pool.
             pool=dict.fromkeys(facets['waiting']+facets['exclusion'])
             chosen=select([dict(ids=[i],text=us[i]['text']) for i in pool],us,resolved,ctx['intent'],None)
-        if chosen and ctx['intent']=='benefit' and not facets['exclusion']:chosen=None
-        coverage=ctx['intent']=='benefit' or ctx.get('primary_intent')=='coverage'
+        coverage=ctx['intent']=='benefit' or ctx.get('primary_intent')=='coverage' or bool(re.search(r'\b(cover|covered|covers|coverage|payable)\b',x.question,re.I))
+        if enhanced and ctx['intent']=='definition':
+            subject=set(tokens(q))-set('how does this edition define definition defined defines meaning what is of the a an wording document plan policy term under in mean'.split())
+            matches=[u for u in us.values() if subject and subject<=set(tokens(u['text'][:85])) and re.search(r'\b(means|defined as)\b',u['text'][:100],re.I)]
+            if matches:chosen=matches[0]
+        if coverage and not facets['exclusion']:chosen=None
         focus=keywords(resolved)-{'expenses','insurance','excluded','payable','not','coverage','benefits','charges','additional','period','months','days','payment','sum','medical','reimbursement','insured'}
         extra=[]
         if coverage:
+            focus-=set('which apply periods waiting exclusions restrictions applicable what conditions'.split())
             for tag,values in facets.items():
                 for i in values:
                     u=us[i]
@@ -285,6 +299,17 @@ def run(x,ctx,method,cfg=None):
                     if len(u['text'])<480 and not u['text'].endswith(':'):
                         extra.append(u)
                         if tag!='exclusion' or sum('exclusion' in e['tags'] for e in extra)>=3:break
+        # An explicit coverage question may also mention waiting periods.
+        # Do not answer it from a time clause alone.
+        if coverage and enhanced and not x.clause:
+            covered=re.search(r'\bis\s+(.+?)\s+covered\b',x.question,re.I)
+            if covered and not re.search(r'\b(not|never|excluded)\b',covered.group(1),re.I):
+                subject=keywords(covered.group(1))-{'treatment','expenses','costs','charges','road'}
+                if subject:
+                    candidates=[u for u in us.values() if subject<=set(tokens(u['text'])) and len(u['text'])<700]
+                    primary=next((u for u in candidates if re.search(r'\b(?:reimburse|payable|covered|excluded|shall pay|will pay|not liable)\b',u['text'],re.I)),None)
+                    chosen=primary if facets['exclusion'] else None
+                    extra=[u for u in extra if subject.intersection(tokens(u['text']))]
         # A single coincidental token (e.g. racing) cannot justify answering
         # a question whose other substantive term is absent from the edition.
         if chosen and coverage and not x.clause and x.pipeline=='validated':
@@ -299,7 +324,28 @@ def run(x,ctx,method,cfg=None):
         stages['sufficiency']+=elapsed(t)
         assessment='missing' if not chosen else 'partial' if coverage and not any('exclusion' in u['tags'] for u in extra) else 'sufficient'
         trace={};citations=[];kind='abstention';response='I couldn’t verify enough relevant evidence for that question. Try a specific clause or benefit.'
-        if chosen:
+        table=enhanced and not coverage and re.search(r'\b(?:table|sublimit|sub-limit|column|bonus example|year example)\b',x.question,re.I)
+        if table:
+            requested=re.search(r'\bpage\s+(\d+)',x.question,re.I)
+            # Page text can lose the column labels. Compare the original table headers
+            # within this edition, keeping the retrieved order to break ties.
+            words=set(tokens(x.question))-set('is what the in a of for at on which'.split())
+            candidates={}
+            for i in [i for h in hits for i in h['ids']]+list(us):
+                if i not in us:continue
+                u=us[i];page=u['page']
+                if page in candidates or requested and page!=int(requested[1]):continue
+                tables=d['pages'][page-1].get('tables',[])
+                headers=[' '.join(str(c or '') for c in t['rows'][0]) for t in tables if t.get('rows')]
+                score=max((len(words.intersection(tokens(h))) for h in headers),default=0)
+                if headers and (score or requested):candidates[page]=(score,u)
+            match=max(candidates.values(),key=lambda pair:pair[0],default=(0,None))[1]
+            chosen=None
+            if match:
+                citations=[match]
+                response=f"I found a candidate table on page {match['page']} [1]. I can’t verify the exact row, plan and column together. Check the original table before using a limit."
+                assessment='partial'
+        if chosen and not (direct and not coverage):
             primary=support[0] if support else chosen
             items=list({u['id']:u for u in [primary,*support,*extra]}.values())
             if len(support)>1:assessment='conflicting'
@@ -332,10 +378,33 @@ def run(x,ctx,method,cfg=None):
             if trace.get('evidence') and draft:citations=[us[i] for i in trace['evidence']]
             if coverage:
                 from agent.qualifiers import annotate
+                # Preserve verified restrictions even when the generator selected fewer sources.
+                seen={u['id'] for u in citations}
+                for u in extra:
+                    if u['id'] not in seen:
+                        citations.append(u)
+                        seen.add(u['id'])
                 response=annotate(response,citations,extra)
+                if 'cannot confirm all applicable' not in response:
+                    response+='\nThese are candidate restrictions. I cannot confirm all applicable exclusions.'
+                assessment='partial'
             chosen=primary
             if any(not verify(p,u,d['pages']) for u in citations):raise ValueError('Invalid citation')
             stages['verification']+=elapsed(t)
+        if direct and not coverage and not table:
+            # Quote each matched rule in full, preserving exception language and provenance.
+            lines=[];citations=[];support=[]
+            for part in sections:
+                rule=next((us[h['ids'][0]] for h in hits if h.get('basis') and h['ids'][0] in us and us[h['ids'][0]] not in citations
+                           and set(topics(part)).issubset(topics(h['text']))),None)
+                if rule:
+                    citations.append(rule)
+                    lines.append(f"“{rule['text']}” [{len(citations)}]")
+                else:lines.append("I could not verify this clause in the selected evidence.")
+            support=list(citations)
+            chosen=citations[0] if len(citations)==len(sections) else None
+            assessment='partial' if not chosen else 'sufficient'
+            response='\n\n'.join(lines)
+            kind='extractive'
         docs.append(dict(policy=p,query=resolved,response=response,support=[u['id'] for u in support],primary=chosen['id'] if chosen else None,citations=[evidence(u) for u in citations],restrictions=facets,ranking=hits,generation=trace,answer_type=kind,sufficiency=assessment,verified_ids=[u['id'] for u in citations]))
     return dict(method=method,chunking=mode,documents=docs,stages=dict(stages),ms=elapsed(start),status='answer' if all(d['primary'] for d in docs) else 'insufficient',metrics=None)
-

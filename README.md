@@ -1,6 +1,12 @@
-# PolicyLens V5 | T13 Insurance Policy Wording Assistant
+# PolicyLens V6 | T13 Insurance Policy Wording Assistant
 
 Ask about an insurance policy, check cited pages and inspect possible exclusions. This single-user application runs on loopback. It cannot decide claims.
+
+## Research workspace
+
+[CO1–CO3 status](docs/v6/REPORT.md) · [Human validation guide](docs/v6/REVIEW.md) · [Open local dashboard](http://127.0.0.1:8130/review)
+
+Use Start.command on the research Mac. Independent review and latency acceptance remain open. The V5 results below remain historical.
 
 ## Start from GitHub
 

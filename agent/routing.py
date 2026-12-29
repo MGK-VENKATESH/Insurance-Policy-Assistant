@@ -91,7 +91,7 @@ def route(x,previous,cfg):
         return finish('statistics','profile',f"I have {info['documents']} documents, including {info['wordings']} wordings, across {len(info['categories'])} categories and {len(info['insurers'])} insurers.",keep=True)
     if match(r'who (are|r) (you|u)|your name|what are you\b|identify yourself|introduce yourself|what is policylens'):
         return finish('identity','profile','I’m PolicyLens, your insurance policy wording assistant. '+info['purpose'],keep=True)
-    if match(r'chatbot|your (purpose|abilities|capabilities|features|function|role|job|limitations)|how (can|do|could) (you|u) (help|work|assist)|what (can|do|does|is|could).*(you|u|assistant|policylens|this app|bot|tool).*(do|help|for|offer|used|handle)|how .*use (you|this|policylens)|^(help|help me|what can i ask.*|capabilities)$'):
+    if match(r'chatbot|your (purpose|abilities|capabilities|features|function|role|job|limitations)|how (can|do|could) (you|u) (help|work|assist)|what (can|do|does|is|could).*\b(you|u|assistant|policylens|this app|bot|tool)\b.*\b(do|help|for|offer|used|handle)\b|how .*use (you|this|policylens)|^(help|help me|what can i ask.*|capabilities)$'):
         return finish('capabilities','profile','I’m PolicyLens. '+info['purpose']+' '+info['limitations'],keep=True)
     business=match(r'cover|policy|policies|insurance|premium|exclu|benefit|compare|waiting|claim|accident|disease|condition|maternity|grace|hospital|limit|rider|ambulance|deductible|copay|sum insured|version|renew|surrender|clause|floater|included|diagnostic|definition|pension|eligib|inpatient|cancer|surgery|room rent|what about|how long|period|cashless|liability|reimburse|death|revival|nomination|insured|illness|what changed|same plan|how much|does it|is it')
     if not x.upload and match(r'\b(upload|attach|add|send|share|read|search|check)\b.*\b(pdf|document|file|booklet)\b'):
@@ -159,4 +159,3 @@ def route(x,previous,cfg):
     if switch:secondary.append('topic_change')
     if ctx['clarification']:ctx['choices']=ctx['policies']
     return finish(intent,'compare' if ctx['comparison'] else 'policy',ctx=ctx,ask=ctx['clarification'])
-

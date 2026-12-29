@@ -1,0 +1,1251 @@
+{
+  "snapshot": "4cf379a7671f",
+  "labels": "draft, development only",
+  "summary": {
+    "fixed": {
+      "ndcg": 0.591554364272098,
+      "recall": 0.9166666666666666,
+      "complete": 0.9166666666666666
+    },
+    "overlap": {
+      "ndcg": 0.5534591876006731,
+      "recall": 0.9583333333333334,
+      "complete": 0.9583333333333334
+    },
+    "structure": {
+      "ndcg": 0.45246566702131097,
+      "recall": 0.7916666666666666,
+      "complete": 0.7083333333333334
+    },
+    "v6": {
+      "ndcg": 0.795671148837768,
+      "recall": 1.0,
+      "complete": 1
+    },
+    "bge": {
+      "ndcg": 0.8449523623216154,
+      "recall": 1.0,
+      "complete": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "T13-01",
+      "kind": "fact",
+      "v6": {
+        "ms": 3578.34,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.8590229523269858,
+        "hits": [
+          "06ce9d2853da81:10:724"
+        ]
+      },
+      "bge": {
+        "ms": 2534.52,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "06ce9d2853da81:10:724"
+        ]
+      },
+      "fixed": {
+        "ms": 1921.66,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.47020199776783905,
+        "hits": [
+          "06ce9d2853da81:10:724"
+        ]
+      },
+      "overlap": {
+        "ms": 1488.07,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.24841751140873256,
+        "hits": [
+          "06ce9d2853da81:10:724"
+        ]
+      },
+      "structure": {
+        "ms": 4.07,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.21542629436906158,
+        "hits": [
+          "06ce9d2853da81:10:724"
+        ]
+      }
+    },
+    {
+      "id": "T13-02",
+      "kind": "fact",
+      "v6": {
+        "ms": 184.29,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "bge": {
+        "ms": 376.3,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "fixed": {
+        "ms": 877.58,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "overlap": {
+        "ms": 1220.97,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "structure": {
+        "ms": 0.06,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3209627963360124,
+        "hits": [
+          "103f9fee3c7f2f:15:858"
+        ]
+      }
+    },
+    {
+      "id": "T13-03",
+      "kind": "fact",
+      "v6": {
+        "ms": 54.8,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.8688109777822237,
+        "hits": [
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "bge": {
+        "ms": 227.05,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.8517171819727973,
+        "hits": [
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "fixed": {
+        "ms": 1.36,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "overlap": {
+        "ms": 0.39,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.47020199776783905,
+        "hits": [
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "structure": {
+        "ms": 0.19,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "06ce9d2853da81:11:1409"
+        ]
+      }
+    },
+    {
+      "id": "T13-04",
+      "kind": "fact",
+      "v6": {
+        "ms": 20.27,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3390090350877799,
+        "hits": [
+          "072079c47db21d:2:858"
+        ]
+      },
+      "bge": {
+        "ms": 269.96,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.280390126950546,
+        "hits": [
+          "072079c47db21d:2:858"
+        ]
+      },
+      "fixed": {
+        "ms": 793.97,
+        "complete": false,
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "hits": []
+      },
+      "overlap": {
+        "ms": 1117.69,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.24831962984386616,
+        "hits": [
+          "072079c47db21d:2:858"
+        ]
+      },
+      "structure": {
+        "ms": 0.05,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3390090350877799,
+        "hits": [
+          "072079c47db21d:2:858"
+        ]
+      }
+    },
+    {
+      "id": "T13-05",
+      "kind": "fact",
+      "v6": {
+        "ms": 74.95,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.9467676761267002,
+        "hits": [
+          "103f9fee3c7f2f:15:1466"
+        ]
+      },
+      "bge": {
+        "ms": 190.27,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.9049495058460971,
+        "hits": [
+          "103f9fee3c7f2f:15:1466"
+        ]
+      },
+      "fixed": {
+        "ms": 885.19,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7452525342261976,
+        "hits": [
+          "103f9fee3c7f2f:15:1466"
+        ]
+      },
+      "overlap": {
+        "ms": 1198.48,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.47020199776783905,
+        "hits": [
+          "103f9fee3c7f2f:15:1466"
+        ]
+      },
+      "structure": {
+        "ms": 0.06,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7895959410076381,
+        "hits": [
+          "103f9fee3c7f2f:15:1466"
+        ]
+      }
+    },
+    {
+      "id": "T13-06",
+      "kind": "fact",
+      "v6": {
+        "ms": 93.39,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.9173194127129571,
+        "hits": [
+          "70b12b4ee530e0:6:2952"
+        ]
+      },
+      "bge": {
+        "ms": 283.15,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.9173194127129571,
+        "hits": [
+          "70b12b4ee530e0:6:2952"
+        ]
+      },
+      "fixed": {
+        "ms": 930.25,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.9173194127129571,
+        "hits": [
+          "70b12b4ee530e0:6:2952"
+        ]
+      },
+      "overlap": {
+        "ms": 1281.48,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.9173194127129571,
+        "hits": [
+          "70b12b4ee530e0:6:2952"
+        ]
+      },
+      "structure": {
+        "ms": 0.08,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.9173194127129571,
+        "hits": [
+          "70b12b4ee530e0:6:2952"
+        ]
+      }
+    },
+    {
+      "id": "T13-07",
+      "kind": "exact",
+      "v6": {
+        "ms": 111.82,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7871546029909718,
+        "hits": [
+          "2977d73e654e20:41:2729"
+        ]
+      },
+      "bge": {
+        "ms": 292.25,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7871546029909718,
+        "hits": [
+          "2977d73e654e20:41:2729"
+        ]
+      },
+      "fixed": {
+        "ms": 1380.9,
+        "complete": false,
+        "recall": 0.0,
+        "ndcg": 0.11245065757013882,
+        "hits": []
+      },
+      "overlap": {
+        "ms": 1858.35,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.469514592756915,
+        "hits": [
+          "2977d73e654e20:41:2729"
+        ]
+      },
+      "structure": {
+        "ms": 0.32,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.30451296789464855,
+        "hits": [
+          "2977d73e654e20:41:2729"
+        ]
+      }
+    },
+    {
+      "id": "T13-08",
+      "kind": "exact",
+      "v6": {
+        "ms": 119.72,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3935773014954859,
+        "hits": [
+          "39921d18c41ea1:5:0"
+        ]
+      },
+      "bge": {
+        "ms": 290.11,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.4966392596877323,
+        "hits": [
+          "39921d18c41ea1:5:0"
+        ]
+      },
+      "fixed": {
+        "ms": 925.88,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.26238486766365726,
+        "hits": [
+          "39921d18c41ea1:5:0"
+        ]
+      },
+      "overlap": {
+        "ms": 1330.92,
+        "complete": false,
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "hits": []
+      },
+      "structure": {
+        "ms": 0.07,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3935773014954859,
+        "hits": [
+          "39921d18c41ea1:5:0"
+        ]
+      }
+    },
+    {
+      "id": "T13-09",
+      "kind": "exact",
+      "v6": {
+        "ms": 84.16,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "39dcbcb65c243a:1:7"
+        ]
+      },
+      "bge": {
+        "ms": 564.38,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "39dcbcb65c243a:1:7"
+        ]
+      },
+      "fixed": {
+        "ms": 65.83,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "39dcbcb65c243a:1:7"
+        ]
+      },
+      "overlap": {
+        "ms": 64.02,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "39dcbcb65c243a:1:7"
+        ]
+      },
+      "structure": {
+        "ms": 10.05,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "39dcbcb65c243a:1:7"
+        ]
+      }
+    },
+    {
+      "id": "T13-10",
+      "kind": "exact",
+      "v6": {
+        "ms": 101.92,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "6d0aead0d4e35a:1:15"
+        ]
+      },
+      "bge": {
+        "ms": 209.44,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "6d0aead0d4e35a:1:15"
+        ]
+      },
+      "fixed": {
+        "ms": 28.5,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "6d0aead0d4e35a:1:15"
+        ]
+      },
+      "overlap": {
+        "ms": 26.86,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "6d0aead0d4e35a:1:15"
+        ]
+      },
+      "structure": {
+        "ms": 0.03,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "6d0aead0d4e35a:1:15"
+        ]
+      }
+    },
+    {
+      "id": "T13-11",
+      "kind": "exact",
+      "v6": {
+        "ms": 21.14,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7871546029909718,
+        "hits": [
+          "df24e028432e96:41:2727"
+        ]
+      },
+      "bge": {
+        "ms": 104.63,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.7871546029909718,
+        "hits": [
+          "df24e028432e96:41:2727"
+        ]
+      },
+      "fixed": {
+        "ms": 1452.86,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.4514596926579187,
+        "hits": [
+          "df24e028432e96:41:2727"
+        ]
+      },
+      "overlap": {
+        "ms": 2085.22,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.469514592756915,
+        "hits": [
+          "df24e028432e96:41:2727"
+        ]
+      },
+      "structure": {
+        "ms": 0.25,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.30451296789464855,
+        "hits": [
+          "df24e028432e96:41:2727"
+        ]
+      }
+    },
+    {
+      "id": "T13-12",
+      "kind": "exact",
+      "v6": {
+        "ms": 87.36,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3010299956639812,
+        "hits": [
+          "06ce9d2853da81:3:1326"
+        ]
+      },
+      "bge": {
+        "ms": 386.24,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "06ce9d2853da81:3:1326"
+        ]
+      },
+      "fixed": {
+        "ms": 1062.12,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.38685280723454163,
+        "hits": [
+          "06ce9d2853da81:3:1326"
+        ]
+      },
+      "overlap": {
+        "ms": 1485.16,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "06ce9d2853da81:3:1326"
+        ]
+      },
+      "structure": {
+        "ms": 0.3,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "06ce9d2853da81:3:1326"
+        ]
+      }
+    },
+    {
+      "id": "T13-13",
+      "kind": "visual",
+      "v6": {
+        "ms": 127.18,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3010299956639812,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "bge": {
+        "ms": 314.89,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "fixed": {
+        "ms": 7.18,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.43067655807339306,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "overlap": {
+        "ms": 8.21,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.5,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "structure": {
+        "ms": 0.14,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      }
+    },
+    {
+      "id": "T13-14",
+      "kind": "visual",
+      "v6": {
+        "ms": 19.1,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "bge": {
+        "ms": 290.16,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "fixed": {
+        "ms": 0.18,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "overlap": {
+        "ms": 0.08,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "0cbb29a799a24e:page:11"
+        ]
+      },
+      "structure": {
+        "ms": 0.09,
+        "complete": false,
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "hits": []
+      }
+    },
+    {
+      "id": "T13-15",
+      "kind": "visual",
+      "v6": {
+        "ms": 21.28,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "bge": {
+        "ms": 477.3,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "fixed": {
+        "ms": 0.54,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "overlap": {
+        "ms": 0.12,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "structure": {
+        "ms": 0.23,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      }
+    },
+    {
+      "id": "T13-16",
+      "kind": "visual",
+      "v6": {
+        "ms": 77.15,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "bge": {
+        "ms": 305.78,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "fixed": {
+        "ms": 0.21,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.38685280723454163,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "overlap": {
+        "ms": 0.08,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.5,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      },
+      "structure": {
+        "ms": 0.09,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "0cbb29a799a24e:page:14"
+        ]
+      }
+    },
+    {
+      "id": "T13-17",
+      "kind": "visual",
+      "v6": {
+        "ms": 53.8,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "bge": {
+        "ms": 346.95,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "fixed": {
+        "ms": 12.11,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.5,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "overlap": {
+        "ms": 10.01,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.33333333333333337,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "structure": {
+        "ms": 3.79,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      }
+    },
+    {
+      "id": "T13-18",
+      "kind": "visual",
+      "v6": {
+        "ms": 43.7,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "bge": {
+        "ms": 300.0,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "fixed": {
+        "ms": 0.17,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "overlap": {
+        "ms": 0.08,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.43067655807339306,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      },
+      "structure": {
+        "ms": 0.1,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "hits": [
+          "79662228bf4a30:page:28"
+        ]
+      }
+    },
+    {
+      "id": "T13-19",
+      "kind": "routed",
+      "v6": {
+        "ms": 56.69,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "06ce9d2853da81:10:724",
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "bge": {
+        "ms": 587.08,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "06ce9d2853da81:10:724",
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "fixed": {
+        "ms": 4.15,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "06ce9d2853da81:10:724",
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "overlap": {
+        "ms": 0.45,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.6899023466493511,
+        "hits": [
+          "06ce9d2853da81:10:724",
+          "06ce9d2853da81:11:1409"
+        ]
+      },
+      "structure": {
+        "ms": 0.08,
+        "complete": false,
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "hits": []
+      }
+    },
+    {
+      "id": "T13-20",
+      "kind": "routed",
+      "v6": {
+        "ms": 30.37,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "103f9fee3c7f2f:15:1466",
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "bge": {
+        "ms": 520.39,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "103f9fee3c7f2f:15:1466",
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "fixed": {
+        "ms": 931.55,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.5244551632082282,
+        "hits": [
+          "103f9fee3c7f2f:15:1466",
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "overlap": {
+        "ms": 1271.54,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3308943668822459,
+        "hits": [
+          "103f9fee3c7f2f:15:1466",
+          "103f9fee3c7f2f:15:858"
+        ]
+      },
+      "structure": {
+        "ms": 0.26,
+        "complete": false,
+        "recall": 0.5,
+        "ndcg": 0.2622275816041141,
+        "hits": [
+          "103f9fee3c7f2f:15:1466"
+        ]
+      }
+    },
+    {
+      "id": "T13-21",
+      "kind": "routed",
+      "v6": {
+        "ms": 2.53,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.942301081014368,
+        "hits": [
+          "103f9fee3c7f2f:12:1664",
+          "103f9fee3c7f2f:12:849"
+        ]
+      },
+      "bge": {
+        "ms": 511.47,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "103f9fee3c7f2f:12:1664",
+          "103f9fee3c7f2f:12:849"
+        ]
+      },
+      "fixed": {
+        "ms": 3.74,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.5244551632082282,
+        "hits": [
+          "103f9fee3c7f2f:12:1664",
+          "103f9fee3c7f2f:12:849"
+        ]
+      },
+      "overlap": {
+        "ms": 2.51,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.5244551632082282,
+        "hits": [
+          "103f9fee3c7f2f:12:1664",
+          "103f9fee3c7f2f:12:849"
+        ]
+      },
+      "structure": {
+        "ms": 0.66,
+        "complete": false,
+        "recall": 0.5,
+        "ndcg": 0.15787673550652545,
+        "hits": [
+          "103f9fee3c7f2f:12:849"
+        ]
+      }
+    },
+    {
+      "id": "T13-22",
+      "kind": "routed",
+      "v6": {
+        "ms": 43.27,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "23c7acff75957f:31:1481",
+          "23c7acff75957f:33:0"
+        ]
+      },
+      "bge": {
+        "ms": 569.14,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "23c7acff75957f:31:1481",
+          "23c7acff75957f:33:0"
+        ]
+      },
+      "fixed": {
+        "ms": 1787.87,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.46511453375986683,
+        "hits": [
+          "23c7acff75957f:31:1481",
+          "23c7acff75957f:33:0"
+        ]
+      },
+      "overlap": {
+        "ms": 2388.03,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.38970165060643436,
+        "hits": [
+          "23c7acff75957f:31:1481",
+          "23c7acff75957f:33:0"
+        ]
+      },
+      "structure": {
+        "ms": 0.1,
+        "complete": false,
+        "recall": 0.5,
+        "ndcg": 0.16544718344112294,
+        "hits": [
+          "23c7acff75957f:31:1481"
+        ]
+      }
+    },
+    {
+      "id": "T13-23",
+      "kind": "routed",
+      "v6": {
+        "ms": 4.38,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "23c7acff75957f:25:715",
+          "23c7acff75957f:26:1290"
+        ]
+      },
+      "bge": {
+        "ms": 472.27,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "23c7acff75957f:25:715",
+          "23c7acff75957f:26:1290"
+        ]
+      },
+      "fixed": {
+        "ms": 0.68,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "23c7acff75957f:25:715",
+          "23c7acff75957f:26:1290"
+        ]
+      },
+      "overlap": {
+        "ms": 0.66,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.89213757928353,
+        "hits": [
+          "23c7acff75957f:25:715",
+          "23c7acff75957f:26:1290"
+        ]
+      },
+      "structure": {
+        "ms": 0.13,
+        "complete": false,
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "hits": []
+      }
+    },
+    {
+      "id": "T13-24",
+      "kind": "routed",
+      "v6": {
+        "ms": 24.46,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "287a0a42bcd5ad:29:1060",
+          "287a0a42bcd5ad:31:242"
+        ]
+      },
+      "bge": {
+        "ms": 227.3,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.855349530090474,
+        "hits": [
+          "287a0a42bcd5ad:29:1060",
+          "287a0a42bcd5ad:31:242"
+        ]
+      },
+      "fixed": {
+        "ms": 1782.16,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.5567649114365851,
+        "hits": [
+          "287a0a42bcd5ad:29:1060",
+          "287a0a42bcd5ad:31:242"
+        ]
+      },
+      "overlap": {
+        "ms": 2318.32,
+        "complete": true,
+        "recall": 1.0,
+        "ndcg": 0.3913177279954623,
+        "hits": [
+          "287a0a42bcd5ad:29:1060",
+          "287a0a42bcd5ad:31:242"
+        ]
+      },
+      "structure": {
+        "ms": 0.15,
+        "complete": false,
+        "recall": 0.5,
+        "ndcg": 0.15787673550652545,
+        "hits": [
+          "287a0a42bcd5ad:29:1060"
+        ]
+      }
+    },
+    {
+      "id": "T13-25",
+      "kind": "negative",
+      "correct": true
+    },
+    {
+      "id": "T13-26",
+      "kind": "negative",
+      "correct": true
+    },
+    {
+      "id": "T13-27",
+      "kind": "negative",
+      "correct": true
+    },
+    {
+      "id": "T13-28",
+      "kind": "negative",
+      "correct": true
+    },
+    {
+      "id": "T13-29",
+      "kind": "negative",
+      "correct": true
+    },
+    {
+      "id": "T13-30",
+      "kind": "negative",
+      "correct": true
+    }
+  ]
+}

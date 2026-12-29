@@ -54,6 +54,8 @@ def single(p,q,mode='hybrid',count=3,generator='quotes'):
         try:hits=rerank(q,hits[:10])+hits[10:]
         except (RuntimeError,OSError,ValueError):out['fallback']='Reranker unavailable. Using hybrid retrieval.'
         out['stages']['rerank']=elapsed(start)
+    from retrieval.clauses import rank
+    hits=rank(p,q,lambda _:hits)
     start=time.perf_counter()
     words=terms(q)
     clause=re.search(r'\bclause\s*(\d+(?:\.\d+)*)',q,re.I)
@@ -102,7 +104,8 @@ def single(p,q,mode='hybrid',count=3,generator='quotes'):
 
 def ask(p,q,mode='hybrid',count=3,generator='quotes'):
     """Route explicit two-part questions independently. Never infer a missing part."""
-    parts=[part.strip() for part in q.split('?') if part.strip()]
+    from retrieval.clauses import parts as split
+    parts=split(q) if q.count('?')<=2 else [part.strip() for part in q.split('?') if part.strip()]
     if len(parts)<2:return single(p,q,mode,count,generator)
     started=time.perf_counter()
     if len(parts)>2 or bad.search(q) or deny.search(q):
