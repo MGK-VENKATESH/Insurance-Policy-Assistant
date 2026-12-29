@@ -1,0 +1,318 @@
+{
+  "by_issuer": {
+    "ergo": 24,
+    "lic": 167,
+    "nia": 82,
+    "star": 1
+  },
+  "by_kind": {
+    "rider": 26,
+    "wording": 248
+  },
+  "documents": 274,
+  "image_pages": 1558,
+  "indic_script": 0,
+  "likely_scan_pages": 2,
+  "low_text_pages": 74,
+  "missing": {
+    "effective_date": 274,
+    "language": 0,
+    "retrieved": 1,
+    "uin": 18,
+    "version": 18
+  },
+  "pages": 5822,
+  "pdf_bytes": 218267924,
+  "possible_figure_pages": 29,
+  "review_pairs": [
+    {
+      "jaccard_ge_90": 0.966081,
+      "left": "01cd5ec4257e2d",
+      "right": "ba5a4b87d897cf",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "03f36068015417",
+      "right": "bd0d2765bc1ea8",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.953134,
+      "left": "052960bd16bae5",
+      "right": "a4e4a6af38739a",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.909615,
+      "left": "052960bd16bae5",
+      "right": "da74bf32c3e5a3",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.918399,
+      "left": "06ce9d2853da81",
+      "right": "7baffeb1cca888",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.969373,
+      "left": "072079c47db21d",
+      "right": "4c9f65f95e79e8",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.913407,
+      "left": "072079c47db21d",
+      "right": "d2c7c4ca2946a5",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.96191,
+      "left": "080aa35364a650",
+      "right": "5b34dcc88cfe9b",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.963069,
+      "left": "096ea4ef528736",
+      "right": "eb48a18b97d353",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "0a3376aae2b7bb",
+      "right": "7e026146f413db",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.949603,
+      "left": "0e318c1cb54be5",
+      "right": "1432fd1905b5e0",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "16da73c478a301",
+      "right": "8256aee423e1f5",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.927535,
+      "left": "188c47f5a2a9ee",
+      "right": "94ee3475b15a9f",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.903127,
+      "left": "1d29b74775862c",
+      "right": "a4e4a6af38739a",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.978303,
+      "left": "23c7acff75957f",
+      "right": "2d4101bd93dfc9",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.952438,
+      "left": "28c05622765ddf",
+      "right": "5052f63b2505e1",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.959581,
+      "left": "2977d73e654e20",
+      "right": "df24e028432e96",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "2d827d7c96d4d6",
+      "right": "8eab1f2bf415c2",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "3584d408d9cfb3",
+      "right": "d12e3bdeca277f",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.929472,
+      "left": "395bde2b2289f8",
+      "right": "4213f51e7cac8d",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.959954,
+      "left": "395bde2b2289f8",
+      "right": "ee77c5c040886d",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.953921,
+      "left": "3aebd15543e520",
+      "right": "86c4aba38e6838",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.969025,
+      "left": "40d6c1b4057735",
+      "right": "4ba65c1e7f0dbf",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.931006,
+      "left": "4213f51e7cac8d",
+      "right": "ee77c5c040886d",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "43f645dba4295e",
+      "right": "b754c86499066d",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.971344,
+      "left": "44c8e7fdd8cf3a",
+      "right": "a4f03826333cde",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "46915f85ad9db8",
+      "right": "97169e9b83d4fa",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.977107,
+      "left": "4ac72a2e2dac02",
+      "right": "a5731009e43e6a",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "4aef7dc1839222",
+      "right": "4cbbe196fd4ee8",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.919157,
+      "left": "4c9f65f95e79e8",
+      "right": "d2c7c4ca2946a5",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.960757,
+      "left": "5a0c991c38801a",
+      "right": "f81dd37d182bd4",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "5a6acc1366e672",
+      "right": "797b6cd5963ced",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.955472,
+      "left": "5b8134bfe3a512",
+      "right": "ec1bc755282e5f",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "607d8f0171c9ef",
+      "right": "637a45fe662b7d",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "63d1a2103df832",
+      "right": "e24fca488cd835",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.974291,
+      "left": "71c0263c454ddb",
+      "right": "f64b71c38936c3",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.961163,
+      "left": "751d1656bacb2d",
+      "right": "c4d25d89920692",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.974678,
+      "left": "751d1656bacb2d",
+      "right": "dab5e1181c43e3",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.934223,
+      "left": "7ca82156ad8016",
+      "right": "d3118ff351e1cc",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.953419,
+      "left": "99e15b9d0f32f4",
+      "right": "fbd52fc4693a3c",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.914993,
+      "left": "a4e4a6af38739a",
+      "right": "da74bf32c3e5a3",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.978715,
+      "left": "a6d395ff8acf10",
+      "right": "f6a75f979a6960",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.942113,
+      "left": "b0245a9cd3a7f5",
+      "right": "ed01dc6899a552",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "be42bb592188f9",
+      "right": "db3ece9cd7c024",
+      "same_uin": true
+    },
+    {
+      "jaccard_ge_90": 0.96581,
+      "left": "c4d25d89920692",
+      "right": "dab5e1181c43e3",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": 0.922648,
+      "left": "e3ae8529696bcc",
+      "right": "f567254fb4f190",
+      "same_uin": false
+    },
+    {
+      "jaccard_ge_90": null,
+      "left": "ec1bc755282e5f",
+      "right": "ee77c5c040886d",
+      "same_uin": true
+    }
+  ],
+  "snapshot": "4cf379a7671f",
+  "table_error_pages": 0,
+  "table_pages": 1814,
+  "unheaded_units": 22507,
+  "unique_text": 274,
+  "units": 112605,
+  "words": 3029530
+}

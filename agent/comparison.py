@@ -96,11 +96,16 @@ def measures(ids,grades,k,candidates,context):
         context_precision=len(gold&set(context))/len(set(context)) if context else None)
 
 def validated(p,q,ids,k,candidates,citations):
-    from agent.review import records,tasks
+    from agent.review import records,tasks,ROOT
+    if not (ROOT/'review-pack.json').exists():return NA
     for queue in ('benchmark','gold','coverage'):
         for key,label in records('Lead',queue).items():
             item=tasks()[queue].get(key,{})
             if item.get('policy')==p and item.get('question')==q and label.get('decision')=='yes':
+                if item.get('kind')=='visual':
+                    def pages(group):
+                        return list(dict.fromkeys(p+':page:'+i.split(':')[1] for i in group))
+                    ids,candidates,citations=map(pages,(ids,candidates,citations))
                 scores=measures(ids,label['grades'],k,candidates,citations)
                 if isinstance(scores,dict):
                     scores.update(queue=queue,case=key,snapshot=d.live.snap,question=q,policy=p,grades=label['grades'],source='Sealed lead review')
@@ -150,6 +155,18 @@ def answer(x,ctx,p,doc,cfg,trace):
         trace['overview_ids']=list(trace['overview_sources'].values())
     cuts=d.restrictions(us,d.keywords(q))
     intent=ctx['intent'] if not x.upload else d.topic(q.lower())
+    # Arithmetic is a separate local tool. Leave manual architecture comparisons
+    # unchanged and never infer claim decisions or run tools from upload text.
+    if x.assistant_mode=='automatic' and not x.upload and not x.clause and not x.other:
+        from agent.duration import calculate
+        calc=calculate(x.question,us.values())
+        if calc is not None:
+            refs=calc['ids']
+            trace.update(tool='elapsed duration',calculation=calc.get('calculation'),ground_truth=NA,
+                         estimate={'query_term_coverage':None,'verified_source_ids':bool(refs)})
+            return dict(policy=p,primary=us[refs[0]] if refs else None,verified_ids=refs,
+                        restrictions=cuts,support=refs,pdf=None,citations=[us[i] for i in refs],
+                        response=calc['text'],answered=calc['answered'])
     selected=ids[:x.top]
     hits=[dict(ids=[i],text=us[i]['text']) for i in selected]
     primary=d.select(hits,us,q.lower(),intent,x.clause)

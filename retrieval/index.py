@@ -43,16 +43,17 @@ def build(p,mode):
     print(p,mode,len(chunks),round(time.perf_counter()-t,2),vectors.nbytes,flush=True)
 def tokens(s):return re.findall(r'[a-z0-9]+(?:\.[0-9]+)*',s.lower())
 from retrieval.fusion import fuse
+from retrieval.lexical import lexical_tokens
 @lru_cache(maxsize=48)
 def index(p,mode,directory=root):
     from rank_bm25 import BM25Okapi
     base=directory/f'{p}-{mode}'
     chunks=read(base.with_suffix('.jsonl'))
-    sparse=directory/f'{p}.bm25'
     vectors=np.load(base.with_suffix('.npy'))
     if len(vectors)!=len(chunks) or any(c.get('snapshot',directory.name)!=directory.name or any(i.split(':')[0]!=p for i in c['ids']) for c in chunks):
         raise ValueError('Incompatible index')
-    lex=read(sparse) if mode=='structure' and sparse.exists() else [tokens(c['text']) for c in chunks]
+    # V6.2 preserves the frozen English sidecars for historical lab replays.
+    lex=[lexical_tokens(c['text']) for c in chunks]
     return chunks,vectors,BM25Okapi(lex)
 @lru_cache(maxsize=128)
 def query(q):return embed([q])[0]
@@ -64,7 +65,7 @@ def search(p,q,method='hybrid',mode='structure',k=60,depth=20,directory=root,tim
     if timing is not None and method!='bm25':timing['dense']+=1000*(time.perf_counter()-stamp)
     stamp=time.perf_counter()
     if method!='dense':
-        b=bm.get_scores(tokens(q));sparse=np.argsort(-b,kind='stable')[:depth]
+        b=bm.get_scores(lexical_tokens(q));sparse=np.argsort(-b,kind='stable')[:depth]
     if timing is not None and method!='dense':timing['bm25']+=1000*(time.perf_counter()-stamp)
     stamp=time.perf_counter()
     if method=='bm25':order,scores=sparse,b

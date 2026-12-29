@@ -46,7 +46,16 @@ def attach(app,sql):
         measured=metrics() if (ROOT/'review.sqlite').exists() else {}
         for name,c in measured.get('progress',{}).items():
             progress.append(dict(method=name,sealed=c['Lead'],pending=c['total']-c['Lead'],roles=c))
+        # Return aggregate scores only. Disputed case IDs belong to the Lead.
+        scores={}
+        for split in ('draft','gold','benchmark'):
+            report=artifact(f'docs/v6.2/{split}-scores.json',{})
+            if report.get('snapshot')==live.snap and report.get('repeat_verified'):
+                scores[split]=dict(n=report['n'],labels=report['labels'],methods=[
+                    dict(method=name,**{key:round(values[key],4) for key in
+                         ('ndcg10','mrr10','context_recall5','context_recall10')})
+                    for name,values in report['results'].items()])
         replay=artifact('docs/v6/studio-results.json',{})
         return dict(snapshot=live.snap,labs=[i for i in range(1,7) if Path(f'notebooks/v6/Lab_{i}.ipynb').exists()],graph=Counter(e['rel'] for e in read('eval/v2/triples.jsonl') if e['snapshot']==live.snap),
-            validation=progress,agreement=measured.get('agreement'),relations=measured.get("relations"),history=history[-16:],performance=perf,bench=validation(),
+            validation=progress,v62=scores,agreement={k:{a:b for a,b in v.items() if a!='disagreement_ids'} for k,v in measured.get('agreement',{}).items()},relations=measured.get("relations"),history=history[-16:],performance=perf,bench=validation(),
             weights=artifact('docs/v6/weights.json',{}),replay=replay if replay.get('snapshot')==live.snap else {})

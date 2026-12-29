@@ -41,12 +41,34 @@ def rules(policy):
             if value>0:groups[key].append((value,u))
     return {k:[u for _,u in sorted(v,key=lambda pair:-pair[0])[:4]] for k,v in groups.items()}
 
+def title_passage(policy,question):
+    # A UIN in a page footer establishes the edition, but can omit its title.
+    # Keep the retrieved code and include a verified title span from page one.
+    import live_corpus as live
+    record=live.policies.get(policy)
+    if not record or not record.get('uin') or record['uin'].lower() not in question.lower():
+        return None
+    if not re.search(r'\b(identif\w*|which wording|what policy|name|title)\b',question,re.I):
+        return None
+    from retrieval.contract import checked
+    ignore=set('new india the insurance corporation company ltd limited policy clause clauses wording wordings plan rider of and for on cover'.split())
+    terms=set(re.findall(r'[a-z]{3,}',record['name'].lower()))-ignore
+    if not terms:return None
+    for u in checked(policy).values():
+        if u['page']!=1:continue
+        if terms<=set(re.findall(r'[a-z]{3,}',u['text'].lower())):
+            return dict(ids=[u['id']],text=u['text'],score=0.,basis='edition title')
+    return None
+
 def rank(p,q,fetch,rerank=None):
     streams=[]
     for part in parts(q):
         hits=fetch(part)
         if rerank and hits:
             hits=rerank(part,hits[:10])+hits[10:]
+        title=title_passage(p,part)
+        if title:
+            hits=hits[:1]+[title]+hits[1:]
         keys=topics(part)
         if keys and not re.search(r'\b(defin\w*|meaning|waiv\w*|reduc\w*)\b',part,re.I):
             anchors=[dict(ids=[u['id']],text=u['text'],score=0.,basis='duration clause')

@@ -1,12 +1,13 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation · PolicyLens</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation · PolicyLens V6.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#173146;font:15px/1.5 system-ui}header,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#10293b;color:white;padding:18px 4%}header a{color:#94e8d9;text-decoration:none}header span{margin-left:auto}main{width:94%;max-width:1600px;margin:auto}article,section{background:white;border:1px solid #d8e2e9;border-radius:15px;padding:20px}article{max-width:510px;margin:10vh auto;padding:34px}h1,h2{font-family:Georgia;font-weight:500;line-height:1.2;margin:10px 0 18px}small,.muted{color:#516879}button,input,select,textarea{color:inherit;font:inherit;border:1px solid #bed0db;background:white;border-radius:8px;padding:9px;max-width:100%}button{cursor:pointer}button:hover{border-color:teal}button:disabled{opacity:.55}button.primary{background:#05736c;color:white;padding:10px 20px}textarea{width:100%}#workspace>.bar{padding:18px 0}progress{accent-color:#06766d;flex:1}#layout{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:16px}iframe{width:100%;border:0;height:60vh;background:#eef2f4;margin-top:12px}section{min-width:0}#doc{position:sticky;top:8px;align-self:start}a{color:#006e69}#notice{color:#99361b;font-weight:600}pre,.source{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f2f7f9;border-radius:8px;font:14px/1.55 system-ui;max-height:32vh;overflow:auto}.source{border-left:3px solid teal}#list{max-height:280px;overflow:auto}#list button{width:100%;text-align:left;margin:4px 0}#grading label{display:block;margin:10px 0}input[type=checkbox]{accent-color:teal;margin-right:8px}.tag{color:teal;text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:700}fieldset{border:0;padding:0;margin:0;min-width:0}#finish{margin-top:14px}#steps{max-width:220px}#q{max-width:260px}#status{color:#006c62}#login input{width:100%;margin-bottom:16px}@media(max-width:850px){#layout{display:block}#doc{position:static;margin-bottom:12px}iframe{height:40vh}}
 </style>
 <header><a href="/">◈ PolicyLens</a> / Validation workspace <span id="identity">Local review</span></header>
-<main><article id="login"><div class="tag">T13 · Evidence review</div><h1>Review policy evidence</h1><p>Use your assigned key. Keep decisions independent and check the original PDF before submitting. Keys stay in memory until you close or reload this tab.</p><input id="key" type="password" placeholder="Reviewer key" aria-label="Reviewer key"><button class="primary" id="enter">Open workspace →</button></article>
+<main><article id="login"><div class="tag">T13 · V6.2 · Evidence review</div><h1>Review policy evidence</h1><p>Use your assigned key. Keep decisions independent and check the original PDF before submitting. Keys stay in memory until you close or reload this tab.</p><input id="key" type="password" placeholder="Reviewer key" aria-label="Reviewer key"><button class="primary" id="enter">Open workspace →</button></article>
 <p id="notice" role="alert"></p>
 <div id="workspace" hidden><div class="bar"><select id="q" aria-label="Review queue"></select><select id="steps" aria-label="Case"></select><progress id="meter"></progress><span id="total"></span><button id="next">Next open</button><button id="export">Export my labels</button><button onclick="location.reload()">Lock</button></div>
-<details id="report" hidden><summary>Review progress and measured scores</summary><pre id="stats"></pre></details><div id="layout" style="display:none"><section id="doc"><div class="tag">Source edition</div><h2 id="title"></h2><div class="bar"><small id="meta"></small><a id="pdf" target="_blank" rel="noopener">Open original PDF ↗</a></div><iframe title="Policy PDF" id="reader"></iframe><div id="search"><div class="bar"><input id="term" placeholder="Find wording or page number" aria-label="Search policy"><button id="find">Search passages</button></div><small>Choose a result to grade another passage.</small><div id="list"></div></div></section>
+<div class="bar" style="padding:0 0 14px"><small id="ready" role="status"></small></div>
+<details id="report"  hidden><summary>Review progress and measured scores</summary><pre id="stats"></pre></details><div id="layout" style="display:none"><section id="doc"><div class="tag">Source edition</div><h2 id="title"></h2><div class="bar"><small id="meta"></small><a id="pdf" target="_blank" rel="noopener">Open original PDF ↗</a></div><iframe title="Policy PDF" id="reader"></iframe><div id="search"><div class="bar"><input id="term" placeholder="Find wording or page number" aria-label="Search policy"><button id="find">Search passages</button></div><small>Choose a result to grade another passage.</small><div id="list"></div></div></section>
 <section><div id="case" class="tag"></div><h2 id="question"></h2><p id="status"></p><div id="material"></div>
 <fieldset id="form"><div id="grading"></div><label>Review notes · omit personal information<textarea id="notes" rows="3" maxlength="4000"></textarea></label><button id="finish" class="primary">Seal review & continue</button> <small>Final once submitted</small></fieldset></section></div></div></main>
 <script>
@@ -26,10 +27,12 @@ function action(fn){return async()=>{if(busy)return;busy=true;$('notice').textCo
 async function refresh(){
  state=await api('review')
  if(!queue&&state.role==='Lead')queue='transcription'
- $('identity').textContent=state.role+' · '+state.snapshot
+ $('identity').textContent='V'+state.version+' · '+state.role+' · '+state.snapshot
  $('login').hidden=true;$('workspace').hidden=false
  $('q').replaceChildren()
  for(const [q,v] of Object.entries(state.queues))$('q').add(new Option(names[q]+' · '+v.done.length+'/'+v.ids.length,q))
+ const counts=Object.values(state.queues), remaining=counts.reduce((n,q)=>n+q.ids.length-q.done.length,0)
+ $('ready').textContent=remaining?remaining+' reviews left for this role. Sealed work is saved on this Mac. Unsubmitted changes are lost on navigation.':'All assigned reviews are sealed. Export your labels privately.'
  $('q').value=queue||Object.keys(state.queues)[0]
  if(state.role==='Lead'){$('report').hidden=false;$('stats').textContent=JSON.stringify(await api('metrics'),null,2)}
  await choose()
@@ -44,7 +47,7 @@ async function choose(){
  await load()
 }
 function page(n){$('reader').src=$('pdf').href='/api/pdf/'+task.policy+'#page='+n}
-let exclusions,decisions,grades,relations,cited,complete,transcript
+let exclusions,decisions,grades,relations,cited,complete,transcript,reference,behaviour
 function grade(k){
  if(grades.has(k))return
  const block=add($('grading'),'div','');block.className='source'
@@ -65,9 +68,11 @@ async function load(){
  $('notes').value=task.saved?.notes||'';$('status').textContent=task.saved?'Sealed · read only':''
  $('list').replaceChildren();$('term').value='';$('search').hidden=!task.candidates
  const g=$('grading'),m=$('material');g.replaceChildren();m.replaceChildren()
- grades=new Map();relations={};exclusions=transcript=cited=complete=decisions=null
+ grades=new Map();relations={};reference=behaviour=exclusions=transcript=cited=complete=decisions=null
  page(task.page)
  if(task.text!==undefined)add(m,'pre',task.text||'No text extracted')
+ if(task.check_by)add(m,'p','Cross-check assignment · '+task.check_by+' engineer. Verify all wording independently.')
+ if(task.reference)add(m,'pre','Draft reference for adjudication only\n'+task.reference+'\nExpected action · '+task.expected)
  if(task.pair)add(m,'pre',JSON.stringify(task.pair,null,2))
  if(task.answer){
   add(m,'pre',task.answer.text)
@@ -80,6 +85,14 @@ async function load(){
    units=Object.fromEntries(rows.map(r=>[r.id,r]))
    decisions=select(g,'Answerable from this edition?',yn)
    add(g,'p','Grade every candidate. Search the policy for missing evidence. Mark all applicable exclusions and explain incomplete evidence in notes.')
+   if(queue==='gold'&&task.pair){
+     behaviour=select(g,'Expected action',{answer_with_citations:'Answer with citations',abstain:'Abstain',refuse:'Refuse',refer:'Refer'})
+     behaviour.value=task.saved?.expected_behaviour||''
+     const label=add(g,'label','Verified reference answer · leave blank for a safety action')
+     reference=add(label,'textarea','');reference.rows=4;reference.maxLength=4000
+     reference.value=task.saved?.reference_answer||''
+   }
+   if(task.page_grades)add(g,'p','Grade whole PDF pages for this table question. Record the row, column, unit, plan and relevant footnotes in your notes.')
    if(!task.candidates.length)$('term').placeholder='Find a clause to grade'
    for(const k of new Set([...task.candidates,...Object.keys(task.saved?.grades||{})]))grade(k)
  }else if(queue==='transcription'){
@@ -104,13 +117,14 @@ async function load(){
 $('find').onclick=()=>{
  const text=$('term').value.trim().toLowerCase();$('list').replaceChildren()
  for(const u of Object.values(units).filter(u=>String(u.page)===text||u.text.toLowerCase().includes(text)).slice(0,40)){
-  const b=add($('list'),'button','p. '+u.page+' · '+u.text.slice(0,140));b.onclick=()=>{grade(u.id);page(u.page)}
+  const b=add($('list'),'button','p. '+u.page+' · '+u.text.slice(0,140));b.onclick=()=>{grade(task.page_grades?task.policy+':page:'+u.page:u.id);page(u.page)}
  }
  if(!$('list').children.length)$('list').textContent='No matches. Try a shorter term.'
 }
 $('finish').onclick=action(async()=>{
  const body={decision:decisions?.value||'',grades:{},exclusions:[],notes:$('notes').value,transcript:transcript?.value||'',relations:Object.keys(relations).filter(k=>relations[k].checked)}
  for(const [k,v] of grades){if(!v.score.value)throw Error('Grade all selected passages.');body.grades[k]=Number(v.score.value);if(v.exc.checked)body.exclusions.push(k)}
+ if(reference){body.reference_answer=reference.value.trim();body.expected_behaviour=behaviour.value}
  if(cited){if(!cited.value||!complete.value)throw Error('Rate citations and completeness.');body.cited=cited.value==='yes';body.complete=complete.value==='yes'}
  if(exclusions){if(!exclusions.value)throw Error('Check exclusion coverage.');body.exclusions_present=exclusions.value==='yes'}
  if(!confirm('Seal this independent decision? It cannot be edited after submission.'))return
@@ -119,5 +133,5 @@ $('finish').onclick=action(async()=>{
 $('enter').onclick=action(async()=>{token=$('key').value.trim();$('key').value='';await refresh()})
 $('q').onchange=action(choose);$('steps').onchange=action(load)
 $('next').onclick=action(async()=>{const {ids,done}=state.queues[queue];const idx=ids.indexOf(id);$('steps').value=[...ids.slice(idx+1),...ids.slice(0,idx+1)].find(k=>!done.includes(k))||id;await load()})
-$('export').onclick=action(async()=>{const data=await api('export');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='review-'+state.role+'-'+state.snapshot+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})
+$('export').onclick=action(async()=>{const data=await api('export');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='review-v'+state.version+'-'+state.role+'-'+state.snapshot+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})
 </script></html>

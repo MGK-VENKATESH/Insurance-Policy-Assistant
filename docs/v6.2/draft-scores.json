@@ -1,0 +1,207 @@
+{
+  "snapshot": "4cf379a7671f",
+  "split": "draft",
+  "n": 24,
+  "fingerprint": "ffbb00aed791574ea589fd0b2c4a13a1f7d58c7dc3fdf04a6fde7ccc89796993",
+  "repeat_verified": true,
+  "family_clusters": 12,
+  "labels": "provisional",
+  "inference": "Exploratory family-level two-sided Wilcoxon, paired family bootstrap, no multiplicity adjustment.",
+  "results": {
+    "fixed": {
+      "ndcg10": 0.5724229190435489,
+      "mrr10": 0.6128968253968254,
+      "context_recall5": 0.8125,
+      "context_recall10": 0.875,
+      "complete10": 0.8333333333333334,
+      "vs_fixed": {
+        "ndcg10": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "family_wilcoxon_p": 1.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "mrr10": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "family_wilcoxon_p": 1.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "context_recall10": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "family_wilcoxon_p": 1.0,
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "overlap": {
+      "ndcg10": 0.5450939159053886,
+      "mrr10": 0.5865575396825397,
+      "context_recall5": 0.7083333333333334,
+      "context_recall10": 0.875,
+      "complete10": 0.7916666666666666,
+      "vs_fixed": {
+        "ndcg10": {
+          "delta": -0.027329003138160352,
+          "ci95": [
+            -0.09114842062311165,
+            0.0353938008880971
+          ],
+          "family_wilcoxon_p": 0.556640625,
+          "wins": 9,
+          "losses": 10
+        },
+        "mrr10": {
+          "delta": -0.026339285714285714,
+          "ci95": [
+            -0.1354623015873016,
+            0.10643353174603179
+          ],
+          "family_wilcoxon_p": 0.79296875,
+          "wins": 8,
+          "losses": 9
+        },
+        "context_recall10": {
+          "delta": 0.0,
+          "ci95": [
+            -0.12,
+            0.13636363636363635
+          ],
+          "family_wilcoxon_p": 0.9375,
+          "wins": 2,
+          "losses": 3
+        }
+      }
+    },
+    "structure": {
+      "ndcg10": 0.5136678284834147,
+      "mrr10": 0.4791666666666667,
+      "context_recall5": 0.7291666666666666,
+      "context_recall10": 0.8541666666666666,
+      "complete10": 0.75,
+      "vs_fixed": {
+        "ndcg10": {
+          "delta": -0.05875509056013415,
+          "ci95": [
+            -0.12843475849091113,
+            0.025281978070697663
+          ],
+          "family_wilcoxon_p": 0.4921875,
+          "wins": 11,
+          "losses": 8
+        },
+        "mrr10": {
+          "delta": -0.13373015873015873,
+          "ci95": [
+            -0.2819494047619048,
+            0.014684523809523817
+          ],
+          "family_wilcoxon_p": 0.337890625,
+          "wins": 9,
+          "losses": 10
+        },
+        "context_recall10": {
+          "delta": -0.020833333333333332,
+          "ci95": [
+            -0.14285714285714285,
+            0.17857142857142858
+          ],
+          "family_wilcoxon_p": 1.0,
+          "wins": 3,
+          "losses": 4
+        }
+      }
+    },
+    "hybrid": {
+      "ndcg10": 0.8076807410947108,
+      "mrr10": 0.8530092592592592,
+      "context_recall5": 0.9166666666666666,
+      "context_recall10": 1.0,
+      "complete10": 1.0,
+      "vs_fixed": {
+        "ndcg10": {
+          "delta": 0.23525782205116177,
+          "ci95": [
+            0.13214261373989628,
+            0.3563402852067546
+          ],
+          "family_wilcoxon_p": 0.02734375,
+          "wins": 16,
+          "losses": 4
+        },
+        "mrr10": {
+          "delta": 0.24011243386243386,
+          "ci95": [
+            0.08927083333333337,
+            0.4261240079365081
+          ],
+          "family_wilcoxon_p": 0.05859375,
+          "wins": 11,
+          "losses": 3
+        },
+        "context_recall10": {
+          "delta": 0.125,
+          "ci95": [
+            0.0,
+            0.3235294117647059
+          ],
+          "family_wilcoxon_p": 0.25,
+          "wins": 4,
+          "losses": 0
+        }
+      }
+    },
+    "bge": {
+      "ndcg10": 0.8578560748482348,
+      "mrr10": 0.9236111111111112,
+      "context_recall5": 0.9583333333333334,
+      "context_recall10": 1.0,
+      "complete10": 1.0,
+      "vs_fixed": {
+        "ndcg10": {
+          "delta": 0.2854331558046858,
+          "ci95": [
+            0.19436339543802636,
+            0.3778395652252149
+          ],
+          "family_wilcoxon_p": 0.00390625,
+          "wins": 17,
+          "losses": 1
+        },
+        "mrr10": {
+          "delta": 0.3107142857142858,
+          "ci95": [
+            0.14998677248677247,
+            0.4634506436983396
+          ],
+          "family_wilcoxon_p": 0.0078125,
+          "wins": 12,
+          "losses": 0
+        },
+        "context_recall10": {
+          "delta": 0.125,
+          "ci95": [
+            0.0,
+            0.3235294117647059
+          ],
+          "family_wilcoxon_p": 0.25,
+          "wins": 4,
+          "losses": 0
+        }
+      }
+    }
+  }
+}

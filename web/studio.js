@@ -64,7 +64,17 @@ async function overview(rows){
 async function research(i){
  const s=await api('studio')
  if(idx!==i)return
- app.insertAdjacentHTML('afterbegin',card('V6 · measured results', '<p>V6 notebooks · '+s.labs.map(n=>'<a href="/api/studio/labs/'+n+'">Lab '+n+'</a>').join(' · ')+'</p><p>Draft labels · '+esc(s.snapshot)+' · compare only within the same sample and cutoff.</p>'+table(s.replay?.methods||[],['method','n','completed','failures','recall','ndcg','p50','p95'])+technical('Architecture replay and failures',s.replay)+technical('RRF weight sweep · validation',s.weights)+technical('Recent pipeline times and percentiles',s.performance)+technical('Graph distribution',s.graph)+technical('Review progress',s.validation)+technical('Adjudicated graph metrics and human agreement',{relations:s.relations,agreement:s.agreement})+technical('Historical validation · separate configurations',s.bench)))
+ app.insertAdjacentHTML('afterbegin',card('Historical V6 · measured results', '<p>V6 notebooks · '+s.labs.map(n=>'<a href="/api/studio/labs/'+n+'">Lab '+n+'</a>').join(' · ')+'</p><p>Draft labels · '+esc(s.snapshot)+' · compare only within the same sample and cutoff.</p>'+table(s.replay?.methods||[],['method','n','completed','failures','recall','ndcg','p50','p95'])+technical('Architecture replay and failures',s.replay)+technical('RRF weight sweep · validation',s.weights)+technical('Recent pipeline times and percentiles',s.performance)+technical('Graph distribution',s.graph)+technical('Review progress',s.validation)+technical('Adjudicated graph metrics and human agreement',{relations:s.relations,agreement:s.agreement})+technical('Historical validation · separate configurations',s.bench)))
+ const names={draft:'Development',gold:'Adjudicated regression',benchmark:'Independent benchmark'}
+ const reports=Object.entries(s.v62||{}).map(([key,report])=>
+  '<h3>'+esc(names[key])+' · '+report.n+' answerable cases</h3>'+
+  '<p>'+esc(report.labels)+' · reproduced rankings · visual evidence scored by page</p>'+
+  table(report.methods.map(m=>({method:m.method,'NDCG@10':m.ndcg10.toFixed(4),'MRR@10':m.mrr10.toFixed(4),
+    'Recall@5':m.context_recall5.toFixed(4),'Recall@10':m.context_recall10.toFixed(4)})),
+    ['method','NDCG@10','MRR@10','Recall@5','Recall@10'])).join('')
+ const pending=s.v62?.benchmark?'':'<p>Independent retrieval scores are pending review and adjudication.</p>'
+ app.insertAdjacentHTML('afterbegin',card('V6.2 · Retrieval evaluation',reports+pending+
+  '<p>These measures track retrieved evidence. Answer support and complete exclusions require separate checks.</p>'))
 }
 
 const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}

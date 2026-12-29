@@ -32,6 +32,34 @@ def edits(a,b):
         neg=hp&x
     return score
 
+def number_sequence(text):
+    # Compare the printed forms in reading order. Retain percentages,
+    # separators and signs so that replacing 0.5 by 5 counts as an error.
+    return re.findall(r'[+−-]?\d+(?:[.,]\d+)*%?',text)
+
+def ocr_report(rows):
+    chars=errors=hits=total=recognized=number_edits=0
+    pages=[]
+    for key,reference,candidate in rows:
+        a,b=[' '.join(s.split()) for s in (reference,candidate)]
+        if not a:
+            raise ValueError('An OCR comparison requires a nonempty transcription')
+        diff=edits(a,b)
+        gold,guess=number_sequence(a),number_sequence(b)
+        distance=edits(gold,guess)
+        chars+=len(a)
+        errors+=diff
+        number_edits+=distance
+        total+=len(gold)
+        recognized+=len(guess)
+        hits+=sum((Counter(gold)&Counter(guess)).values())
+        pages.append(dict(id=key,characters=len(a),cer=diff/len(a),numbers=len(gold),
+                          numeric_errors=distance,detected_numbers=len(guess)))
+    return dict(cer=errors/chars,characters=chars,numeric_reference=total,numeric_recognized=recognized,
+                numeric_errors=number_edits,numeric_accuracy=max(0,1-number_edits/total) if total else None,
+                numeric_recall=hits/total if total else None,
+                numeric_precision=hits/recognized if recognized else None,pages=pages)
+
 def metrics():
     report={'progress':{},'agreement':{},'ready_for_review':False}
     lead={}
@@ -47,6 +75,13 @@ def metrics():
                 report['agreement'][q]=dict(binary=kappa(pairs),grades_on_common_candidates=kappa(grades),
                     disagreements=sum(a[k]['grades']!=b[k]['grades'] or a[k]['decision']!=b[k]['decision'] or
                                       set(a[k]['exclusions'])!=set(b[k]['exclusions']) for k in items))
+            paired=[k for k in items if k in a and k in b]
+            counts['paired']=len(paired)
+            if paired:
+                report['agreement'].setdefault(q,{})['paired_fraction']=len(paired)/len(items)
+                report['agreement'][q]['disagreement_ids']=[k for k in paired if
+                    a[k]['grades']!=b[k]['grades'] or a[k]['decision']!=b[k]['decision']
+                    or set(a[k]['exclusions'])!=set(b[k]['exclusions'])]
         report['progress'][q]=counts
     def done(q):return lead[q].keys()==tasks()[q].keys() and bool(lead[q])
     if done('graph'):
@@ -54,15 +89,8 @@ def metrics():
     for q in ('mentions','tables','scans'):
         if done(q):report[q+'_approved_share']=mean(v['decision']=='yes' for v in lead[q].values())
     if done('transcription'):
-        chars=errors=hits=total=recognized=0
-        numbers=lambda s:Counter(re.findall(r'\d+(?:[.,]\d+)*%?',s))
-        for k,v in lead['transcription'].items():
-            a,b=[' '.join(s.split()) for s in (v['transcript'],ocr(tasks()['transcription'][k]))]
-            chars+=len(a);errors+=edits(a,b)
-            total+=sum(numbers(a).values());recognized+=sum(numbers(b).values())
-            hits+=sum((numbers(a)&numbers(b)).values())
-        report['ocr']=dict(cer=errors/chars,numeric_recall=hits/total if total else None,
-                           numeric_precision=hits/recognized if recognized else None)
+        report['ocr']=ocr_report((k,v['transcript'],ocr(tasks()['transcription'][k]))
+                                 for k,v in lead['transcription'].items())
     if done('answers'):
         answers=lead['answers']
         # An abstention cannot earn a positive faithfulness score by making no claims.

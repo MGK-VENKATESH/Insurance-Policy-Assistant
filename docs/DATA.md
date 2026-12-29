@@ -2,7 +2,42 @@
 
 Release 4cf379a7671f uses [active.csv](upgrade/active.csv) and data/manifest-4cf379a7671f.json. The manifest is authoritative. A document ID is the first 14 SHA-256 characters. Evidence IDs append the one-based PDF page and zero-based character offset. Use end offsets from the extracted JSON to reconstruct quotations. Units are unique normalized source spans within each edition. Clause numbers, inherited headings, categories, English detection and tags are heuristic. Null dates and codes remain unknown. Product sector is separate from insurer registration sector. Some legacy file titles remain generic.
 
-## Source decisions
+## V6.2 reproducibility and reuse record
+
+The [release profile](v6.2/PROFILE.csv) lists every source URL, retrieval date if known, issuer, edition ID, file digest, language signal, and page flags. The [audit](v6.2/DATA-AUDIT.md) gives the counts and review procedure. The [cost decision](v6.2/ADR-001.md) uses this release. No extra publication permissions or customer data were supplied for this work.
+
+The project revisited the following website terms on **29 December 2026**, the project Mac's local date. These are short excerpts and operational decisions. A web page cannot establish clearance for every individual file.
+
+| Issuer key | Evidence | Project decision |
+|---|---|---|
+| lic | [LIC copyright policy](https://www.licindia.in/web/guest/copyright-policy) says “Material featured on this site may be reproduced free of charge in any format or media without requiring specific permission.” | Check each edition for separate notices. Retain accuracy, attribution and context. Exclude third-party material unless independently permitted. |
+| nia | [New India terms](https://wwwtr.newindia.co.in/terms-and-conditions) include “Material featured on this site may be reproduced free of charge in any format or media without requiring specific permission.” | Keep attribution, context and accuracy. Exclude separately owned content. The prior review on 28 December and the indexed issuer page agree. Direct access timed out during this recheck. |
+| ergo | [HDFC ERGO portal terms](https://customer-portal.hdfcergo.com/terms-conditions) specify “my own personal, non-commercial use.” | Keep to private study. Automated reacquisition is disabled here. Seek approval before sharing or extending use. |
+| star | [Star Health terms](https://www.starhealth.in/terms-of-usage/) specify “own personal, non-commercial use.” | The local study copy lacks independent byte verification and an acquisition date. Keep it out of redistributed materials. Resolve provenance and use rights with the issuer. |
+
+**Public traces.** Use synthetic example data and aggregate measurements only. Exclude policy text, original files, screenshots of wordings, live user queries, answer payloads, personal details, review records and credentials from shared traces. No upload folders, chats or review databases feed the corpus profile. User submissions remain separate from this frozen inventory. Do not share documents or derived datasets until the owners confirm the permitted scope. Keep the source ledger and checksum history even if access later changes.
+
+### Reproducing this inventory
+
+From the project root, use the project Python environment with PyMuPDF 1.26.4, NumPy 1.26.4, requests and pytest. The report uses the active data already on the Mac.
+
+```sh
+.venv/bin/python -m ingest.provenance62 check
+.venv/bin/python -m pytest -q tests/test_v62_provenance.py
+```
+
+The first command recomputes the [release counts](v6.2/DATA-COUNTS.json) and CSV in memory and fails on a difference. Run `profile` in place of `check` only to regenerate both reports deliberately. Review the resulting diff. Neither operation rewrites the active index.
+
+**Independent source checks.** A mentor can take a clean copy of the code and the profile alone. Confirm the issuer terms and access rules first. Use the `source` column for manual acquisition. Place a permitted copy at `data/verification62/<id>.pdf` using the 14-character document ID from the same row. The following commands first stage an example from the LIC allowlist and then verify its exact bytes. Skip the first command when using a manual copy.
+
+```sh
+.venv/bin/python -m ingest.provenance62 fetch --issuer lic --id 189d691d73a98d
+.venv/bin/python -m ingest.provenance62 verify-copies --id 189d691d73a98d
+```
+
+Omit `--id` to process all rows for an allowed issuer (`--issuer lic` or `--issuer nia`). The downloader checks robots rules and pauses between requests. Unavailable rules, disallowed URLs, redirects, HTTP errors and checksum changes halt the run. Resolve these with the issuer. Do not bypass restrictions, substitute a newer edition or overwrite the historical file. For HDFC ERGO and Star Health use only individually permitted manual copies. Run `verify-copies` without filters to check the entire staged inventory. These commands verify source PDFs only. They never install a snapshot, rebuild indexes or modify labels. A complete re-download on a separate computer remains unverified.
+
+## Historical source decisions
 
 [Registry of 31 leads](../config/insurers.json) · [IRDAI directory](https://bimabharosa.irdai.gov.in/Home/UnclaimedAmount) · [Galaxy issuer details](https://www.galaxyhealth.com/contact-us). The directory supports identity checks. Current registration and permission for every lead have not been independently certified. No permission is inferred from public availability. Keep study materials local, preserve copyright notices and check permissions before sharing or retraining.
 

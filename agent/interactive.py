@@ -113,8 +113,8 @@ def search(p,doc,q,x,trace):
         if x.retrieval not in (name,'hybrid'):continue
         t=time.perf_counter()
         if name=='bm25':
-            if bm is None:bm=BM25Okapi([ix.tokens(c['text']) for c in rows])
-            values[name]=bm.get_scores(ix.tokens(q))
+            if bm is None:bm=BM25Okapi([ix.lexical_tokens(c['text']) for c in rows])
+            values[name]=bm.get_scores(ix.lexical_tokens(q))
             trace['bm25']=dict(k1=bm.k1,b=bm.b)
         else:
             if vec is None:vec=ix.embed([c['text'] for c in rows])

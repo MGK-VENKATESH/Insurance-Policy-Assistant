@@ -1,6 +1,12 @@
-# PolicyLens V6 | T13 Insurance Policy Wording Assistant
+# PolicyLens V6.2 | T13 Insurance Policy Wording Assistant
 
 Ask about an insurance policy, check cited pages and inspect possible exclusions. This single-user application runs on loopback. It cannot decide claims.
+
+## V6.2 · CO1–CO3
+
+[Current results and limitations](docs/v6.2/REPORT.md) · [Checkpoint](docs/v6.2/PROGRESS.md) · [Independent review guide](docs/v6.2/REVIEW.md) · [Corpus profile](docs/v6.2/DATA-AUDIT.md) · [Decisions](docs/v6.2/DECISIONS.md) · [Latency](docs/v6.2/PERFORMANCE.md) · [PR checks](docs/v6.2/CI.md)
+
+On the research Mac, run `bash ops/v62_validate.sh status` for counts and service checks. The versioned human review workspace uses `data/v62/<snapshot>`. The older V6 labels and keys are separate. Read the reviewer guide before studying development results. Full research data and credentials stay on the research machine.
 
 ## Three assistant modes
 
@@ -29,7 +35,26 @@ Open [the synthetic demo](http://127.0.0.1:8135). Choose Example Plan 1 in Filte
 
 ## CO1–CO3 evidence
 
+<!-- v62-draft -->
+### Regression development results · draft labels
+
+24 answerable cases. NDCG uses graded relevance. MRR and context recall use direct evidence. Safety decisions are scored separately.
+
+| Method | NDCG@10 | MRR@10 | Recall@5 | Recall@10 | NDCG wins / losses |
+|---|---:|---:|---:|---:|---:|
+| fixed | 0.5724 | 0.6129 | 0.8125 | 0.8750 | — |
+| overlap | 0.5451 | 0.5866 | 0.7083 | 0.8750 | 9 / 10 |
+| structure | 0.5137 | 0.4792 | 0.7292 | 0.8542 | 11 / 8 |
+| hybrid | 0.8077 | 0.8530 | 0.9167 | 1.0000 | 16 / 4 |
+| bge | 0.8579 | 0.9236 | 0.9583 | 1.0000 | 17 / 1 |
+
+[Paired comparisons and uncertainty](docs/v6.2/draft-scores.json). The Week 1 fixed retriever uses five hits for generation. Rankings are extended to ten for a common evaluation depth.
+<!-- end v62-draft -->
+
+
 [Implementation and open requirements](docs/v5/REPORT.md) · [Review protocol](docs/upgrade/VALIDATION.md) · [Retrieval API](docs/openapi.json) · [Decisions](docs/v5/DECISIONS.md)
+
+### Historical V5 measurements
 
 <!-- metrics -->
 | Method | NDCG@10 | MRR@10 | NDCG wins / losses vs fixed |

@@ -6,6 +6,7 @@ from collections import Counter
 from agent.assistant import registry,scope,issuer_patterns,bad,deny,verify,evidence,elapsed,safe,terms
 import live_corpus as live
 from retrieval.index import search,chunk,embed,query,tokens,fuse,np
+from retrieval.lexical import lexical_tokens
 from retrieval.rerank import rerank
 from retrieval.release_graph import connect,traverse
 P=live.policies
@@ -128,14 +129,14 @@ def window_index(p,mode):
     # Additional lab windows are ephemeral. Never alter the V2 experiment files.
     from rank_bm25 import BM25Okapi
     a=chunk(p,mode,live.load)
-    return a,embed([h['text'] for h in a]),BM25Okapi([tokens(h['text']) for h in a])
+    return a,embed([h['text'] for h in a]),BM25Okapi([lexical_tokens(h['text']) for h in a])
 def retrieve(p,q,method,mode,n,timing=None):
     kind={'naive':'dense','bm25':'bm25','dense':'dense'}.get(method,'hybrid')
     depth=max(n,CONFIG['depth'])
     if mode=='structure' or (live.root/f'{p}-{mode}.npy').exists():
         return search(p,q,kind,mode,CONFIG['k'],depth,live.root,timing)
     a,v,bm=window_index(p,mode)
-    b=bm.get_scores(tokens(q));d=v@query(q)
+    b=bm.get_scores(lexical_tokens(q));d=v@query(q)
     dense=np.argsort(-d,kind='stable')[:depth];sparse=np.argsort(-b,kind='stable')[:depth]
     order,scores=(dense,d) if kind=='dense' else (sparse,b) if kind=='bm25' else fuse([dense,sparse],CONFIG['k'])
     return [dict(a[i],score=float(scores[i])) for i in order[:depth]]
@@ -326,6 +327,14 @@ def run(x,ctx,method,cfg=None):
         assessment='missing' if not chosen else 'partial' if coverage and not any('exclusion' in u['tags'] for u in extra) else 'sufficient'
         trace={};citations=[];kind='abstention';response='I couldn’t verify enough relevant evidence for that question. Try a specific clause or benefit.'
         table=enhanced and not coverage and re.search(r'\b(?:table|sublimit|sub-limit|column|bonus example|year example)\b',x.question,re.I)
+        calculation=None
+        if enhanced and not coverage and not table:
+            from agent.duration import calculate
+            calculation=calculate(x.question, us.values())
+            if calculation is not None:
+                direct=False
+                chosen=None
+                support=[]
         if table:
             requested=re.search(r'\bpage\s+(\d+)',x.question,re.I)
             # Page text can lose the column labels. Compare the original table headers
@@ -407,5 +416,12 @@ def run(x,ctx,method,cfg=None):
             assessment='partial' if not chosen else 'sufficient'
             response='\n\n'.join(lines)
             kind='extractive'
+        if calculation is not None:
+            response=calculation['text']
+            citations=support=[us[i] for i in calculation['ids']]
+            chosen=citations[0] if citations else None
+            kind='calculation' if chosen else 'abstention'
+            assessment='sufficient' if chosen else 'missing'
+            trace={'tool':'elapsed duration','calculation':calculation.get('calculation')}
         docs.append(dict(policy=p,query=resolved,response=response,support=[u['id'] for u in support],primary=chosen['id'] if chosen else None,citations=[evidence(u) for u in citations],restrictions=facets,ranking=hits,generation=trace,answer_type=kind,sufficiency=assessment,verified_ids=[u['id'] for u in citations]))
     return dict(method=method,chunking=mode,documents=docs,stages=dict(stages),ms=elapsed(start),status='answer' if all(d['primary'] for d in docs) else 'insufficient',metrics=None)

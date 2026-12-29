@@ -8,8 +8,8 @@ const {chromium}=require('playwright'), fs=require('fs'),assert=require('assert'
   page.on('pageerror',e=>errors.push(e.message))
   const snap=fs.readFileSync('data/active','utf8').trim()
   for(const role of ['A','B','Lead']){
-   await page.goto('http://127.0.0.1:8130/review')
-   await page.fill('#key',fs.readFileSync('data/v6/'+snap+'/'+role+'.key','utf8').trim())
+   await page.goto((process.env.POLICY_TEST_URL||'http://127.0.0.1:8130')+'/review')
+   await page.fill('#key',fs.readFileSync('data/v62/'+snap+'/'+role+'.key','utf8').trim())
    await page.click('#enter')
    await page.locator('#finish').waitFor({timeout:7000})
    console.log(role,await page.textContent('#case'),await page.textContent('#total'))
@@ -24,6 +24,20 @@ const {chromium}=require('playwright'), fs=require('fs'),assert=require('assert'
    }
    assert.equal(await page.textContent('#notice'),'')
   }
+  await page.goto(process.env.POLICY_TEST_URL||'http://127.0.0.1:8130')
+  await page.waitForSelector('#validationChart canvas')
+  await page.evaluate(()=>go(7))
+  await page.getByText('V6.2 · Retrieval evaluation',{exact:true}).first().waitFor({timeout:7000})
+  const content=await page.innerText('body')
+  const scores=JSON.parse(fs.readFileSync('docs/v6.2/draft-scores.json','utf8'))
+  for(const method of Object.values(scores.results))assert(content.includes(method.ndcg10.toFixed(4)))
+  await page.setViewportSize({width:390,height:842})
+  await page.waitForTimeout(450)
+  const overflow=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,
+    [...document.querySelectorAll('main *')].filter(el=>!el.closest('.scroll')&&el.getBoundingClientRect().right>innerWidth+1)
+    .slice(0,10).map(el=>[el.tagName,el.id,el.className,Math.round(el.getBoundingClientRect().right)])])
+  assert(overflow[0]<=overflow[1]+1,JSON.stringify(overflow))
+  console.log('Verified V6.2 retrieval scorecard and mobile width')
   assert.deepEqual(errors,[])
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.message);process.exitCode=1})
