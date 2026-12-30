@@ -51,6 +51,9 @@ def test_stages(method):
     assert 'No complete' in r['context']['verdict']
     trace=a['traces'][0]['searches'][0]
     assert ('bm25_ms' in trace)==(method!='dense')
+    if method!='dense':
+        assert (trace['bm25']['k1'],trace['bm25']['b'])==(1.5,0.75)
+        assert trace['bm25']['source'] in ('prepared postings','in-memory BM25Okapi')
     assert ('dense_ms' in trace)==(method!='bm25')
     assert ('fusion_ms' in trace)==(method=='hybrid')
 

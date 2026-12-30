@@ -1,0 +1,38 @@
+{
+  "snapshot": "4cf379a7671f",
+  "users": 3,
+  "target_rps": 5,
+  "seed": 62,
+  "stagger": false,
+  "workload": "depth",
+  "methods": {
+    "bge10": {
+      "startup_ms": 5014.26,
+      "requests": 36,
+      "failures": 0,
+      "rps": 4.889,
+      "p50_ms": 242.505,
+      "p95_ms": 781.543,
+      "p99_ms": 1102.329,
+      "mean_hybrid_ms": 8.119,
+      "mean_queue_ms": 101.499,
+      "mean_rerank_ms": 167.368,
+      "mean_restrictions_ms": 3.143
+    },
+    "bge3": {
+      "startup_ms": 4747.242,
+      "requests": 36,
+      "failures": 0,
+      "rps": 5.294,
+      "p50_ms": 251.342,
+      "p95_ms": 509.279,
+      "p99_ms": 629.038,
+      "mean_hybrid_ms": 10.7,
+      "mean_queue_ms": 119.04,
+      "mean_rerank_ms": 112.203,
+      "mean_restrictions_ms": 2.982
+    }
+  },
+  "unchanged": 2,
+  "n": 36
+}

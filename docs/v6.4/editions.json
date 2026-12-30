@@ -1,0 +1,61 @@
+{
+  "snapshot": "4cf379a7671f",
+  "users": 3,
+  "target_rps": 5,
+  "seed": 64,
+  "stagger": false,
+  "editions": 239,
+  "workload": "distinct_editions",
+  "lazy": {
+    "wide_startup": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 0.349,
+      "p50_ms": 2855.853,
+      "p95_ms": 2855.853,
+      "p99_ms": 2855.853,
+      "mean_hybrid_ms": 2840.63,
+      "mean_queue_ms": 0.0,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 1.65
+    },
+    "wide_miss": {
+      "requests": 238,
+      "failures": 0,
+      "rps": 5.016,
+      "p50_ms": 64.765,
+      "p95_ms": 183.823,
+      "p99_ms": 319.548,
+      "mean_hybrid_ms": 24.334,
+      "mean_queue_ms": 24.459,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 11.184
+    }
+  },
+  "prepared": {
+    "wide_startup": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 28.571,
+      "p50_ms": 22.442,
+      "p95_ms": 22.442,
+      "p99_ms": 22.442,
+      "mean_hybrid_ms": 7.47,
+      "mean_queue_ms": 0.01,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.02
+    },
+    "wide_miss": {
+      "requests": 238,
+      "failures": 0,
+      "rps": 5.018,
+      "p50_ms": 39.963,
+      "p95_ms": 53.364,
+      "p99_ms": 63.217,
+      "mean_hybrid_ms": 11.609,
+      "mean_queue_ms": 12.624,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.071
+    }
+  }
+}

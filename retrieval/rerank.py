@@ -5,7 +5,9 @@ def cross():
     from sentence_transformers import CrossEncoder
     return CrossEncoder('.runtime/bge',max_length=192)
 def rerank(q,hits):
-    values=cross().predict([(q,x['text']) for x in hits],batch_size=8,show_progress_bar=False)
+    if not hits:return []
+    # The default ten candidates fit into one forward pass. Cap larger calls.
+    values=cross().predict([(q,x['text']) for x in hits],batch_size=10,show_progress_bar=False)
     return sorted([dict(x,rerank=float(v)) for x,v in zip(hits,values)],key=lambda x:-x['rerank'])
 def ndcg(ids,grades,k=10):
     def dcg(values):return sum((2**v-1)/np.log2(i+2) for i,v in enumerate(values[:k]))

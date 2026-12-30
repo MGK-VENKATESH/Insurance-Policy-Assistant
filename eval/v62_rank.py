@@ -53,7 +53,7 @@ def fingerprint(cases):
     h=hashlib.sha256(json.dumps(cases,sort_keys=True).encode())
     for path in ['config/current.json','config/baseline.yaml','agent/dialog.py','retrieval/index.py',
                  'retrieval/contract.py','retrieval/rerank.py','retrieval/lexical.py','retrieval/fusion.py',
-                 'retrieval/clauses.py','eval/v62_rank.py']:
+                 'retrieval/clauses.py','retrieval/postings.py','eval/v62_rank.py']:
         h.update(Path(path).read_bytes())
     return h.hexdigest()
 

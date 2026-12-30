@@ -1,4 +1,5 @@
 """Edition-local clause search. No evaluation data or model output is read."""
+import os
 import re
 from functools import lru_cache
 from itertools import zip_longest
@@ -22,7 +23,7 @@ def parts(q):
         segments=[s.strip() for s in re.split(r'\band\b|,|&',q,flags=re.I) if s.strip()]
     return segments if 1<len(segments)<=4 else [q]
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=320 if os.getenv('POLICY_READY') == '1' else 64)
 def rules(policy):
     from retrieval.contract import checked
     groups={name:[] for name in TOPICS}

@@ -61,6 +61,38 @@ async function overview(rows){
  if(s.validation.length)draw('validationChart',bars(s.validation,['sealed','pending']))
  else $('#validationChart').textContent='Review data unavailable.'
 }
+function retrievalTiming(report,wide,prepared){
+ const heading='V6.4 · Retrieval latency'
+ if(!report?.current)return card(heading,'<p>No load test is available for this snapshot.</p>')
+ const rows=[]
+ for(const [method,label] of [['hybrid','Hybrid'],['bge','Hybrid + BGE']]){
+  const key=method+'_miss'
+  const trials=[['V6.3 · miss',report.baseline[key]],['V6.4 · miss',report.current[key]],
+                ['V6.4 · repeat',report.current[method+'_repeat']]]
+  for(const [run,m] of trials){
+   rows.push({method:label,run,n:m.requests,'req/s':m.rps,'p50 ms':m.p50_ms,
+    'p95 ms':m.p95_ms,'p99 ms':m.p99_ms,failures:m.failures})
+  }
+ }
+ const status=Object.entries(report.comparison).map(([name,m])=>
+  '<strong>'+esc(name==='hybrid'?'Hybrid':'Hybrid + BGE')+'</strong> · '+
+  (m.meets_target?'met target':'outside target')+' · '+esc(m.identical)+' matched responses').join('<br>')
+ const start=report.current
+ let stress=''
+ if(wide?.prepared?.wide_miss){
+  const lazy=wide.lazy.wide_miss, ready=wide.prepared.wide_miss
+  stress='<h3>Distinct editions</h3><p>'+esc(ready.requests)+' unique questions across as many policies after one startup request. '+
+   'Hybrid p99 was '+esc(lazy.p99_ms)+' ms with on-demand loading and '+esc(ready.p99_ms)+
+   ' ms with the library prepared at startup, at '+esc(ready.rps)+' requests/s in the prepared run.</p>'
+ }
+ const live=prepared?'Library prepared at startup':'Library loaded on demand'
+ return card(heading,'<p><strong>Current server</strong> · '+live+'</p><p>Recorded local load test · '+esc(report.users)+' users · target p99 below '+
+  esc(report.threshold_ms)+' ms at '+esc(report.target_rps)+' requests/s on new rankings.</p>'+
+  '<p>'+status+'</p>'+table(rows,['method','run','n','req/s','p50 ms','p95 ms','p99 ms','failures'])+
+  '<p>First requests measured separately · Hybrid '+esc(start.hybrid_startup.p50_ms)+' ms · BGE '+
+  esc(start.bge_startup.p50_ms)+' ms.</p><p>Misses use new policy and question pairs. Embeddings may be reused. Repeats reuse rankings. Timings exclude answer generation.</p>'+stress)
+}
+
 async function research(i){
  const s=await api('studio')
  if(idx!==i)return
@@ -73,8 +105,9 @@ async function research(i){
     'Recall@5':m.context_recall5.toFixed(4),'Recall@10':m.context_recall10.toFixed(4)})),
     ['method','NDCG@10','MRR@10','Recall@5','Recall@10'])).join('')
  const pending=s.v62?.benchmark?'':'<p>Independent retrieval scores are pending review and adjudication.</p>'
- app.insertAdjacentHTML('afterbegin',card('V6.3 · Retrieval evaluation',reports+pending+
+ app.insertAdjacentHTML('afterbegin',card('V6.4 · Retrieval evaluation',reports+pending+
   '<p>These measures track retrieved evidence. Answer support and complete exclusions require separate checks.</p>'))
+ if(i===8)app.insertAdjacentHTML('afterbegin',retrievalTiming(s.load64,s.wide64,s.library_prepared))
 }
 
 const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}

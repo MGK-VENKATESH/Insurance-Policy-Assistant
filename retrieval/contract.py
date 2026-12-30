@@ -1,7 +1,9 @@
 """T13 local-library retrieval. The contract never indexes personal uploads."""
 import os
 import secrets
+import re
 import threading
+import weakref
 import time
 from collections import OrderedDict
 from contextlib import nullcontext
@@ -33,6 +35,10 @@ class Search(BaseModel):
     regions: bool = False
 
 
+class SearchV6(Search):
+    rerank_depth: int = Field(10, ge=2, le=10, description="Leading candidates per clause scored when rerank is enabled. Later candidates keep their order.")
+
+
 class Hit(BaseModel):
     id: str
     text: str
@@ -59,7 +65,7 @@ class Result(BaseModel):
     stages_ms: dict[str, float]
 
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=320 if os.getenv('POLICY_READY') == '1' else 32)
 def checked(p):
     doc = d.live.load(p)
     return {u["id"]: u for u in doc["units"] if d.verify(p, u, doc["pages"])}
@@ -110,6 +116,17 @@ def bbox(p, i):
 # access checks run on every call. A warm read need not queue behind a BGE miss.
 _cache = OrderedDict()
 _cache_lock = threading.Lock()
+# Keep short CPU searches out of the shared generation/GPU queue. Serializing
+# this small section avoids Python thread contention on concurrent short queries.
+_search_slots = threading.BoundedSemaphore(max(1, int(os.getenv('POLICY_SEARCH_SLOTS', '1'))))
+# A lock lives only while at least one caller holds a reference. No hash
+# collisions can make unrelated readers wait for a slow reranking pass.
+_inflight = weakref.WeakValueDictionary()
+
+
+def request_lock(key):
+    with _cache_lock:
+        return _inflight.setdefault(key, threading.Lock())
 
 
 def cached(key):
@@ -119,15 +136,41 @@ def cached(key):
             return _cache[key]
 
 
+@lru_cache(maxsize=320 if os.getenv('POLICY_READY') == '1' else 32)
+def restriction_index(policy):
+    # Stable sorting used to re-tokenize every exclusion on every question.
+    # Store only immutable, verified source IDs and document term sets.
+    groups = {k: [] for k in ('exclusion','waiting','condition','limit')}
+    for unit in checked(policy).values():
+        selected = [k for k in groups if k in unit['tags']]
+        if selected:
+            text = unit['text']
+            entry = (unit['id'], frozenset(d.tokens(text)),
+                     not bool(re.search('excluded|not payable|months|shall',text,re.I)))
+            for k in selected:
+                groups[k].append(entry)
+    return groups
+
+
+def ordered_restrictions(policy, words):
+    def order(row):
+        return -len(words & row[1]), row[2]
+    return {tag: [item[0] for item in sorted(rows,key=order)]
+            for tag, rows in restriction_index(policy).items()}
+
+
 def candidates(x, lock, stages):
     p, q = x.policy, x.query
     depth = max(x.k, 20)
-    key = (d.live.snap, p, q, x.rerank, depth)
+    budget = getattr(x, 'rerank_depth', 10) if x.rerank else 0
+    key = (d.live.snap, p, q, budget, depth)
     result = cached(key)
     if result is not None:
         return result, True
     before = time.perf_counter()
-    with lock if lock is not None else nullcontext():
+    # A library lookup uses frozen CPU vectors. It must not queue behind
+    # generation, PDF uploads or GPU jobs. Only the BGE pass shares that lock.
+    with request_lock(key):
         stages["queue"] = d.elapsed(before)
         result = cached(key)
         if result is not None:
@@ -135,19 +178,25 @@ def candidates(x, lock, stages):
 
         def fetch(part):
             start = time.perf_counter()
-            hits = d.retrieve(p, part, "hybrid", "structure", depth)
-            stages["hybrid"] += d.elapsed(start)
+            with _search_slots:
+                stages['queue'] += d.elapsed(start)
+                start = time.perf_counter()
+                hits = d.retrieve(p, part, "hybrid", "structure", depth)
+                stages["hybrid"] += d.elapsed(start)
             return hits
 
         def rerank(part, hits):
             start = time.perf_counter()
-            ordered = d.rerank(part, hits)
-            stages["rerank"] += d.elapsed(start)
+            with lock if lock is not None else nullcontext():
+                stages["queue"] += d.elapsed(start)
+                start = time.perf_counter()
+                ordered = d.rerank(part, hits[:budget]) + hits[budget:]
+                stages["rerank"] += d.elapsed(start)
             return ordered
 
         ranked = rank(p, q, fetch, rerank if x.rerank else None)
         start = time.perf_counter()
-        facets = d.restrictions(checked(p), d.keywords(q))
+        facets = ordered_restrictions(p, d.keywords(q))
         stages["restrictions"] = d.elapsed(start)
         result = tuple(h["ids"][0] for h in ranked), facets
         with _cache_lock:
@@ -235,6 +284,6 @@ def attach(app, lock):
         return retrieve(x, token=token, lock=lock)
 
     @app.post("/api/v6/retrieve", **metadata)
-    def search_v6(x: Search, token: str | None = Security(research_header)):
+    def search_v6(x: SearchV6, token: str | None = Security(research_header)):
         """Reciprocal final rank. Only the researcher role requires X-Research-Token."""
         return retrieve(x, True, token=token, lock=lock)

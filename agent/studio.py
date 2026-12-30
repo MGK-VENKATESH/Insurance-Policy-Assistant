@@ -11,6 +11,14 @@ def artifact(name,default):
     path=Path(name)
     return json.loads(path.read_text()) if path.exists() else default
 
+def load_report(filename='load.json'):
+    # Historical measurements belong to their own active corpus snapshot.
+    report = artifact(Path('docs/v6.4') / filename, {})
+    if report.get('snapshot') == live.snap:
+        return report
+    return {}
+
+
 def validation():
     return [r for r in artifact('eval/v2/reports/summary.json',[]) if r['split']=='validation']
 
@@ -49,7 +57,8 @@ def attach(app,sql):
         # Return aggregate scores only. Disputed case IDs belong to the Lead.
         scores={}
         for split in ('draft','gold','benchmark'):
-            report=artifact(f'docs/v6.2/{split}-scores.json',{})
+            path = Path('docs/v6.4/draft-scores.json') if split == 'draft' else Path(f'docs/v6.2/{split}-scores.json')
+            report = artifact(path, {})
             if report.get('snapshot')==live.snap and report.get('repeat_verified'):
                 scores[split]=dict(n=report['n'],labels=report['labels'],methods=[
                     dict(method=name,**{key:round(values[key],4) for key in
@@ -57,5 +66,6 @@ def attach(app,sql):
                     for name,values in report['results'].items()])
         replay=artifact('docs/v6/studio-results.json',{})
         return dict(snapshot=live.snap,labs=[i for i in range(1,7) if Path(f'notebooks/v6/Lab_{i}.ipynb').exists()],graph=Counter(e['rel'] for e in read('eval/v2/triples.jsonl') if e['snapshot']==live.snap),
-            validation=progress,v62=scores,agreement={k:{a:b for a,b in v.items() if a!='disagreement_ids'} for k,v in measured.get('agreement',{}).items()},relations=measured.get("relations"),history=history[-16:],performance=perf,bench=validation(),
+            validation=progress,v62=scores,load64=load_report(),wide64=load_report('editions.json'),
+            library_prepared=getattr(app.state,'library_prepared',False),agreement={k:{a:b for a,b in v.items() if a!='disagreement_ids'} for k,v in measured.get('agreement',{}).items()},relations=measured.get("relations"),history=history[-16:],performance=perf,bench=validation(),
             weights=artifact('docs/v6/weights.json',{}),replay=replay if replay.get('snapshot')==live.snap else {})

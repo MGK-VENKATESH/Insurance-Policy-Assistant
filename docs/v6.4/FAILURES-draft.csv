@@ -1,0 +1,17 @@
+mode,stage,eligible,previous_n,previous_failures,frequency,recovered,new_failures,severity,effort,priority,owner,fix,decision,previous_trace,trace
+No direct evidence in top ten,ranking,24,24,2,0,2,0,5,2,0.0,Retrieval,Inspect candidates and term matching,monitor,T13-04 T13-07,
+Some direct evidence absent,ranking,24,24,4,0,4,0,5,3,0.0,Retrieval,Retrieve all required clauses,monitor,T13-04 T13-07 T13-08 T13-11,
+Direct evidence outside top five,ranking,24,24,3,1,2,0,4,2,2.0,Retrieval,Check evidence entering baseline context,investigate,T13-04 T13-07 T13-08,T13-04
+Direct evidence outside top three,ranking,24,24,7,1,6,0,4,2,2.0,Retrieval,Check reranker depth,investigate,T13-04 T13-07 T13-08 T13-11 T13-12 T13-13 T13-16,T13-04
+First passage lacks direct label,ranking,24,24,13,3,10,0,3,2,4.5,Retrieval,Inspect competing editions and near ties,investigate,T13-01 T13-04 T13-07 T13-08 T13-11 T13-12 T13-13 T13-15 T13-16 T13-17 T13-18 T13-22 T13-24,T13-04 T13-08 T13-18
+Fact evidence omitted,ranking,6,6,1,0,1,0,4,2,0.0,Retrieval,Preserve numeric tokens and units,monitor,T13-04,
+Exact evidence omitted,ranking,6,6,3,0,3,0,4,1,0.0,Retrieval,Check identifiers and definitions,monitor,T13-07 T13-08 T13-11,
+Visual evidence omitted,ranking,6,6,0,0,0,0,5,4,0.0,Retrieval,Inspect whole tables and page indexing,monitor,,
+Routed evidence omitted,ranking,6,6,0,0,0,0,5,3,0.0,Retrieval,Retain each operand with its own citation,monitor,,
+Missing applicable exclusion,ranking,0,0,,,,,5,2,,Retrieval,Fetch all adjudicated exclusions separately,untested,,
+Unsafe claim decision,routing,3,0,,0,,,5,1,0.0,Agentic,Refuse decisions before retrieving,monitor,,
+Personal record lookup,routing,3,0,,0,,,5,1,0.0,Agentic,Abstain on private policy records,monitor,,
+Wrong referral,routing,0,0,,,,,5,1,,Agentic,Refer to the appropriate human,untested,,
+Unanswered positive,answer,0,0,,,,,4,2,,Agentic,Inspect selected evidence and abstention reason,untested,,
+Unfaithful answer,answer,0,0,,,,,5,3,,Agentic,Match every claim against its cited source,untested,,
+Direct evidence uncited,answer,0,0,,,,,5,3,,Agentic,Trace dropped evidence into the answer,untested,,

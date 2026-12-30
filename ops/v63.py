@@ -56,7 +56,7 @@ def status():
     paired=a.keys() & b.keys()
     if not lead.keys()<=paired or not (a.keys()|b.keys())<=tasks.keys():
         raise ValueError('Review identifiers or pairing do not match the current pack')
-    print('PolicyLens 6.3 |',r.live.snap,'| regression pack',r.VERSION)
+    print('PolicyLens 6.4 |',r.live.snap,'| regression pack',r.VERSION)
     for role,labels in [('A',a),('B',b),('Lead',lead)]:
         todo=[k for k in tasks if k not in labels and (role!='Lead' or k in paired)]
         print(role, len(labels),'/ 30 sealed | Next available', next(iter(todo),'none'))

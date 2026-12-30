@@ -11,7 +11,7 @@ from retrieval.release_graph import connect,traverse
 from datetime import datetime
 from contextlib import closing
 import sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version='6.3.0')
+app=FastAPI(title='PolicyLens · T13',version='6.4.0')
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -95,7 +95,8 @@ def health():
         try:
             with socket.create_connection(('127.0.0.1',port),timeout=.4):return True
         except OSError:return False
-    return dict(snapshot=snap,refresh='active' if (D/'active').read_text().strip()==snap else 'restart required',indexed=sum(indexed(p) for p in policies),ollama=live(11434),neo4j=live(17687),bge=Path('.runtime/bge/model.safetensors').exists())
+    return dict(version=app.version,library_prepared=getattr(app.state,'library_prepared',False),
+                snapshot=snap,refresh='active' if (D/'active').read_text().strip()==snap else 'restart required',indexed=sum(indexed(p) for p in policies),ollama=live(11434),neo4j=live(17687),bge=Path('.runtime/bge/model.safetensors').exists())
 @app.get('/api/overview')
 def overview():
     from agent.selection import rows

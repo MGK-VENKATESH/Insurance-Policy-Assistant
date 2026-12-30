@@ -12,7 +12,7 @@ file="data/v62/$(cat data/active)/$role.key"
 test -s "$file" || { echo 'Restore your original reviewer key first.' >&2; exit 1; }
 ready(){
   curl --noproxy '*' -fsS --max-time 3 "$base/openapi.json" 2>/dev/null |
-    "$py" -c 'import json,sys; d=json.load(sys.stdin); sys.exit(d["info"]["version"]!="6.3.0" or "/api/v6/drafts/gold/{key}" not in d["paths"])' 2>/dev/null
+    "$py" -c 'import json,sys; d=json.load(sys.stdin); sys.exit(d["info"]["version"]!="6.4.0" or "/api/v6/drafts/gold/{key}" not in d["paths"])' 2>/dev/null
 }
 pid=''
 if ! ready; then

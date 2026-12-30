@@ -226,7 +226,7 @@ def progress(x_review:str=Header('')):
             queues[q]['ready']=[i for i in queues[q]['ids'] if i in both]
     with closing(db()) as con:
         queues['gold']['drafts']=[row[0] for row in con.execute('SELECT item FROM gold_drafts WHERE role=?',(role,))]
-    return dict(role=role,version='6.3',pack_version=VERSION,snapshot=live.snap,relations=REL,queues=queues)
+    return dict(role=role,version='6.4',pack_version=VERSION,snapshot=live.snap,relations=REL,queues=queues)
 
 @router.get('/api/v6/review/{queue}/{key}')
 def view(queue:str,key:str,x_review:str=Header('')):

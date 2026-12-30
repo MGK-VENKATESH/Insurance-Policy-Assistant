@@ -1,4 +1,14 @@
-# PolicyLens V6.3 | T13 Insurance Policy Wording Assistant
+# PolicyLens V6.4 | T13 Insurance Policy Wording Assistant
+
+## Start V6.4 on the research Mac
+
+In the existing project folder run `bash ops/v64_serve.sh` and wait for Uvicorn to report startup. Open [PolicyLens](http://127.0.0.1:8130/) and choose **Research & Experiments → Performance Analytics**. The first panel shows recorded retrieval tests for this snapshot. Live chat timings appear separately. Stop the server with Control+C. Only one process should serve the same workspace.
+
+Check [service health](http://127.0.0.1:8130/health) for `version` 6.4.0 and `library_prepared` true after using the launcher. If port 8130 is occupied, stop that server from its own terminal or use `POLICY_PORT=8164 bash ops/v64_serve.sh` and open the matching port.
+
+The launcher checks the existing local corpus, prepares derived BM25 tables, initializes the local encoder and loads the verified library. Startup uses additional time and RAM. For lower initial memory, run `.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log` instead. A fresh source checkout needs the separately authorized corpus and local models. Keep Ollama running for generated answers and start Neo4j separately for the graph mode. See the [V6.4 report](docs/v6.4/REPORT.md) and [checkpoint log](docs/v6.4/PROGRESS.md).
+
+The `POST /api/v6/retrieve` endpoint keeps hybrid search as its default. To limit optional BGE work, send `"rerank": true` and `"rerank_depth": 3` in the same request as the edition ID and query. Valid depths range from 2 to 10. Omitting the depth preserves ten candidates per clause. See the [API schema](docs/openapi.json).
 
 ## Independent regression review
 

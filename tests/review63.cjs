@@ -19,7 +19,7 @@ if(sandbox)assert.match(sandbox,/^\.runtime\/v63\/scratch\.[a-zA-Z0-9]+$/)
    await page.fill('#key',fs.readFileSync((sandbox||'data/v62')+'/'+snap+'/'+role+'.key','utf8').trim())
    await page.click('#enter')
    await page.locator('#finish').waitFor()
-   assert.match(await page.textContent('#identity'),/V6\.3/)
+   assert.match(await page.textContent('#identity'),/V6\.4/)
   }
   await login('A')
   assert.equal(await page.inputValue('#q'),'gold')
