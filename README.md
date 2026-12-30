@@ -1,14 +1,53 @@
-# PolicyLens V6.4 | T13 Insurance Policy Wording Assistant
+# PolicyLens V6.5 | T13 Insurance Policy Wording Assistant
 
-## Start V6.4 on the research Mac
+## Start V6.5 on the research Mac
 
-In the existing project folder run `bash ops/v64_serve.sh` and wait for Uvicorn to report startup. Open [PolicyLens](http://127.0.0.1:8130/) and choose **Research & Experiments → Performance Analytics**. The first panel shows recorded retrieval tests for this snapshot. Live chat timings appear separately. Stop the server with Control+C. Only one process should serve the same workspace.
+In the existing project folder run `bash ops/v65_serve.sh` and wait for Uvicorn to report startup. Open [PolicyLens](http://127.0.0.1:8130/). The same sidebar contains the AI Assistant, policy tools, RAG Architectures, Research & Experiments and Settings. Expand **Research & Experiments** to access the RAG Experiment Lab, performance and evaluation reports, and [Validation Workspace](http://127.0.0.1:8130/review). Stop the server with Control+C. Only one process should serve the same workspace.
 
-Check [service health](http://127.0.0.1:8130/health) for `version` 6.4.0 and `library_prepared` true after using the launcher. If port 8130 is occupied, stop that server from its own terminal or use `POLICY_PORT=8164 bash ops/v64_serve.sh` and open the matching port.
+Check [service health](http://127.0.0.1:8130/health) for `version` 6.5.0 and `library_prepared` true after using the launcher. If port 8130 is occupied, stop that server from its own terminal or use `POLICY_PORT=8164 bash ops/v65_serve.sh` and open the matching port.
 
-The launcher checks the existing local corpus, prepares derived BM25 tables, initializes the local encoder and loads the verified library. Startup uses additional time and RAM. For lower initial memory, run `.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log` instead. A fresh source checkout needs the separately authorized corpus and local models. Keep Ollama running for generated answers and start Neo4j separately for the graph mode. See the [V6.4 report](docs/v6.4/REPORT.md) and [checkpoint log](docs/v6.4/PROGRESS.md).
+The launcher checks the existing local corpus, prepares derived BM25 tables, initializes the local encoder and loads the verified library. Startup uses additional time and RAM. For lower initial memory, run `.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log` instead. A fresh source checkout needs the separately authorized corpus and local models. Keep Ollama running for generated answers and start Neo4j separately for the graph mode. See the [V6.5 report](docs/v6.5/REPORT.md) and [checkpoint log](docs/v6.5/PROGRESS.md).
 
 The `POST /api/v6/retrieve` endpoint keeps hybrid search as its default. To limit optional BGE work, send `"rerank": true` and `"rerank_depth": 3` in the same request as the edition ID and query. Valid depths range from 2 to 10. Omitting the depth preserves ten candidates per clause. See the [API schema](docs/openapi.json).
+
+In **Clause Explorer**, select one edition, enter a question and open **Rank evidence for this edition**. TinyBERT is opt-in. The API equivalent uses `"rerank": true, "reranker": "tiny", "rerank_depth": 3`. The V6.5 launcher checks the pinned model hashes and fetches the model on first use. Set `POLICY_BATCH65=0` to disable query batching.
+
+### Ask about room rent in AI Assistant
+
+1. Choose **AI Assistant → Automatic** and ask “What is my daily room rent limit?”
+2. Check the effective date and UIN on your schedule. For a demonstration, select the New India Senior Citizen Mediclaim document effective **1 October 2021**. The April edition shares UIN \`NIAHLIP21315V022021\` and has a different PDF.
+3. Enter a whole-rupee sum insured, for example “₹1,00,000”. Then ask “What about ICU?” in the same conversation.
+4. Open **View highlighted table and conditions** in the reply. Compare the highlighted daily rate with the overall row limit and follow the original PDF links.
+
+Only this October document has a verified calculator. Other editions and uploads use their own wording search. The calculation cannot decide a claim. Local chat history can include entered amounts when **Save new conversations locally** is enabled. Use example amounts for demonstrations.
+
+<!-- measured-v65 -->
+## V6.5 measured results
+
+Snapshot 4cf379a7671f · 274 PDF hashes verified · provisional labels
+
+| Method | Validation NDCG@10 | Validation MRR@10 | Draft NDCG@10 | Draft MRR@10 |
+|---|---:|---:|---:|---:|
+| Tagged baseline (up to 5) | — | — | 0.4772 | 0.5535 |
+| Hybrid | 0.7645 | 0.7930 | 0.8077 | 0.8530 |
+| TinyBERT top 3 | 0.8130 | 0.8801 | 0.8246 | 0.8738 |
+| BGE top 10 | 0.8055 | 0.8848 | 0.8579 | 0.9236 |
+
+Validation covers 44 questions. Draft results cover 24 answerable cases. The current router matched 6 of 6 expected safety actions.
+
+| Prepared retrieval | Requests | req/s | p50 ms | p95 ms | p99 ms | Failures |
+|---|---:|---:|---:|---:|---:|---:|
+| TinyBERT new | 175 | 5.011 | 36.924 | 76.662 | 88.767 | 0 |
+| TinyBERT repeat | 300 | 5.048 | 8.341 | 10.264 | 14.524 | 0 |
+| Hybrid new | 175 | 5.025 | 21.637 | 36.474 | 40.846 | 0 |
+| Hybrid repeat | 300 | 5.049 | 8.84 | 10.709 | 12.187 | 0 |
+| TinyBERT distinct editions | 238 | 5.016 | 41.391 | 55.167 | 67.114 | 0 |
+| BGE top 10 new | 36 | 3.981 | 616.936 | 1489.921 | 1720.184 | 0 |
+
+First TinyBERT request took 154.667 ms. Three concurrent clients targeted five requests per second. Hybrid ran second and could reuse embeddings. Timings exclude generation. Independent judgments, cold-start and full BGE acceptance remain open.
+
+[Load report](docs/v6.5/load.json) · [Quality trials](docs/v6.5/quality.json) · [Tagged baseline](docs/v6.5/baseline.json) · [Paired analysis](docs/v6.5/paired.json) · [Failure catalogue](docs/v6.5/FAILURES-draft.csv)
+<!-- end-measured-v65 -->
 
 ## Independent regression review
 
@@ -28,7 +67,7 @@ On the research Mac, run `bash ops/v62_validate.sh status` for counts and servic
 
 ## Three assistant modes
 
-Open [Overview](http://127.0.0.1:8130) and select **AI Assistant**. Automatic chooses one approach. Comparison pauses for search and evidence inspection, then runs your choice followed by the independent recommendation. Manual exposes one configurable pipeline. A dedicated architecture page locks that choice.
+Open [Overview](http://127.0.0.1:8130) and select **AI Assistant**. Automatic chooses one approach. Comparison pauses for search and evidence inspection, then runs your choice followed by the independent recommendation. Manual exposes one configurable pipeline. Selecting a page under **RAG Architectures** locks that choice.
 
 [Architecture, API and runbook](docs/v6/MODES.md) · [Measurements and gaps](docs/v6/MODE-REPORT.md) · [Executed supplements](notebooks/v6) · [Change history](docs/v6/MODE-CHANGELOG.md)
 
@@ -100,7 +139,7 @@ Uploads are stored immediately in the local SQLite database, including in tempor
 
 Chat messages, titles, retrieved evidence and feedback persist in local SQLite. Avoid personal and medical information. Use History to rename, continue or delete a chat. Deletion removes the active conversation and its feedback. This local research app has no multi-user authentication. Keep the service bound to loopback.
 
-In **RAG Experiment Lab**, type a custom question and check one or more methods. Unlabelled questions receive measured timings and evidence, with no accuracy scores. Open Saved benchmark questions to browse the paired runs or the larger draft set.
+In **Research & Experiments → RAG Experiment Lab**, select **Interactive query** to try retrieval methods or **Saved benchmark questions** to inspect traces, charts and the six executed lab notebooks. The V6 notebooks are linked in the historical results panel.
 
 [V4 evaluation and CO3 addendum](docs/v4/REPORT.md) · [Handbook traceability](docs/v4/TRACEABILITY.md) · [Pipeline](docs/architecture.md) · [Previous CO3 experiments](docs/CO3-report.md)
 

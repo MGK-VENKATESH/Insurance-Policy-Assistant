@@ -1,4 +1,4 @@
-> Historical record. Current release 4cf379a7671f is documented in docs/CO3-report.md.
+> Historical record. [V6.5 decisions](../v6.5/REPORT.md#decisions) supersede ADR-005 and ADR-006 for snapshot 4cf379a7671f. See the [release profile](../v6.2/DATA-AUDIT.md).
 
 # Decision register · CO3
 

@@ -1,6 +1,6 @@
 """Loopback-only CO3 API. Run from the repository root."""
 from fastapi import Request,FastAPI,HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel,Field
 from typing import Literal
@@ -10,8 +10,8 @@ import corpus as frozen_lab
 from retrieval.release_graph import connect,traverse
 from datetime import datetime
 from contextlib import closing
-import sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version='6.4.0')
+import os,sqlite3,socket,csv,threading
+app=FastAPI(title='PolicyLens · T13',version='6.5.0')
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -95,7 +95,9 @@ def health():
         try:
             with socket.create_connection(('127.0.0.1',port),timeout=.4):return True
         except OSError:return False
-    return dict(version=app.version,library_prepared=getattr(app.state,'library_prepared',False),
+    return dict(version=app.version, sparse='bm25s' if os.getenv('POLICY_BM25S65')=='1' else 'rank-bm25',
+                query_batching=contract.BATCH_ENABLED, tiny_prepared=getattr(app.state,'tiny_prepared',False),
+                library_prepared=getattr(app.state,'library_prepared',False),
                 snapshot=snap,refresh='active' if (D/'active').read_text().strip()==snap else 'restart required',indexed=sum(indexed(p) for p in policies),ollama=live(11434),neo4j=live(17687),bge=Path('.runtime/bge/model.safetensors').exists())
 @app.get('/api/overview')
 def overview():
@@ -177,6 +179,9 @@ def replay(m:str,k:str):
     except Exception as e:raise HTTPException(503,'Check local model or graph service') from e
     out=dict(method=m,id=k,ms=elapsed(t),retrieved_contexts=[h['text'] for h in hits[:3 if m=='bge3' else 5]],ranking=[{a:b for a,b in h.items() if a!='text'} for h in hits])
     save('run',out);return out
+@app.get('/research',include_in_schema=False)
+def research_bookmark():
+    return RedirectResponse('/',status_code=303)
 @app.get('/')
 def page():return FileResponse('web/index.html')
 @app.get('/app.js')
@@ -188,6 +193,8 @@ from agent.conversations import attach
 attach(app,sql,lock,settings)
 from retrieval import contract
 contract.attach(app,lock)
+from agent.room65 import router as room_router
+app.include_router(room_router)
 
 from agent.review import router as review_router
 app.include_router(review_router)

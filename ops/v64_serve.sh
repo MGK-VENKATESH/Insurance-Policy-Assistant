@@ -22,4 +22,6 @@ PY
 # Cold readers can still use app:app without any prepared data.
 .venv/bin/python -B -m retrieval.postings
 export POLICY_READY=1
-exec .venv/bin/python -B -m uvicorn retrieval.ready64:app --host 127.0.0.1 --port "$port" --no-access-log
+entry=retrieval.ready64:app
+if [[ ${POLICY_TINY_READY:-0} == 1 ]]; then entry=retrieval.ready65:app; fi
+exec .venv/bin/python -B -m uvicorn "$entry" --host 127.0.0.1 --port "$port" --no-access-log

@@ -14,7 +14,7 @@ async def casual(x,ctx,cfg,prior):
     profile=routing.profile()
     facts=dict(profile,insurer_count=len(profile['insurers']),RAG='Retrieval-Augmented Generation',model=cfg['model'],methods=['BM25','MiniLM dense','RRF hybrid','BGE reranker'],
         architectures=['Naive','Advanced','Modular','GraphRAG','local Microsoft-style and LightRAG-style equivalents','LlamaIndex property graph','Neo4j with vectors'],
-        modes=['Automatic','Comparison','Manual'],project='T13 PolicyLens V6.4',creator='No verified author information available')
+        modes=['Automatic','Comparison','Manual'],project='T13 PolicyLens V6.5',creator='No verified author information available')
     f,_,issue=selection.validate(x.model_dump()) if ctx['primary_intent']=='filters' else ({},[],None)
     last=next((t for t in reversed(prior) if t['runs']),None)
     if last and ctx['primary_intent']=='technical':

@@ -14,6 +14,9 @@ jobs:
       - run: node --check web/app.js
       - run: node --check web/chat.js
       - run: node --check web/studio.js
+      - run: bash -n ops/v63_review.sh && bash -n ops/v65_load.sh && bash -n ops/v65_serve.sh && bash -n ops/v65_model.sh
+      - run: python3 -m eval.v65_report --check
+      - run: python3 -m unittest discover -s tests -p test_v65_report.py
       - run: bash -n ops/v64_load.sh && bash -n ops/v64_replay.sh && bash -n ops/v64_serve.sh && bash -n ops/v64_depth.sh
       - run: python3 -m unittest discover -s tests -p test_v64_report.py
       - run: python3 -m unittest discover -s tests -p test_portable.py

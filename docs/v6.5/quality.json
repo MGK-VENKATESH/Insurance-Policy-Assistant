@@ -1,0 +1,174 @@
+{
+  "snapshot": "4cf379a7671f",
+  "labels": "provisional",
+  "sparse": {
+    "queries": 44,
+    "editions": 6,
+    "min_rows": 189,
+    "max_rows": 914,
+    "model": "bm25s 0.2.14",
+    "token_probes_per_engine": 4,
+    "methods": {
+      "rank_bm25": {
+        "ndcg10": 0.536686,
+        "mrr10": 0.477742,
+        "recall10": 0.818182,
+        "median_score_us": 363.542
+      },
+      "prepared": {
+        "ndcg10": 0.536686,
+        "mrr10": 0.477742,
+        "recall10": 0.818182,
+        "median_score_us": 14.0
+      },
+      "bm25s_lucene": {
+        "ndcg10": 0.52613,
+        "mrr10": 0.474432,
+        "recall10": 0.761364,
+        "median_score_us": 11.084
+      },
+      "exact_dot": {
+        "ndcg10": 0.567621,
+        "mrr10": 0.531881,
+        "recall10": 0.886364,
+        "median_score_us": 6.188
+      }
+    },
+    "median_build_us": {
+      "rank_bm25": 2629.958,
+      "bm25s_lucene": 8034.166
+    }
+  },
+  "validation": {
+    "queries": 44,
+    "positive": 44,
+    "methods": {
+      "hybrid": {
+        "ndcg10": 0.764472,
+        "mrr10": 0.793019,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 44,
+        "median_rerank_ms": 0.0,
+        "draft_exclusions_top10": 10
+      },
+      "tiny3": {
+        "ndcg10": 0.812969,
+        "mrr10": 0.880141,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 24,
+        "median_rerank_ms": 3.97,
+        "draft_exclusions_top10": 10
+      },
+      "tiny5": {
+        "ndcg10": 0.800804,
+        "mrr10": 0.861201,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 5,
+        "median_rerank_ms": 3.595,
+        "draft_exclusions_top10": 10
+      },
+      "tiny10": {
+        "ndcg10": 0.804233,
+        "mrr10": 0.875947,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 0,
+        "median_rerank_ms": 7.595,
+        "draft_exclusions_top10": 10
+      },
+      "bge10": {
+        "ndcg10": 0.805524,
+        "mrr10": 0.884848,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 0,
+        "median_rerank_ms": 188.88,
+        "draft_exclusions_top10": 10
+      }
+    },
+    "facets": {
+      "draft_ids": 10,
+      "in_exclusion_facet": 8,
+      "same_facets": 220
+    },
+    "safe": null,
+    "tiny3_ndcg_vs": {
+      "hybrid": {
+        "mean_delta": 0.048497,
+        "wins": 8,
+        "ties": 34,
+        "losses": 2
+      },
+      "bge10": {
+        "mean_delta": 0.007444,
+        "wins": 15,
+        "ties": 22,
+        "losses": 7
+      }
+    }
+  },
+  "draft": {
+    "queries": 30,
+    "positive": 24,
+    "methods": {
+      "hybrid": {
+        "ndcg10": 0.807681,
+        "mrr10": 0.853009,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 24,
+        "median_rerank_ms": 0.0,
+        "draft_exclusions_top10": 0
+      },
+      "tiny3": {
+        "ndcg10": 0.824624,
+        "mrr10": 0.873843,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 14,
+        "median_rerank_ms": 3.775,
+        "draft_exclusions_top10": 0
+      },
+      "tiny5": {
+        "ndcg10": 0.843297,
+        "mrr10": 0.905093,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 3,
+        "median_rerank_ms": 6.565,
+        "draft_exclusions_top10": 0
+      },
+      "tiny10": {
+        "ndcg10": 0.879219,
+        "mrr10": 0.951389,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 0,
+        "median_rerank_ms": 13.48,
+        "draft_exclusions_top10": 0
+      },
+      "bge10": {
+        "ndcg10": 0.857856,
+        "mrr10": 0.923611,
+        "recall10": 1.0,
+        "same_order_as_hybrid": 0,
+        "median_rerank_ms": 189.78,
+        "draft_exclusions_top10": 0
+      }
+    },
+    "facets": {
+      "draft_ids": 0,
+      "in_exclusion_facet": 0,
+      "same_facets": 120
+    },
+    "safe": 6,
+    "tiny3_ndcg_vs": {
+      "hybrid": {
+        "mean_delta": 0.016943,
+        "wins": 2,
+        "ties": 22,
+        "losses": 0
+      },
+      "bge10": {
+        "mean_delta": -0.033232,
+        "wins": 5,
+        "ties": 17,
+        "losses": 2
+      }
+    }
+  }
+}

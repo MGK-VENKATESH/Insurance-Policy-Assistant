@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 077
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+# Keep diagnostic trials out of the fixed, private release workload.
+unset POLICY_BM25S65 POLICY_BATCH65 POLICY_LOAD_TINY POLICY_LOAD_BGE_DEPTH POLICY_LOAD_WIDE POLICY_LOAD_SKIP_REPEAT POLICY_LOAD_STAGGER
 py=.venv/bin/python
 if [ "${1:-audit}" != run ]; then
     exec "$py" -m eval.v62_regression "${@:-audit}"

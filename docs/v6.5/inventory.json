@@ -1,0 +1,51 @@
+{
+  "detector": "lines_strict",
+  "snapshot": "4cf379a7671f",
+  "verified": 274,
+  "missing": {
+    "uin": 18,
+    "version": 18,
+    "effective_date": 274,
+    "retrieved": 1
+  },
+  "undated": [
+    "0cbb29a799a24e"
+  ],
+  "similar_pairs": 47,
+  "unheaded": 22507,
+  "grids": 2288,
+  "discrepancies": [
+    {
+      "id": "4c020b462198ab",
+      "page": 1,
+      "manifest_total": 0,
+      "indexed": 3,
+      "redetected": 3,
+      "same_grid_and_box": true
+    },
+    {
+      "id": "4c020b462198ab",
+      "page": 3,
+      "manifest_total": 0,
+      "indexed": 2,
+      "redetected": 2,
+      "same_grid_and_box": true
+    },
+    {
+      "id": "4c020b462198ab",
+      "page": 5,
+      "manifest_total": 0,
+      "indexed": 5,
+      "redetected": 5,
+      "same_grid_and_box": true
+    },
+    {
+      "id": "4c020b462198ab",
+      "page": 6,
+      "manifest_total": 0,
+      "indexed": 1,
+      "redetected": 1,
+      "same_grid_and_box": true
+    }
+  ]
+}

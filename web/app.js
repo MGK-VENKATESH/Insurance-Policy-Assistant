@@ -75,8 +75,25 @@ async function go(i){
  $('#prev').disabled=!page;$('#next').disabled=(page+1)*8>=a.length;$('#pos').textContent='Page '+(page+1)+' · '+a.length+' results'}
  $('input').oninput=$('#filter').onchange=()=>{page=0;draw()};if(i===2)for(let el of document.querySelectorAll('#app select'))el.onchange=()=>{page=0;draw()};if(i===3){
  const picker=$('#policy')
+ $('#list').insertAdjacentHTML('beforebegin','<details id="rank65"><summary>Rank evidence for this edition</summary><p>Enter a question in the search box above. This search runs across the selected edition, independent of page and tag filters.</p><div class="row"><select id="engine65" aria-label="Ranking method"><option value="hybrid">Hybrid</option><option value="tiny">TinyBERT · top 3</option><option value="bge">BGE · top 10</option></select><button id="run65">Rank passages</button></div><div id="hits65" aria-live="polite"></div></details>')
+ const result65=$('#hits65'),question65=$('input'),engine65=$('#engine65')
+ let trial65=0
+ function clear65(){trial65++;result65.replaceChildren()}
+ question65.addEventListener('input',clear65)
+ engine65.onchange=clear65
+ $('#run65').onclick=async()=>{
+  const policy=picker.value,query=question65.value.trim(),engine=engine65.value,trial=++trial65
+  if(!policy||query.length<2){result65.textContent='Select a policy and enter a question above.';return}
+  result65.textContent='Checking this edition…'
+  try{
+   const r=await api('v6/retrieve',{policy,query,k:5,rerank:engine!=='hybrid',reranker:engine==='tiny'?'tiny':'bge',rerank_depth:engine==='tiny'?3:10})
+   if(trial!==trial65||!result65.isConnected||policy!==picker.value)return
+   result65.innerHTML='<p>'+esc(engine65.selectedOptions[0].textContent)+' · '+esc(r.ms)+' ms · '+(r.ranking_cache_hit?'cached':'fresh ranking')+' · '+r.restrictions.exclusion.length+' exclusion candidates in the edition</p>'+r.hits.map(u=>cite({...u,policy})).join('')
+  }catch(err){if(trial===trial65)result65.textContent='Check the question, selected edition and local model availability.'}
+ }
  // A late reply must never replace clauses from a more recent selection.
  picker.onchange=async()=>{
+  clear65()
   const requested=++requestId,edition=picker.value
   page=0;all=[];draw()
   if(!edition)return
@@ -90,6 +107,8 @@ async function go(i){
  $('#prev').onclick=()=>{page--;draw()};$('#next').onclick=()=>{page++;draw()};draw()
  }
  if(i===5){
+  // Switching lab tabs must leave the shared historical results and links in place.
+  app.innerHTML='<div id="experimentPanel"></div>'
   await experiment()
   if(idx===5)await research(5)
   return
@@ -133,7 +152,7 @@ async function go(i){
  if([7,8,9,10].includes(i)){await activityPanel(i);await research(i)}
 }
 $('#menu').onclick=()=>$('aside').classList.toggle('open')
-api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='V6.4 · Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(0)})
+api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='V6.5 · Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(0)})
 function morePlots(perf,rows,m)
 {
  if(!perf&&data.expanded_results?.length){

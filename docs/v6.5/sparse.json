@@ -1,0 +1,21 @@
+{
+  "snapshot": "4cf379a7671f",
+  "split": "validation",
+  "labels": "provisional",
+  "backend": "bm25s+RRF",
+  "n": 44,
+  "min_hits": 10,
+  "scores": {
+    "ndcg10": 0.759067,
+    "mrr10": 0.789232,
+    "recall10": 1.0
+  },
+  "median_server_ms": 5.5,
+  "contextual_prefix_estimate": {
+    "units": 112605,
+    "additional_utf8_bytes": 7174216,
+    "scan_seconds": 0.353,
+    "llm_calls": 0,
+    "enabled": false
+  }
+}

@@ -61,6 +61,27 @@ async function overview(rows){
  if(s.validation.length)draw('validationChart',bars(s.validation,['sealed','pending']))
  else $('#validationChart').textContent='Review data unavailable.'
 }
+function benchmark65(report,quality){
+ if(!report?.batched)return ''
+ const rows=[]
+ for(const [method,label] of [['tiny','TinyBERT · '+report.depth],['hybrid','Hybrid']]){
+  for(const [stage,name] of [['startup','First'],['miss','New'],['repeat','Repeat']]){
+   const r=report.batched[method+'_'+stage]
+   rows.push({method:label,request:name,n:r.requests,'req/s':stage==='startup'?'—':r.rps,'p50 ms':r.p50_ms,'p95 ms':r.p95_ms,'p99 ms':r.p99_ms,failures:r.failures})
+  }
+ }
+ for(const [name,r] of [['TinyBERT · distinct editions',report.distinct_tiny?.miss],['BGE · 10',report.bge10?.miss]]){
+  if(r)rows.push({method:name,request:'New',n:r.requests,'req/s':r.rps,'p50 ms':r.p50_ms,'p95 ms':r.p95_ms,'p99 ms':r.p99_ms,failures:r.failures})
+ }
+ const methods=quality?.validation?.methods||{}
+ const scores=Object.entries(methods).map(([name,v])=>({method:name,'NDCG@10':v.ndcg10.toFixed(4),'MRR@10':v.mrr10.toFixed(4),'Recall@10':v.recall10.toFixed(4)}))
+ return card('V6.5 · Prepared retrieval',
+  '<p>Recorded on the local library with three clients targeting five requests per second. The first row is a single request. TinyBERT ran first. Hybrid can reuse embeddings.</p>'+
+  table(rows,['method','request','n','req/s','p50 ms','p95 ms','p99 ms','failures'])+
+  '<p>Ranking cache misses use new policy and question pairs. Times exclude answer generation. BGE and the distinct-edition test each used a fresh server. Timings from the prior release appear below.</p>'+
+  (scores.length?'<h3>Development comparison</h3><p>'+esc(quality.validation.positive)+' provisional questions. Independent review is pending.</p>'+table(scores,['method','NDCG@10','MRR@10','Recall@10']):''))
+}
+
 function retrievalTiming(report,wide,prepared){
  const heading='V6.4 · Retrieval latency'
  if(!report?.current)return card(heading,'<p>No load test is available for this snapshot.</p>')
@@ -107,7 +128,7 @@ async function research(i){
  const pending=s.v62?.benchmark?'':'<p>Independent retrieval scores are pending review and adjudication.</p>'
  app.insertAdjacentHTML('afterbegin',card('V6.4 · Retrieval evaluation',reports+pending+
   '<p>These measures track retrieved evidence. Answer support and complete exclusions require separate checks.</p>'))
- if(i===8)app.insertAdjacentHTML('afterbegin',retrievalTiming(s.load64,s.wide64,s.library_prepared))
+ if(i===8)app.insertAdjacentHTML('afterbegin',benchmark65(s.load65,s.quality65)+retrievalTiming(s.load64,s.wide64,s.library_prepared))
 }
 
 const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}

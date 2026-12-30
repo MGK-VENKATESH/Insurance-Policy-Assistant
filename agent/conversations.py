@@ -232,6 +232,8 @@ def attach(app,sql,lock,settings):
             finally:lock.release()
             if await request.is_disconnected():return
             ctx['references']=[u['id'] for r in runs for d in r['documents'] for u in d['citations']]
+            if ctx.get('room'):
+                ctx['references']=[source['id'] for source in ctx['room']['sources']]
             if 'state' in ctx:ctx['state']['references']=ctx['references']
             turn=dict(resources=dict(cpu_seconds=time.process_time()-cpu,rss_mb=psutil.Process().memory_info().rss/1e6),thread=key,persisted=bool(cfg['persist'] and not x.methods and key not in ephemeral),id=uuid.uuid4().hex,time=datetime.now().isoformat(timespec='milliseconds'),snapshot=dialog.live.snap,question=x.question,input=x.model_dump(),previous=prev,context=ctx,status=status,runs=runs,error=failure,ms=dialog.elapsed(start))
             if not x.methods and not turn['persisted']:

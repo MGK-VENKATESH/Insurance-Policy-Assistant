@@ -40,6 +40,8 @@ class Reader(HttpUser):
         data = {"policy": row["policy"], "query": row["question"], "rerank": plan["rerank"]}
         if plan["rerank"] and os.getenv("POLICY_LOAD_BGE_DEPTH"):
             data["rerank_depth"] = int(os.environ["POLICY_LOAD_BGE_DEPTH"])
+        if plan["rerank"] and os.getenv("POLICY_LOAD_TINY"):
+            data.update(reranker="tiny", rerank_depth=int(os.environ["POLICY_LOAD_TINY"]))
         start = time.perf_counter()
         record = {"id": row["id"], "start_ms": round(1000 * (start - plan["started"]), 3)}
         with self.client.post("/api/v6/retrieve", json=data, catch_response=True, timeout=90) as response:
@@ -55,6 +57,7 @@ class Reader(HttpUser):
                     # Compare the same ordered results, metadata and restrictions
                     # across fresh servers. Do not write document text or user queries.
                     result = [body["hits"], body["restrictions"]]
+                    record["facets"] = hashlib.sha256(json.dumps(body["restrictions"],sort_keys=True).encode()).hexdigest()
                     record["output"] = hashlib.sha256(json.dumps(result,sort_keys=True).encode()).hexdigest()
             except (ValueError, KeyError, AssertionError, TypeError):
                 response.failure("Unexpected status, snapshot, scope or cache state")
@@ -99,11 +102,28 @@ def main():
     report = dict(snapshot=rows[0]["snapshot"], target_rps=TARGET, users=USERS, seed=62, stagger=STAGGER, runs={})
     output = Path(os.getenv("POLICY_LOAD_OUTPUT", ".runtime/v62/locust.json"))
     output.parent.mkdir(parents=True, exist_ok=True)
+    if os.getenv("POLICY_LOAD_TINY") and os.getenv("POLICY_LOAD_WIDE")!="1":
+        depth = int(os.environ["POLICY_LOAD_TINY"])
+        if not 2 <= depth <= 10 or os.getenv("POLICY_LOAD_BGE_DEPTH"):
+            raise ValueError('Select one reranker and a depth from 2 through 10')
+        report.update(workload="tiny", depth=depth, batch=os.getenv("POLICY_BATCH65")=="1")
+        misses = rows[1:]
+        for method in ("tiny", "hybrid"):
+            for stage, batch in (("startup", rows[:1]), ("miss", misses),
+                                 ("repeat", [misses[i % len(misses)] for i in range(300)])):
+                name = method + "_" + stage
+                report["runs"][name] = phase(batch, name, method == "tiny")
+                output.write_text(json.dumps(report, indent=2))
+                if report["runs"][name]["metrics"]["failures"]:
+                    raise SystemExit("Check response, cache and model availability.")
+        return
     if os.getenv("POLICY_LOAD_BGE_DEPTH"):
         depth = int(os.environ["POLICY_LOAD_BGE_DEPTH"])
         if not 2 <= depth <= 10:
             raise ValueError('Reranking depth must be in [2,10]')
         report.update(workload='depth', depth=depth)
+        if os.getenv('POLICY_BATCH65')=='1':
+            report.update(batch=True)
         # Unlike the main study this starts from an unused query cache.
         # Keep a single request separate before three simultaneous clients.
         for name, batch in (("bge_startup", rows[:1]), ("bge_miss", rows[1:37])):
@@ -127,9 +147,13 @@ def main():
         random.Random(64).shuffle(rows)
         if len(rows) < 2:
             raise ValueError('Not enough UINs for the distinct-edition stress run')
+        tiny = bool(os.getenv("POLICY_LOAD_TINY"))
         report.update(seed=64, workload='distinct_editions', editions=len(rows))
+        if tiny:
+            report.update(workload="distinct_tiny", depth=int(os.environ['POLICY_LOAD_TINY']),
+                          batch=os.getenv("POLICY_BATCH65")=="1")
         for name, batch in (("wide_startup", rows[:1]), ("wide_miss", rows[1:])):
-            report['runs'][name] = phase(batch, name, False)
+            report['runs'][name] = phase(batch, name, tiny)
             output.write_text(json.dumps(report, indent=2))
             if report['runs'][name]['metrics']['failures']:
                 raise SystemExit('Check the distinct-edition responses before reporting results.')

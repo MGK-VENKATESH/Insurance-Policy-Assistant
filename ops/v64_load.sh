@@ -3,16 +3,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 077
-mkdir -p .runtime/v64
+folder=.runtime/v64
+if [[ -n ${POLICY_LOAD_TINY:-} || ${POLICY_TINY_READY:-0} == 1 ]]; then folder=.runtime/v65; fi
+mkdir -p "$folder"
 export POLICY_LOAD_PORT="${POLICY_LOAD_PORT:-8168}"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export POLICY_LOAD_COMPARE=1
-run=$(mktemp -d .runtime/v64/load.XXXXXXXX)
+run=$(mktemp -d "$folder"/load.XXXXXXXX)
 export POLICY_LOAD_OUTPUT="$run/load.json" POLICY_REVIEW_DIR="$run/review"
 export POLICY_DB="$PWD/$run/workspace.sqlite"
 echo "$run"
 entry=app:app
 if [[ ${POLICY_READY:-0} == 1 ]]; then entry=retrieval.ready64:app; fi
+if [[ $folder == .runtime/v65 && ${POLICY_READY:-0} == 1 ]]; then entry=retrieval.ready65:app; fi
 .venv/bin/python -B -m uvicorn "$entry" --host 127.0.0.1 --port "$POLICY_LOAD_PORT" --no-access-log > "$run/server.log" 2>&1 &
 pid=$!
 trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT

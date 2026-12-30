@@ -86,3 +86,8 @@ nav details button{padding:8px 10px}
 #scopeNote{display:flex;gap:4px;flex-wrap:wrap;max-height:116px;overflow:auto}
 #scopeNote button{padding:4px 7px;max-width:100%;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:650px){dialog .filters{grid-template-columns:1fr}#scopeNote{max-height:72px}}
+
+.roomEvidence img{display:block;border:1px solid var(--line);border-radius:8px;width:100%;height:auto;margin:10px 0}
+.roomEvidence>details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.roomEvidence>details[open]>summary{margin-bottom:12px}
+.reply [data-choice]{display:block;max-width:100%;margin:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}

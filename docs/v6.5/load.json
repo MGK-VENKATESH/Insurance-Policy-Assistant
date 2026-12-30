@@ -1,0 +1,221 @@
+{
+  "snapshot": "4cf379a7671f",
+  "users": 3,
+  "target_rps": 5,
+  "seed": 62,
+  "stagger": false,
+  "depth": 3,
+  "workload": "tiny",
+  "threshold_ms": 100,
+  "serial": {
+    "tiny_startup": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 7.519,
+      "p50_ms": 127.91,
+      "p95_ms": 127.91,
+      "p99_ms": 127.91,
+      "mean_hybrid_ms": 100.59,
+      "mean_queue_ms": 0.02,
+      "mean_rerank_ms": 7.55,
+      "mean_restrictions_ms": 0.12
+    },
+    "tiny_miss": {
+      "requests": 175,
+      "failures": 0,
+      "rps": 5.025,
+      "p50_ms": 38.687,
+      "p95_ms": 91.05,
+      "p99_ms": 107.43,
+      "mean_hybrid_ms": 7.108,
+      "mean_queue_ms": 9.544,
+      "mean_rerank_ms": 6.424,
+      "mean_restrictions_ms": 0.188
+    },
+    "tiny_repeat": {
+      "requests": 300,
+      "failures": 0,
+      "rps": 5.049,
+      "p50_ms": 8.259,
+      "p95_ms": 13.308,
+      "p99_ms": 30.943,
+      "mean_hybrid_ms": 0.0,
+      "mean_queue_ms": 0.0,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.0
+    },
+    "hybrid_startup": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 43.478,
+      "p50_ms": 17.314,
+      "p95_ms": 17.314,
+      "p99_ms": 17.314,
+      "mean_hybrid_ms": 10.61,
+      "mean_queue_ms": 0.03,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.16
+    },
+    "hybrid_miss": {
+      "requests": 175,
+      "failures": 0,
+      "rps": 5.024,
+      "p50_ms": 20.53,
+      "p95_ms": 29.232,
+      "p99_ms": 62.228,
+      "mean_hybrid_ms": 3.394,
+      "mean_queue_ms": 1.299,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.169
+    },
+    "hybrid_repeat": {
+      "requests": 300,
+      "failures": 0,
+      "rps": 5.049,
+      "p50_ms": 8.538,
+      "p95_ms": 10.8,
+      "p99_ms": 14.25,
+      "mean_hybrid_ms": 0.0,
+      "mean_queue_ms": 0.0,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.0
+    }
+  },
+  "batched": {
+    "tiny_startup": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 6.329,
+      "p50_ms": 154.667,
+      "p95_ms": 154.667,
+      "p99_ms": 154.667,
+      "mean_hybrid_ms": 108.05,
+      "mean_queue_ms": 0.01,
+      "mean_rerank_ms": 4.68,
+      "mean_restrictions_ms": 0.06
+    },
+    "tiny_miss": {
+      "requests": 175,
+      "failures": 0,
+      "rps": 5.011,
+      "p50_ms": 36.924,
+      "p95_ms": 76.662,
+      "p99_ms": 88.767,
+      "mean_hybrid_ms": 10.101,
+      "mean_queue_ms": 3.06,
+      "mean_rerank_ms": 6.12,
+      "mean_restrictions_ms": 0.151
+    },
+    "tiny_repeat": {
+      "requests": 300,
+      "failures": 0,
+      "rps": 5.048,
+      "p50_ms": 8.341,
+      "p95_ms": 10.264,
+      "p99_ms": 14.524,
+      "mean_hybrid_ms": 0.0,
+      "mean_queue_ms": 0.0,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.0
+    },
+    "hybrid_startup": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 41.667,
+      "p50_ms": 13.636,
+      "p95_ms": 13.636,
+      "p99_ms": 13.636,
+      "mean_hybrid_ms": 7.89,
+      "mean_queue_ms": 0.03,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.16
+    },
+    "hybrid_miss": {
+      "requests": 175,
+      "failures": 0,
+      "rps": 5.025,
+      "p50_ms": 21.637,
+      "p95_ms": 36.474,
+      "p99_ms": 40.846,
+      "mean_hybrid_ms": 4.356,
+      "mean_queue_ms": 0.013,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.189
+    },
+    "hybrid_repeat": {
+      "requests": 300,
+      "failures": 0,
+      "rps": 5.049,
+      "p50_ms": 8.84,
+      "p95_ms": 10.709,
+      "p99_ms": 12.187,
+      "mean_hybrid_ms": 0.0,
+      "mean_queue_ms": 0.0,
+      "mean_rerank_ms": 0.0,
+      "mean_restrictions_ms": 0.0
+    }
+  },
+  "comparisons": {
+    "tiny": {
+      "identical_misses": 175,
+      "meets_warm_target": true
+    },
+    "hybrid": {
+      "identical_misses": 175,
+      "meets_warm_target": true
+    }
+  },
+  "changed_by_reranking": 82,
+  "distinct_tiny": {
+    "first": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 26.316,
+      "p50_ms": 25.434,
+      "p95_ms": 25.434,
+      "p99_ms": 25.434,
+      "mean_hybrid_ms": 11.38,
+      "mean_queue_ms": 0.01,
+      "mean_rerank_ms": 1.59,
+      "mean_restrictions_ms": 0.02
+    },
+    "miss": {
+      "requests": 238,
+      "failures": 0,
+      "rps": 5.016,
+      "p50_ms": 41.391,
+      "p95_ms": 55.167,
+      "p99_ms": 67.114,
+      "mean_hybrid_ms": 23.773,
+      "mean_queue_ms": 1.08,
+      "mean_rerank_ms": 4.044,
+      "mean_restrictions_ms": 0.076
+    }
+  },
+  "bge10": {
+    "first": {
+      "requests": 1,
+      "failures": 0,
+      "rps": 0.233,
+      "p50_ms": 4284.317,
+      "p95_ms": 4284.317,
+      "p99_ms": 4284.317,
+      "mean_hybrid_ms": 38.82,
+      "mean_queue_ms": 0.01,
+      "mean_rerank_ms": 4191.08,
+      "mean_restrictions_ms": 0.57
+    },
+    "miss": {
+      "requests": 36,
+      "failures": 0,
+      "rps": 3.981,
+      "p50_ms": 616.936,
+      "p95_ms": 1489.921,
+      "p99_ms": 1720.184,
+      "mean_hybrid_ms": 94.65,
+      "mean_queue_ms": 299.483,
+      "mean_rerank_ms": 222.383,
+      "mean_restrictions_ms": 2.958
+    }
+  }
+}

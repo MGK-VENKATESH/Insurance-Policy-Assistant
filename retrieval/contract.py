@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from agent import dialog as d
 from agent.ocr import pdf_lock
 from retrieval.clauses import rank
+from retrieval.index import batch_enabled
 
 research_header = APIKeyHeader(name="X-Research-Token", auto_error=False)
 
@@ -36,6 +37,7 @@ class Search(BaseModel):
 
 
 class SearchV6(Search):
+    reranker: Literal["bge", "tiny"] = Field("bge", description="Only used with rerank=true. TinyBERT requires ops/v65_model.sh.")
     rerank_depth: int = Field(10, ge=2, le=10, description="Leading candidates per clause scored when rerank is enabled. Later candidates keep their order.")
 
 
@@ -118,7 +120,8 @@ _cache = OrderedDict()
 _cache_lock = threading.Lock()
 # Keep short CPU searches out of the shared generation/GPU queue. Serializing
 # this small section avoids Python thread contention on concurrent short queries.
-_search_slots = threading.BoundedSemaphore(max(1, int(os.getenv('POLICY_SEARCH_SLOTS', '1'))))
+BATCH_ENABLED = os.getenv('POLICY_BATCH65') == '1'
+_search_slots = threading.BoundedSemaphore(3 if BATCH_ENABLED else max(1, int(os.getenv('POLICY_SEARCH_SLOTS', '1'))))
 # A lock lives only while at least one caller holds a reference. No hash
 # collisions can make unrelated readers wait for a slow reranking pass.
 _inflight = weakref.WeakValueDictionary()
@@ -163,7 +166,8 @@ def candidates(x, lock, stages):
     p, q = x.policy, x.query
     depth = max(x.k, 20)
     budget = getattr(x, 'rerank_depth', 10) if x.rerank else 0
-    key = (d.live.snap, p, q, budget, depth)
+    engine = getattr(x, 'reranker', 'bge') if budget else None
+    key = (d.live.snap, p, q, budget, depth, engine)
     result = cached(key)
     if result is not None:
         return result, True
@@ -181,7 +185,11 @@ def candidates(x, lock, stages):
             with _search_slots:
                 stages['queue'] += d.elapsed(start)
                 start = time.perf_counter()
-                hits = d.retrieve(p, part, "hybrid", "structure", depth)
+                token = batch_enabled.set(BATCH_ENABLED)
+                try:
+                    hits = d.retrieve(p, part, "hybrid", "structure", depth)
+                finally:
+                    batch_enabled.reset(token)
                 stages["hybrid"] += d.elapsed(start)
             return hits
 
@@ -190,7 +198,14 @@ def candidates(x, lock, stages):
             with lock if lock is not None else nullcontext():
                 stages["queue"] += d.elapsed(start)
                 start = time.perf_counter()
-                ordered = d.rerank(part, hits[:budget]) + hits[budget:]
+                if engine == 'tiny':
+                    from retrieval.tiny65 import rerank as rescore
+                    try:
+                        ordered = rescore(part, hits[:budget]) + hits[budget:]
+                    except (OSError, ValueError, ImportError, RuntimeError) as exc:
+                        raise HTTPException(503, 'TinyBERT unavailable. Check bash ops/v65_model.sh.') from exc
+                else:
+                    ordered = d.rerank(part, hits[:budget]) + hits[budget:]
                 stages["rerank"] += d.elapsed(start)
             return ordered
 

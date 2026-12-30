@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert')
  p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
  p.setDefaultTimeout(75000)
  await p.goto('http://127.0.0.1:8131')
- const page=async i=>{if(i>=5&&i<=10&&!await p.locator('nav details').evaluate(n=>n.open))await p.click('nav summary');await p.locator('[data-view="'+i+'"]').click();await p.waitForTimeout(240);console.log(i,await p.locator('h1').textContent())}
+ const page=async i=>{if(i>=5&&i<=10&&!await p.locator('nav [data-group="3"]').evaluate(n=>n.open))await p.click('nav [data-group="3"] summary');await p.locator('[data-view="'+i+'"]').click();await p.waitForTimeout(240);console.log(i,await p.locator('h1').textContent())}
  const shot=async n=>p.screenshot({path:'docs/v4/'+n+'.png'})
  const ask=async q=>{
   const count=await p.locator('.reply').count()
@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),assert=require('node:assert')
   await p.locator('.reply').nth(count).waitFor({timeout:90000})
   console.log((await p.locator('.reply').last().innerText()).slice(0,100))
  }
- await p.waitForSelector('#message');await page(1)
+ await page(1);await p.waitForSelector('#message')
  await shot('after-1');assert(await p.locator('#send').isDisabled())
  await p.fill('#message','Two lines');await p.press('#message','Shift+Enter')
  assert((await p.inputValue('#message')).includes('\n'))

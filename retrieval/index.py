@@ -68,11 +68,21 @@ def index(p,mode,directory=root):
         raise ValueError('Incompatible index')
     # Only a content-matched, public library shard can use prepared postings.
     bm=None
+    if mode=='structure' and directory.parent==D and os.getenv('POLICY_BM25S65')=='1':
+        from retrieval.sparse65 import index as build_sparse
+        return chunks, vectors, build_sparse(chunks)
     if mode=='structure' and directory.parent==D and os.getenv('POLICY_POSTINGS','1')=='1':
         bm=postings.load(postings.ROOT/directory.name/(p+'.bm25'),raw,len(chunks))
     return chunks,vectors,bm if bm is not None else postings.reference(chunks)
+from contextvars import ContextVar
+from retrieval.batch65 import MicroBatch
+batch_enabled = ContextVar('batch_enabled', default=False)
+_batch = MicroBatch(embed)
+
+
 @lru_cache(maxsize=128)
-def query(q):return embed([q])[0]
+def query(q):
+    return _batch(q) if batch_enabled.get() else embed([q])[0]
 def search(p,q,method='hybrid',mode='structure',k=60,depth=20,directory=root,timing=None):
     chunks,v,bm=index(p,mode,directory)
     stamp=time.perf_counter()

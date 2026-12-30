@@ -11,6 +11,11 @@ def artifact(name,default):
     path=Path(name)
     return json.loads(path.read_text()) if path.exists() else default
 
+def trial65(name):
+    report = artifact(Path('docs/v6.5') / name, {})
+    return report if report.get('snapshot') == live.snap else {}
+
+
 def load_report(filename='load.json'):
     # Historical measurements belong to their own active corpus snapshot.
     report = artifact(Path('docs/v6.4') / filename, {})
@@ -66,6 +71,6 @@ def attach(app,sql):
                     for name,values in report['results'].items()])
         replay=artifact('docs/v6/studio-results.json',{})
         return dict(snapshot=live.snap,labs=[i for i in range(1,7) if Path(f'notebooks/v6/Lab_{i}.ipynb').exists()],graph=Counter(e['rel'] for e in read('eval/v2/triples.jsonl') if e['snapshot']==live.snap),
-            validation=progress,v62=scores,load64=load_report(),wide64=load_report('editions.json'),
+            validation=progress,v62=scores,load65=trial65('load.json'),quality65=trial65('quality.json'),load64=load_report(),wide64=load_report('editions.json'),
             library_prepared=getattr(app.state,'library_prepared',False),agreement={k:{a:b for a,b in v.items() if a!='disagreement_ids'} for k,v in measured.get('agreement',{}).items()},relations=measured.get("relations"),history=history[-16:],performance=perf,bench=validation(),
             weights=artifact('docs/v6/weights.json',{}),replay=replay if replay.get('snapshot')==live.snap else {})

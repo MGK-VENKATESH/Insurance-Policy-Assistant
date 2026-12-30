@@ -7,9 +7,9 @@ const {chromium}=require('playwright'),assert=require('node:assert')
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto('http://127.0.0.1:8131')
- await p.waitForSelector('#message')
+ await p.waitForSelector('#validationChart canvas')
  for(let i=0;i<12;i++){
- if(i>=5&&i<=10&&!await p.locator('nav details').evaluate(n=>n.open))await p.click('nav summary');await p.locator('[data-view="'+i+'"]').click()
+ if(i>=5&&i<=10&&!await p.locator('nav [data-group="3"]').evaluate(n=>n.open))await p.click('nav [data-group="3"] summary');await p.locator('[data-view="'+i+'"]').click()
  await p.waitForFunction(()=>document.querySelector('#app').innerText!=='Loading…')
  await p.waitForTimeout(250)
  console.log(i,await p.locator('h1').innerText())

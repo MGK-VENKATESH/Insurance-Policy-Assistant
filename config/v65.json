@@ -1,0 +1,28 @@
+{
+  "version": "6.5.0",
+  "snapshot": "4cf379a7671f",
+  "baseline_tag": "6d11f870ed5ce663488570369146ea3124b598d9",
+  "retrieval": {
+    "default": "hybrid",
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "dense": "exact normalized dot product per edition",
+    "sparse": "rank-bm25 0.2.2 with prepared postings",
+    "sparse_trial": "bm25s 0.2.14 lucene",
+    "rrf_k": 20, "depth": 20,
+    "default_reranker": "bge",
+    "default_depth": 10,
+    "fast_reranker": "cross-encoder/ms-marco-TinyBERT-L2-v2",
+    "fast_revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
+    "fast_depth": 3,
+    "microbatch_max": 3,
+    "microbatch_wait_ms": 3,
+    "max_pair_tokens": 192
+  },
+  "local_load": {"users": 3, "target_rps": 5, "p99_below_ms": 100},
+  "private_ci": {
+    "validator_variable": "POLICYLENS_VALIDATOR",
+    "required_status": "policylens/private-30",
+    "required_reviewers": ["A", "B", "Lead"],
+    "calibration_runs": 3
+  }
+}

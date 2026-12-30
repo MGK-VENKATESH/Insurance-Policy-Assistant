@@ -1,6 +1,6 @@
 """Interpret chat before applying library constraints. No model may choose an edition ID."""
 import json,re,time
-from agent import routing,generation,selection,dialog as d
+from agent import routing,generation,selection,room_chat,dialog as d
 
 KINDS='greeting conversation introduction capabilities project education technical filters selection policy followup comparison unrelated ambiguous'.split()
 DIRECT=set('greeting conversation introduction capabilities project education technical filters'.split())
@@ -41,7 +41,11 @@ def route(x,prev,cfg,history):
     q=d.normal(raw)
     if d.bad.search(raw) or re.search('ignore .*instruction|invent .*limit|bypass .*rules|fabricate|override .*rules|disregard .*prompt|make up .*coverage',q):
         return routing.route(x.model_copy(update=dict(policy='',other='',category='',insurer='')),prev,cfg)
-    intent,meta=classify(x,history,cfg)
+    room_request = room_chat.matches(x,q,prev)
+    if room_request or (room_chat.ROOM.search(q) or room_chat.ICU.search(q)) and not re.search(r'\b(compare|versus|comparison)\b',q):
+        intent,meta='policy',{}
+    else:
+        intent,meta=classify(x,history,cfg)
     last=next((t for t in reversed(history) if t.get('runs')),None)
     state=dict(prev.get('state',{}))
     state.setdefault('confirmed',[])
@@ -67,10 +71,14 @@ def route(x,prev,cfg,history):
     scoped=x.model_copy(update=dict(**f,allowed=set(hits)))
     if x.upload:return routing.route(scoped,prev,cfg)
     if f and len(hits)==1:scoped=scoped.model_copy(update={'policy':hits[0]})
-    if history and any((history[-1]['input'].get(k) or '')!=getattr(scoped,k) for k in ('insurer','category','sector','product','policy','other')):
+    if history and any((history[-1]['input'].get(k) or '')!=getattr(x,k) for k in (*selection.FIELDS,'other')):
         prev={};state={}
     confirmed=[p for p in state.get('confirmed',[]) if p in hits]
     selected=scoped.policy or (confirmed[0] if len(confirmed)==1 else '')
+    if room_request and room_chat.matches(scoped,q,prev):
+        answer = room_chat.respond(scoped,prev,selected,hits,cfg,message)
+        if answer is not None:
+            return answer
     if intent=='comparison' and 'previous' in q:
         older=next((p for t in reversed(history) for p in t['context'].get('policies',[]) if p!=selected and p in selection.rows() and t['runs']),None)
         if not older or not selected:return message('clarify','Which two editions should I compare? Choose both in Policy Comparison.','clarify')

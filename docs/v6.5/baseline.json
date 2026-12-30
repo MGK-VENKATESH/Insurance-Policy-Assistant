@@ -1,0 +1,24 @@
+{
+  "commit": "6d11f870ed5ce663488570369146ea3124b598d9",
+  "model": "qwen2.5:3b",
+  "model_sha256": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "snapshot": "4cf379a7671f",
+  "baseline_sha256": "b8488cd34c40ead4d1409f47a1f66c260268b49d1b43940672e322fb8f731a4d",
+  "run": "68f348d57f2b5d220a848c9f55a987788d7b1d8b72198c5aad3b856beabbe4e1",
+  "counts": {
+    "retrieved": 26,
+    "requests": 30,
+    "top5": 24,
+    "short": 2,
+    "route_stop": 4,
+    "with_prompt": 22,
+    "returned_text": 5,
+    "with_evidence": 5
+  },
+  "previous_run": "19dd39fae50eef65bfce3338816c3a1e2ffb911966d3e464c3a1d7e2d8c7bfae",
+  "comparison": {
+    "same_ordered_groups": 23,
+    "same_stop": 3,
+    "same_answer_string": 30
+  }
+}

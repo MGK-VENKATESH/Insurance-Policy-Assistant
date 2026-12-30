@@ -66,9 +66,19 @@ function answerHTML(run){
  if(a.length===1)return '<h3>'+head(a[0])+'</h3><p>'+esc(a[0].response)+'</p>'+sources(a[0])
  return '<div class="scroll"><table class="compareAnswer"><tr>'+a.map(d=>'<th>'+head(d)+'</th>').join('')+'</tr><tr>'+a.map(d=>'<td>'+esc(d.response)+'</td>').join('')+'</tr></table></div>'+a.map(d=>d.primary?'<small>'+esc(edition(byId(d.policy)))+'</small>'+sources(d):'').join('')
 }
+function roomEvidence(item){
+ if(!item)return ''
+ const ref='Page '+item.page+' · Clause '+item.clause+' · '+item.row
+ const original='<a href="'+esc(item.sources[0].url)+'" target="_blank" rel="noopener">Open original PDF · page '+item.page+' ↗</a>'
+ const preview='<a href="'+esc(item.preview)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(item.preview)+'" alt="'+esc(ref+' · '+item.quote)+'"></a>'
+ const conditions=item.sources.slice(2).map(s=>details(esc(s.title+' · page '+s.page),
+  '<p>'+esc(s.text)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener">Open page '+s.page+' ↗</a>')).join('')
+ return '<div class="roomEvidence">'+original+details('View highlighted table and conditions',
+  '<strong>'+esc(ref)+'</strong><blockquote>'+esc(item.quote)+'</blockquote>'+preview+conditions)+'</div>'
+}
 function turnHTML(t,rating){
  const text=t.error||t.context.message
- return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+(text?'<p>'+esc(text)+'</p>':'')+studioRuns(t)+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
+ return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+(text?'<p>'+esc(text)+'</p>':'')+roomEvidence(t.context.room)+studioRuns(t)+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
 }
 async function stream(payload,progress,partial=()=>{}){
  if(job)throw Error('A request is already running.')
@@ -99,7 +109,7 @@ async function chat(){
  if(!threadData)return startChat()
  if((idx!==1&&!currentArch())||current!==sessionId)return
  if(current&&threadData.filters)scopeFilter={...threadData.filters}
- const starters=['How long is the waiting period for pre-existing diseases?','Does HDFC ERGO cover ambulance charges?','What if I miss a LIC premium payment?']
+ const starters=['How long is the waiting period for pre-existing diseases?','Does HDFC ERGO cover ambulance charges?','What if I miss a LIC premium payment?','What is my daily room rent limit?']
  app.innerHTML='<div class="chatbar"><strong id="threadTitle">'+esc(threadData.title)+'</strong><button id="pastChats">History</button><button id="newChat">＋ New chat</button></div><div class="thread" id="conversation" role="log"></div><div id="progress" class="pending" role="status"></div><form class="composer"><small id="scopeNote"></small><div id="pdfNote" aria-live="polite"></div><input type="file" hidden accept=".pdf,application/pdf" id="pdfFile"><textarea id="message" maxlength="800" rows="2" aria-label="Message PolicyLens" placeholder="Ask about a policy, benefit or exclusion…" required></textarea><div class="row"><div class="pdfActions"><button type="button" id="attachPdf" title="Save a PDF on this device">＋ Attach PDF</button><button type="button" id="savedPdf">My PDFs</button><button type="button" id="filterChat">Filters</button></div><button class="primary" id="send" disabled>Send ↑</button></div></form><div class="helper">'+(cfg.persist?'Saved on this device.':'Temporary conversation.')+' PDFs are saved locally. Remove personal details before uploading.</div>'
  const box=$('#conversation'),input=$('#message'),send=$('#send'),progress=$('#progress')
  box.innerHTML=threadData.turns.map(t=>turnHTML(t,threadData.feedback[t.id])).join('')||'<section class="welcome"><span class="tag">◈ &nbsp; PolicyLens</span><h2>What would you like to know?</h2><p>Hello! I’m PolicyLens. I can explain insurance terms, check exclusions and compare policies using the original wording.</p><div class="suggestions">'+starters.map((s,i)=>'<button data-fill="'+i+'"><span>0'+(i+1)+'</span>'+esc(s)+'</button>').join('')+'</div></section>'
@@ -119,7 +129,7 @@ async function chat(){
   pdfNote.innerHTML=doc?'<span>Searching only <b>'+esc(doc.name)+'</b> · '+doc.pages+' pages'+(doc.ocr_pages?.length?' · OCR on '+doc.ocr_pages.length:'')+(doc.skipped?.length?' · '+doc.skipped.length+' unreadable or blank':'')+'</span><button type="button" id="detachPdf">Detach</button>':''
   {
    box.querySelectorAll('[data-fill]').forEach((b,i)=>{
-    starters[i]=doc?['Summarize this PDF and explain the main benefits.','What are the exclusions?','What waiting periods are mentioned?'][i]:originalStarters[i]
+    starters[i]=doc?['Summarize this PDF and explain the main benefits.','What are the exclusions?','What waiting periods are mentioned?','What does this PDF say about room rent?'][i]:originalStarters[i]
     b.lastChild.textContent=starters[i]
    })
   }
@@ -226,7 +236,7 @@ async function chat(){
   const {act,fill,choice}=el.dataset
   if(fill!==undefined)return draft(starters[fill])
   const item=el.closest('.exchange'),t=threadData.turns.find(v=>v.id==item?.dataset.turn)
-  if(choice){scopeFilter={policy:choice};showFilter();draft(t.context.state?.pending?.question||t.question);submit();return}
+  if(choice){if(attached){progress.textContent='Detach the PDF before choosing a library policy.';return}scopeFilter={policy:choice};showFilter();draft(t.context.state?.pending?.question||t.question);submit();return}
   if(!t?.persisted&&t?.persisted===false&&act==='good')return el.textContent='Temporary chat';if(act==='good')return rate(el,'Helpful')
   if(act==='again'){if(t===threadData.turns.at(-1)&&t.input?.assistant_mode===mode.payload().assistant_mode&&t.input?.interactive&&(t.input.solo?t.input.architecture:'')===currentArch())submit(true);else{draft(t.question);submit()}}
   if(act==='copy'){await navigator.clipboard.writeText([t.context.message,...t.runs.flatMap(r=>r.documents.map(d=>d.pdf?d.pdf.name+'\n'+d.response:edition(byId(d.policy))+'\n'+d.response+'\n'+byId(d.policy).source))].join('\n'));el.textContent='Copied'}
@@ -234,7 +244,7 @@ async function chat(){
 }
 
 async function experiment(saved=false){
- app.innerHTML='<div class="row"><button id="custom" class="'+(saved?'':'primary')+'">Interactive query</button><button id="saved" class="'+(saved?'primary':'')+'">Saved benchmark questions</button></div><div id="labBody"></div>'
+ $('#experimentPanel').innerHTML='<div class="row"><button id="custom" class="'+(saved?'':'primary')+'">Interactive query</button><button id="saved" class="'+(saved?'primary':'')+'">Saved benchmark questions</button></div><div id="labBody"></div>'
  $('#custom').onclick=()=>experiment();$('#saved').onclick=()=>experiment(true)
  const el=$('#labBody')
  if(saved){
