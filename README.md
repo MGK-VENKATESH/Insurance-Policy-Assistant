@@ -1,12 +1,84 @@
-# PolicyLens V6.5 | T13 Insurance Policy Wording Assistant
+# PolicyLens V6.5 | Active development workspace
 
-## Start V6.5 on the research Mac
+This is the original V6.5 dashboard and the only workspace for future development. No V7.0–V10.0 implementation was started at the split.
 
-In the existing project folder run `bash ops/v65_serve.sh` and wait for Uvicorn to report startup. Open [PolicyLens](http://127.0.0.1:8130/). The same sidebar contains the AI Assistant, policy tools, RAG Architectures, Research & Experiments and Settings. Expand **Research & Experiments** to access the RAG Experiment Lab, performance and evaluation reports, and [Validation Workspace](http://127.0.0.1:8130/review). Stop the server with Control+C. Only one process should serve the same workspace.
+| Project version | Scope | Purpose |
+| --- | --- | --- |
+| CO3 · V6.5.0 · `co3-frozen` | CO1–CO3, snapshot `4cf379a7671f` | Faculty demonstration and preservation of the evidence at the checkpoint |
+| Development · V6.5.0 at the split · `main` | Same baseline, with later work confined to this tree | Ongoing development, experiments, fixes and future human review |
 
-Check [service health](http://127.0.0.1:8130/health) for `version` 6.5.0 and `library_prepared` true after using the launcher. If port 8130 is occupied, stop that server from its own terminal or use `POLICY_PORT=8164 bash ops/v65_serve.sh` and open the matching port.
+| Local resource | CO3 | Development |
+| --- | --- | --- |
+| Project root | `/Users/mgkvenky/Documents/VS Code/MTech/Trimester 2/RAG/Rag Insurance Policy CO3 - Codex` | `/Users/mgkvenky/Documents/VS Code/MTech/Trimester 2/RAG/Rag Insurence Policy - Codex` |
+| Dashboard | [8230](http://127.0.0.1:8230/) | [8130](http://127.0.0.1:8130/) |
+| Graph on loopback | Bolt 17688 | Bolt 17687 |
+| Model server on loopback | Ollama 11435, private models | Ollama 11434, existing Mac installation |
+| Chats, PDF uploads and preferences | `.runtime/co3-work/chat.sqlite` | `data/workspace-4cf379a7671f.sqlite` |
+| Review database in use | `.runtime/co3-work/reviews/4cf379a7671f/review.sqlite` | `data/v62/4cf379a7671f/review.sqlite` |
+| Neo4j home | `.runtime/co3-work/neo4j-community-5.26.0` | `.runtime/neo4j-community-5.26.0` |
 
-The launcher checks the existing local corpus, prepares derived BM25 tables, initializes the local encoder and loads the verified library. Startup uses additional time and RAM. For lower initial memory, run `.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log` instead. A fresh source checkout needs the separately authorized corpus and local models. Keep Ollama running for generated answers and start Neo4j separately for the graph mode. See the [V6.5 report](docs/v6.5/REPORT.md) and [checkpoint log](docs/v6.5/PROGRESS.md).
+Resolve every relative path inside its own project root. Each folder owns its Git repository, Python environments, `config/`, `data/`, `.runtime/`, `eval/`, `notebooks/`, `docs/` and `web/`. The single dashboard retains the assistant, room and ICU evidence in chat, the policy tools, research views, settings and review workspace.
+
+The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The application still reports version 6.5.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
+
+### Run the active dashboard
+
+Open Ollama on the Mac. In a fresh Terminal window, run
+
+```bash
+cd "/Users/mgkvenky/Documents/VS Code/MTech/Trimester 2/RAG/Rag Insurence Policy - Codex"
+unset POLICY_DB POLICY_REVIEW_DIR POLICY_PORT OLLAMA_HOST OLLAMA_MODELS HF_HOME HF_HUB_CACHE NEO4J_HOME NEO4J_CONF
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+curl -fsS http://127.0.0.1:11434/api/tags
+bash ops/graph.sh status || bash ops/graph.sh start
+bash ops/v65_serve.sh
+```
+
+Wait for Uvicorn and open [the development dashboard](http://127.0.0.1:8130/). In another terminal run `curl -fsS http://127.0.0.1:8130/health`. Confirm version 6.5.0, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Press Control+C in the serving terminal. If you started this project's graph, then run `bash ops/graph.sh stop` there.
+
+Keep all future changes and reviewer submissions here. Do not check out the academic tag over this working directory. The CO3 dashboard runs from its own complete folder with `bash ops/co3.sh` and its own local models.
+
+### Dependencies on this Mac
+
+The installed environment uses Homebrew Python 3.11.11, Java 21, Neo4j Community 5.26.0, Ollama with `qwen2.5:3b`, MiniLM, local BGE and TinyBERT files, PyMuPDF and English OCR data. The Ollama model collection also contains `nomic-embed-text`. The local dashboard uses ECharts. Browser checks use Node.js, Playwright and installed Chrome. See [Python pins](requirements.lock), [evaluation tools](requirements-v5.txt) and [JavaScript pins](package-lock.json). The existing `.venv`, `.runtime/v5/tools` and `node_modules` are included locally. No installation is required for the tested native startup.
+
+Keep the installed Homebrew Python and the two folder names in place. Virtual environments have absolute launchers. Use one prepared server at a time on this 8 GB Mac to limit memory pressure. Both copies are on one disk. Store an additional encrypted copy on a separate device for disk failure protection.
+
+### Verification on 30 December 2026
+
+| Check | Development | CO3 |
+| --- | --- | --- |
+| Full Python suite in isolated working copies | 151 passed, 6 warnings | 151 passed, 6 warnings |
+| Dependencies, both Python environments | No broken requirements | No broken requirements |
+| Prepared server and primary dashboard, review, metrics, studio and overview routes | HTTP 200 | HTTP 200 |
+| Chrome smoke test and navigation | 20 views, no page errors | 20 views, no page errors |
+| Manual hybrid queries through all eight architectures | 8 returned answers | 8 returned answers |
+| Live Neo4j counts | 28,376 nodes, 29,704 relationships | 28,376 nodes, 29,704 relationships |
+| PDF checksums and indexed units | 274 matched, 112,605 units | 274 matched, 112,605 units |
+| Regression queue and real sealed decisions | 30 A, 30 B, 0 Lead | 30 A, 30 B, 0 Lead |
+
+Before packaging, all 84,926 regular files matched byte for byte. Symlink and file-identity checks found no shared regular files across the two projects. Private write probes stayed inside the correct project. After testing, all 12 notebook files, 53 evaluation artifacts and 6,189 selected data files still matched across both folders. The original review database SHA-256 remained `ff61562ca28bab86e1642bb3b211d5b2430d58ee8e127e0986395d5d622a8274`. Both copies retain all 120 benchmark questions and 36 saved answer captures. The A and B entries each cover T13-01 through T13-30. Lead adjudication and remaining human validation are pending.
+
+The browser checks exercised the unified dashboard, chat follow-ups, room and ICU page highlights, ranking, saved experiments, six notebook links and the validation UI. Draft and seal operations used synthetic stores. The architecture check used a single premium-payment question on edition `189d691d73a98d` with Naive, Advanced, Modular, GraphRAG, Microsoft-style, LightRAG-style, property graph and Neo4j-vector retrieval. This checks operation. It does not establish answer accuracy or replace human grading.
+
+During setup, the initial offline CO3 run exposed a missing linked encoder blob. Its private copy now matches the expected SHA-256 digest. The older review browser check now reads the configured version and verifies the role and snapshot. The final tests reported SWIG and Starlette deprecations. The Mac also reported one semaphore for Python to clean up on server shutdown. The launchers stopped and released the tested ports. Native macOS was tested. Docker, a clean installation on another machine and another extended load benchmark were outside this verification.
+
+Local verification files are in `.runtime/co3-verification/`. For read-only checks from the project root, use
+
+```bash
+.venv/bin/python -B -m pip check
+.runtime/v5/tools/bin/python -B -m pip check
+.venv/bin/python -B -m eval.v65_report --check
+git show -s --oneline 'v1.0-co3-complete^{commit}'
+```
+
+Keep fresh test runs in disposable workspaces. Some integration tests perform database writes or idempotent graph imports.
+
+---
+
+## V6.5 features and historical project notes
+
+Use the launch instructions above for this installation. Older setup and evaluation instructions below document earlier releases.
 
 The `POST /api/v6/retrieve` endpoint keeps hybrid search as its default. To limit optional BGE work, send `"rerank": true` and `"rerank_depth": 3` in the same request as the edition ID and query. Valid depths range from 2 to 10. Omitting the depth preserves ten candidates per clause. See the [API schema](docs/openapi.json).
 
