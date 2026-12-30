@@ -3,8 +3,9 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const snap=fs.readFileSync('data/active','utf8').trim()
+const version=JSON.parse(fs.readFileSync('config/v65.json','utf8')).version.split('.').slice(0,2).join('.')
 const sandbox=process.env.REVIEW_TEST_DIR
-const origin=sandbox?'http://127.0.0.1:8167':'http://127.0.0.1:8130'
+const origin=sandbox?'http://127.0.0.1:8167':'http://127.0.0.1:8230'
 if(sandbox)assert.match(sandbox,/^\.runtime\/v63\/scratch\.[a-zA-Z0-9]+$/)
 ;(async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -19,7 +20,7 @@ if(sandbox)assert.match(sandbox,/^\.runtime\/v63\/scratch\.[a-zA-Z0-9]+$/)
    await page.fill('#key',fs.readFileSync((sandbox||'data/v62')+'/'+snap+'/'+role+'.key','utf8').trim())
    await page.click('#enter')
    await page.locator('#finish').waitFor()
-   assert.match(await page.textContent('#identity'),/V6\.4/)
+   assert.equal(await page.textContent('#identity'),'V'+version+' · '+role+' · '+snap)
   }
   await login('A')
   assert.equal(await page.inputValue('#q'),'gold')

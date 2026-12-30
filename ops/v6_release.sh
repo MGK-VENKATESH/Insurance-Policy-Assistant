@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run on the corpus Mac with the current app on port 8130 before merging.
+# Run on the corpus Mac with the current app on port 8230 before merging.
 set -eu
 cd "$(dirname "$0")/.."
 export HF_HUB_OFFLINE=1
@@ -11,7 +11,7 @@ py=.venv/bin/python
 mkdir -p .runtime/v6
 for flag in 0 1; do
   BGE=$flag .runtime/v5/tools/bin/locust -f ops/v6_load.py --headless \
-    --host http://127.0.0.1:8130 -u 3 -r 3 -t 60s --csv ".runtime/v6/run$flag"
+    --host http://127.0.0.1:8230 -u 3 -r 3 -t 60s --csv ".runtime/v6/run$flag"
 done
 "$py" - <<'PY'
 import csv

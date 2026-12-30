@@ -13,7 +13,7 @@ router=APIRouter()
 from eval.v62_dataset import ROOT as PACK, load_pack, VERSION
 # Distinct students' decisions must never follow an ID into a revised question.
 # Keep the V6 database and role keys intact for historical audits.
-ROOT=Path(os.getenv('POLICY_REVIEW_DIR','data/v62'))/live.snap
+ROOT=Path(os.getenv('POLICY_REVIEW_DIR','.runtime/co3-work/reviews'))/live.snap
 REL='HAS_WAITING_PERIOD MENTIONS HAS_BENEFIT COVERS REQUIRES DEFINES EXCLUDES SUBJECT_TO'.split()
 PAIRED=('benchmark','gold','coverage')
 def setup():

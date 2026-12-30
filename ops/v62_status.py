@@ -33,7 +33,7 @@ def main():
     from agent import review
     print('PolicyLens 6.4 •', live.snap, '•', len(live.policies),'editions')
     print('Run from a Mac terminal for local service checks.')
-    for service,port in [('Dashboard',8130),('Ollama',11434),('Neo4j',17687),('Langfuse',3000)]:
+    for service,port in [('Dashboard',8230),('Ollama',11435),('Neo4j',17688),('Langfuse',3000)]:
         print(service,port,'listener available' if available(port) else 'no listener')
     if not (ROOT/'pack.json').exists():
         raise SystemExit('Prepare the private pack first with python -m eval.v62_dataset')

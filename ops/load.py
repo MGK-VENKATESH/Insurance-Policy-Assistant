@@ -1,6 +1,6 @@
 from corpus import *
 import time,statistics,requests,platform,psutil,concurrent.futures
-base='http://127.0.0.1:8130'
+base='http://127.0.0.1:8230'
 proc=psutil.Process(int(Path('.runtime/api.log').read_text().split('process [')[1].split(']')[0]))
 def request(c):
     t=time.perf_counter()

@@ -1,12 +1,86 @@
-# PolicyLens V6.5 | T13 Insurance Policy Wording Assistant
+# PolicyLens V6.5 | Frozen CO3 faculty submission
 
-## Start V6.5 on the research Mac
+Use this folder for CO1–CO3 demonstrations only. Keep its source and original evidence frozen. The demo writes only to its own working stores and local caches.
 
-In the existing project folder run `bash ops/v65_serve.sh` and wait for Uvicorn to report startup. Open [PolicyLens](http://127.0.0.1:8130/). The same sidebar contains the AI Assistant, policy tools, RAG Architectures, Research & Experiments and Settings. Expand **Research & Experiments** to access the RAG Experiment Lab, performance and evaluation reports, and [Validation Workspace](http://127.0.0.1:8130/review). Stop the server with Control+C. Only one process should serve the same workspace.
+| Project version | Scope | Purpose |
+| --- | --- | --- |
+| CO3 · V6.5.0 · `co3-frozen` | CO1–CO3, snapshot `4cf379a7671f` | Faculty demonstration and preservation of the evidence at the checkpoint |
+| Development · V6.5.0 at the split · `main` | Same baseline, with later work confined to this tree | Ongoing development, experiments, fixes and future human review |
 
-Check [service health](http://127.0.0.1:8130/health) for `version` 6.5.0 and `library_prepared` true after using the launcher. If port 8130 is occupied, stop that server from its own terminal or use `POLICY_PORT=8164 bash ops/v65_serve.sh` and open the matching port.
+| Local resource | CO3 | Development |
+| --- | --- | --- |
+| Project root | `/Users/mgkvenky/Documents/VS Code/MTech/Trimester 2/RAG/Rag Insurance Policy CO3 - Codex` | `/Users/mgkvenky/Documents/VS Code/MTech/Trimester 2/RAG/Rag Insurence Policy - Codex` |
+| Dashboard | [8230](http://127.0.0.1:8230/) | [8130](http://127.0.0.1:8130/) |
+| Graph on loopback | Bolt 17688 | Bolt 17687 |
+| Model server on loopback | Ollama 11435, private models | Ollama 11434, existing Mac installation |
+| Chats, PDF uploads and preferences | `.runtime/co3-work/chat.sqlite` | `data/workspace-4cf379a7671f.sqlite` |
+| Review database in use | `.runtime/co3-work/reviews/4cf379a7671f/review.sqlite` | `data/v62/4cf379a7671f/review.sqlite` |
+| Neo4j home | `.runtime/co3-work/neo4j-community-5.26.0` | `.runtime/neo4j-community-5.26.0` |
 
-The launcher checks the existing local corpus, prepares derived BM25 tables, initializes the local encoder and loads the verified library. Startup uses additional time and RAM. For lower initial memory, run `.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log` instead. A fresh source checkout needs the separately authorized corpus and local models. Keep Ollama running for generated answers and start Neo4j separately for the graph mode. See the [V6.5 report](docs/v6.5/REPORT.md) and [checkpoint log](docs/v6.5/PROGRESS.md).
+Resolve every relative path inside its own project root. Each folder owns its Git repository, Python environments, `config/`, `data/`, `.runtime/`, `eval/`, `notebooks/`, `docs/` and `web/`. The single dashboard retains the assistant, room and ICU evidence in chat, the policy tools, research views, settings and review workspace.
+
+The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The application still reports version 6.5.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
+
+### Run the faculty demonstration
+
+Open a new Terminal window on this Mac and run
+
+```bash
+cd "/Users/mgkvenky/Documents/VS Code/MTech/Trimester 2/RAG/Rag Insurance Policy CO3 - Codex"
+bash ops/co3.sh
+```
+
+Wait for Uvicorn, then open [the CO3 dashboard](http://127.0.0.1:8230/). In another terminal, run `curl -fsS http://127.0.0.1:8230/health`. Check the version, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Control+C in the launch terminal stops this dashboard and its private services. Wait for Neo4j to stop before restarting. `Start.command` invokes the same launcher. A busy CO3 port stops startup. Check the existing session before retrying.
+
+The launcher uses private Hugging Face and Ollama files under `.runtime/co3-models/`. Its live chat, review and graph files are working copies. The captured originals stay under `data/` and `.runtime/neo4j-community-5.26.0/`. Keep the demonstration free of personal information. Perform new reviews and benchmark runs only in the active tree.
+
+The additional read-only archive `.runtime/co3-preservation/initial-v65.tar` captures the original tree before changes to launchers, links or ports. It contains private keys and research records. Keep it offline. It is a recovery archive with historical paths. Use the installed CO3 copy for demonstrations. From this folder, verify the archive with
+
+```bash
+(cd .runtime/co3-preservation && shasum -a 256 -c initial-v65.tar.sha256)
+```
+
+### Dependencies on this Mac
+
+The installed environment uses Homebrew Python 3.11.11, Java 21, Neo4j Community 5.26.0, Ollama with `qwen2.5:3b`, MiniLM, local BGE and TinyBERT files, PyMuPDF and English OCR data. The Ollama model collection also contains `nomic-embed-text`. The local dashboard uses ECharts. Browser checks use Node.js, Playwright and installed Chrome. See [Python pins](requirements.lock), [evaluation tools](requirements-v5.txt) and [JavaScript pins](package-lock.json). The existing `.venv`, `.runtime/v5/tools` and `node_modules` are included locally. No installation is required for the tested native startup.
+
+Keep the installed Homebrew Python and the two folder names in place. Virtual environments have absolute launchers. Use one prepared server at a time on this 8 GB Mac to limit memory pressure. Both copies are on one disk. Store an additional encrypted copy on a separate device for disk failure protection.
+
+### Verification on 30 December 2026
+
+| Check | Development | CO3 |
+| --- | --- | --- |
+| Full Python suite in isolated working copies | 151 passed, 6 warnings | 151 passed, 6 warnings |
+| Dependencies, both Python environments | No broken requirements | No broken requirements |
+| Prepared server and primary dashboard, review, metrics, studio and overview routes | HTTP 200 | HTTP 200 |
+| Chrome smoke test and navigation | 20 views, no page errors | 20 views, no page errors |
+| Manual hybrid queries through all eight architectures | 8 returned answers | 8 returned answers |
+| Live Neo4j counts | 28,376 nodes, 29,704 relationships | 28,376 nodes, 29,704 relationships |
+| PDF checksums and indexed units | 274 matched, 112,605 units | 274 matched, 112,605 units |
+| Regression queue and real sealed decisions | 30 A, 30 B, 0 Lead | 30 A, 30 B, 0 Lead |
+
+Before packaging, all 84,926 regular files matched byte for byte. Symlink and file-identity checks found no shared regular files across the two projects. Private write probes stayed inside the correct project. After testing, all 12 notebook files, 53 evaluation artifacts and 6,189 selected data files still matched across both folders. The original review database SHA-256 remained `ff61562ca28bab86e1642bb3b211d5b2430d58ee8e127e0986395d5d622a8274`. Both copies retain all 120 benchmark questions and 36 saved answer captures. The A and B entries each cover T13-01 through T13-30. Lead adjudication and remaining human validation are pending.
+
+The browser checks exercised the unified dashboard, chat follow-ups, room and ICU page highlights, ranking, saved experiments, six notebook links and the validation UI. Draft and seal operations used synthetic stores. The architecture check used a single premium-payment question on edition `189d691d73a98d` with Naive, Advanced, Modular, GraphRAG, Microsoft-style, LightRAG-style, property graph and Neo4j-vector retrieval. This checks operation. It does not establish answer accuracy or replace human grading.
+
+During setup, the initial offline CO3 run exposed a missing linked encoder blob. Its private copy now matches the expected SHA-256 digest. The older review browser check now reads the configured version and verifies the role and snapshot. The final tests reported SWIG and Starlette deprecations. The Mac also reported one semaphore for Python to clean up on server shutdown. The launchers stopped and released the tested ports. Native macOS was tested. Docker, a clean installation on another machine and another extended load benchmark were outside this verification.
+
+Local verification files are in `.runtime/co3-verification/`. For read-only checks from the project root, use
+
+```bash
+.venv/bin/python -B -m pip check
+.runtime/v5/tools/bin/python -B -m pip check
+.venv/bin/python -B -m eval.v65_report --check
+git show -s --oneline 'v1.0-co3-complete^{commit}'
+```
+
+Keep fresh test runs in disposable workspaces. Some integration tests perform database writes or idempotent graph imports.
+
+---
+
+## V6.5 features and historical project notes
+
+Use the academic startup instructions above. The historical build, review and evaluation procedures below describe the research process. Do not run them in the frozen copy.
 
 The `POST /api/v6/retrieve` endpoint keeps hybrid search as its default. To limit optional BGE work, send `"rerank": true` and `"rerank_depth": 3` in the same request as the edition ID and query. Valid depths range from 2 to 10. Omitting the depth preserves ten candidates per clause. See the [API schema](docs/openapi.json).
 
@@ -67,13 +141,13 @@ On the research Mac, run `bash ops/v62_validate.sh status` for counts and servic
 
 ## Three assistant modes
 
-Open [Overview](http://127.0.0.1:8130) and select **AI Assistant**. Automatic chooses one approach. Comparison pauses for search and evidence inspection, then runs your choice followed by the independent recommendation. Manual exposes one configurable pipeline. Selecting a page under **RAG Architectures** locks that choice.
+Open [Overview](http://127.0.0.1:8230) and select **AI Assistant**. Automatic chooses one approach. Comparison pauses for search and evidence inspection, then runs your choice followed by the independent recommendation. Manual exposes one configurable pipeline. Selecting a page under **RAG Architectures** locks that choice.
 
 [Architecture, API and runbook](docs/v6/MODES.md) · [Measurements and gaps](docs/v6/MODE-REPORT.md) · [Executed supplements](notebooks/v6) · [Change history](docs/v6/MODE-CHANGELOG.md)
 
 ## Research workspace
 
-[CO1–CO3 status](docs/v6/REPORT.md) · [Human validation guide](docs/v6/REVIEW.md) · [Open local dashboard](http://127.0.0.1:8130/review)
+[CO1–CO3 status](docs/v6/REPORT.md) · [Human validation guide](docs/v6/REVIEW.md) · [Open local dashboard](http://127.0.0.1:8230/review)
 
 Use Start.command on the research Mac. Independent review and latency acceptance remain open. The V5 results below remain historical.
 
@@ -129,7 +203,7 @@ The retrieval engineer owns parsing, hybrid ranking, the graph and performance. 
 
 ## Full local research installation
 
-Open [PolicyLens locally](http://127.0.0.1:8130) or double-click Start.command. Choose AI Assistant from Overview. Try “hi”, “what does this ai chat bot for?” and “Which insurers do you support?” without selecting a policy. Ask a question directly, then try “What about exclusions?” Filters are optional. Start a new chat to clear context. The Policy Library, Clause Explorer and Policy Comparison pages can also open a scoped conversation.
+Open [PolicyLens locally](http://127.0.0.1:8230) or double-click Start.command. Choose AI Assistant from Overview. Try “hi”, “what does this ai chat bot for?” and “Which insurers do you support?” without selecting a policy. Ask a question directly, then try “What about exclusions?” Filters are optional. Start a new chat to clear context. The Policy Library, Clause Explorer and Policy Comparison pages can also open a scoped conversation.
 
 ### Ask about your own PDF
 
@@ -151,9 +225,9 @@ The active release 4cf379a7671f contains 248 wording editions and 26 riders from
 
 From this folder in Terminal, run the command below if the app is stopped. You can also double-click Start.command.
 
-    .venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log
+    .venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8230 --no-access-log
 
-Open http://127.0.0.1:8130 and http://127.0.0.1:8130/docs for the API. The server reads existing indexes. Select a specific edition in AI Assistant and try “What are the ambulance charges?” Expand restrictions and click a page reference. Use the library for the issuer URL. History omits arbitrary query text. Avoid entering personal data.
+Open http://127.0.0.1:8230 and http://127.0.0.1:8230/docs for the API. The server reads existing indexes. Select a specific edition in AI Assistant and try “What are the ambulance charges?” Expand restrictions and click a page reference. Use the library for the issuer URL. History omits arbitrary query text. Avoid entering personal data.
 
 Open Settings to check Ollama and choose the local model. Social replies use the local chat model. The library profile and glossary use deterministic routing. Policy chat runs local generation and checks each proposed sentence against its cited passage. Interactive modes abstain on unverified answers. Separate historical experiments may show labelled source-only results. Open the sources and review the full schedule. For the live Lab 1 example, send POST /ask with baseline set to true, a policy ID and question. Qwen passage selection remains available for the legacy comparison and ask endpoints. Ollama must serve qwen2.5:3b on loopback port 11434 for Qwen. Neo4j is required for the live graph lab. Run bash ops/graph.sh if it is stopped. Use bash ops/graph.sh stop when finished. Saved results and the graph export work offline.
 
@@ -219,7 +293,7 @@ The original data, local source sidecars, cached models and history under data/ 
     python -m eval.diagnostics
     MPLBACKEND=Agg python -m eval.notebooks 1 2 3 4 5 6
 
-To rerun service checks, start the server on port 8130 in another terminal with Hybrid and quotations selected.
+To rerun service checks, start the server on port 8230 in another terminal with Hybrid and quotations selected.
 
     python -m eval.live_check
     python -m ops.load

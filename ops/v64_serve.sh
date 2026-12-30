@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 077
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-port=${POLICY_PORT:-8130}
+source ops/co3_env.sh
+port=8230
 if [[ ! -x .venv/bin/python || ! -f data/active ]]; then
     echo 'This launcher requires the existing research environment and active corpus.' >&2
     exit 1
@@ -17,7 +18,7 @@ with socket.socket() as sock:
     try:
         sock.bind(('127.0.0.1',port))
     except OSError as exc:
-        sys.exit(f'Port {port} is unavailable. Stop the existing server or set POLICY_PORT to a different port. {exc}')
+        sys.exit(f'Port {port} is unavailable. Stop the existing server. {exc}')
 PY
 # Cold readers can still use app:app without any prepared data.
 .venv/bin/python -B -m retrieval.postings

@@ -22,7 +22,7 @@ questions={q['id']:q for q in read(V/'lab.jsonl')}
 methods=['fixed','overlap','dense','bm25','hybrid','bge5','bge3','bge','graph']
 lock=threading.Lock()
 def sql(stmt,args=()):
-    with closing(sqlite3.connect(D/os.getenv('POLICY_DB','workspace-'+snap+'.sqlite'),timeout=4)) as db:
+    with closing(sqlite3.connect(D/os.getenv('POLICY_DB',str(Path('.runtime/co3-work/chat.sqlite').resolve())),timeout=4)) as db:
         result=db.execute(stmt,args).fetchall()
         db.commit();return result
 sql('CREATE TABLE IF NOT EXISTS log(kind TEXT, payload TEXT)')
@@ -98,7 +98,7 @@ def health():
     return dict(version=app.version, sparse='bm25s' if os.getenv('POLICY_BM25S65')=='1' else 'rank-bm25',
                 query_batching=contract.BATCH_ENABLED, tiny_prepared=getattr(app.state,'tiny_prepared',False),
                 library_prepared=getattr(app.state,'library_prepared',False),
-                snapshot=snap,refresh='active' if (D/'active').read_text().strip()==snap else 'restart required',indexed=sum(indexed(p) for p in policies),ollama=live(11434),neo4j=live(17687),bge=Path('.runtime/bge/model.safetensors').exists())
+                snapshot=snap,refresh='active' if (D/'active').read_text().strip()==snap else 'restart required',indexed=sum(indexed(p) for p in policies),ollama=live(11435),neo4j=live(17688),bge=Path('.runtime/bge/model.safetensors').exists())
 @app.get('/api/overview')
 def overview():
     from agent.selection import rows

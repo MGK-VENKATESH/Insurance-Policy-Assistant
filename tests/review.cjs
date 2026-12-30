@@ -8,7 +8,7 @@ const {chromium}=require('playwright'), fs=require('fs'),assert=require('assert'
   page.on('pageerror',e=>errors.push(e.message))
   const snap=fs.readFileSync('data/active','utf8').trim()
   for(const role of ['A','B','Lead']){
-   await page.goto((process.env.POLICY_TEST_URL||'http://127.0.0.1:8130')+'/review')
+   await page.goto((process.env.POLICY_TEST_URL||'http://127.0.0.1:8230')+'/review')
    await page.fill('#key',fs.readFileSync((process.env.POLICY_REVIEW_DIR||'data/v62')+'/'+snap+'/'+role+'.key','utf8').trim())
    await page.click('#enter')
    await page.locator('#finish').waitFor({timeout:7000})
@@ -24,7 +24,7 @@ const {chromium}=require('playwright'), fs=require('fs'),assert=require('assert'
    }
    assert.equal(await page.textContent('#notice'),'')
   }
-  const home=process.env.POLICY_TEST_URL||'http://127.0.0.1:8130'
+  const home=process.env.POLICY_TEST_URL||'http://127.0.0.1:8230'
   await page.goto(home)
   await page.waitForSelector('#validationChart canvas')
   await page.evaluate(()=>go(7))

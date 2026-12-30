@@ -5,20 +5,18 @@ Use the existing research checkout with its authorized PDFs, active manifest, do
 ## Dashboard
 
 ```bash
-source .venv/bin/activate
-bash ops/v65_model.sh
-bash ops/v65_serve.sh
+bash ops/co3.sh
 ```
 
-The first command after activation downloads the pinned TinyBERT files if absent. It checks [six SHA-256 hashes](../../config/tiny65.sha256) before activating the model. The launcher repeats the check. It binds only to loopback. Leave the terminal open. In a second terminal use `curl -fsS http://127.0.0.1:8130/health`. Confirm version 6.5.0, the expected snapshot and the two preparation flags. Use Control+C in the serving terminal to stop it.
+This academic launcher uses the bundled graph, Ollama weights and encoder cache. It checks [six TinyBERT hashes](../../config/tiny65.sha256) before loading the model. It binds only to loopback. Leave the terminal open. In a second terminal use `curl -fsS http://127.0.0.1:8230/health`. Confirm version 6.5.0, the expected snapshot and the two preparation flags. Use Control+C in the serving terminal to stop it.
 
-- [Dashboard](http://127.0.0.1:8130/) → Corpus → Clause Explorer. Choose an edition, enter a question and expand **Rank evidence for this edition**. Page and tag filters apply only to the ordinary list. The ranker has a separate result panel.
+- [Dashboard](http://127.0.0.1:8230/) → Corpus → Clause Explorer. Choose an edition, enter a question and expand **Rank evidence for this edition**. Page and tag filters apply only to the ordinary list. The ranker has a separate result panel.
 - In **AI Assistant → Automatic**, ask “What is my room rent limit under NIAHLIP21315V022021?” Confirm the October 2021 edition for the test. Enter “₹1,00,000”, then ask “What about ICU?” Open both highlighted previews and check the corresponding rows on page 8. Use a new chat to verify that an earlier amount does not carry over. The original PDF and local structural index must be available.
 - In the same sidebar, open **Research & Experiments → RAG Experiment Lab → Saved benchmark questions** to see the lab cases and six notebook links.
 - **Research & Experiments → Performance Analytics** shows recorded tests. The V6.4 section retains its historical values. Health reports which live backend is selected.
-- Ollama is needed for generation. The optional graph service uses the project Bolt port 17687. For the existing Homebrew Java 21 installation use `export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home` and `bash ops/graph.sh start`.
+- The launcher manages the private graph on 17688 and Ollama on 11435. Stop it with Control+C before restarting. See the [academic runbook](../../README.md) for verification results and service ownership.
 
-For lower startup memory, use `python -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log` in place of the prepared launcher. To disable the library embedding batch use `POLICY_BATCH65=0 bash ops/v65_serve.sh`. A missing or corrupted TinyBERT model prevents the prepared launch and returns 503 on explicit TinyBERT requests to a lazy server. The original BGE model remains separate.
+The remaining benchmark procedures document how the measurements were made. Use the development workspace for any fresh runs.
 
 ## Evidence and benchmark
 

@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source ops/co3_env.sh
 bash ops/v65_model.sh
 if [[ ${POLICY_BM25S65:-0} == 1 ]]; then
     export PYTHONPATH="$PWD/.runtime/v65/tools${PYTHONPATH:+:$PYTHONPATH}"

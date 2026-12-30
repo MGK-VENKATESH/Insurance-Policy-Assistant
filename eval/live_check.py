@@ -5,7 +5,7 @@ import requests,time,statistics,json
 import numpy as np
 from pathlib import Path
 R=Path('eval/v2')
-service='http://127.0.0.1:8130'
+service='http://127.0.0.1:8230'
 with requests.Session() as s:
     assert s.get(service+'/health').json()['snapshot']==live.snap
     checks=[]

@@ -4,11 +4,11 @@ set -eu
 cd "$(dirname "$0")/.."
 case "${1:-A}" in A|B|Lead) role="${1:-A}" ;; *) echo 'Use A, B or Lead.' >&2; exit 2 ;; esac
 export HF_HUB_OFFLINE=1
-unset POLICY_REVIEW_DIR
+source ops/co3_env.sh
 py=.venv/bin/python
 "$py" -m ops.v63 status
-base=http://127.0.0.1:8130
-file="data/v62/$(cat data/active)/$role.key"
+base=http://127.0.0.1:8230
+file=".runtime/co3-work/reviews/$(cat data/active)/$role.key"
 test -s "$file" || { echo 'Restore your original reviewer key first.' >&2; exit 1; }
 ready(){
   curl --noproxy '*' -fsS --max-time 3 "$base/openapi.json" 2>/dev/null |
@@ -16,11 +16,11 @@ ready(){
 }
 pid=''
 if ! ready; then
-  if nc -z 127.0.0.1 8130; then
-    echo 'A different service is using port 8130. Check it before starting PolicyLens.' >&2
+  if nc -z 127.0.0.1 8230; then
+    echo 'A different service is using port 8230. Check it before starting PolicyLens.' >&2
     exit 1
   fi
-  "$py" -m uvicorn app:app --host 127.0.0.1 --port 8130 --no-access-log &
+  "$py" -m uvicorn app:app --host 127.0.0.1 --port 8230 --no-access-log &
   pid=$!
   trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
   for attempt in {1..45}; do
