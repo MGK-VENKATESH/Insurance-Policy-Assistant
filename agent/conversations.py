@@ -159,6 +159,8 @@ def attach(app,sql,lock,settings):
         async def events():
             cpu=time.process_time();start=time.perf_counter();runs=[];ctx={};failure=''
             if not lock.acquire(blocking=False):
+                from agent.observe82 import chat_result
+                chat_result("busy","other")
                 yield packet(error='Another request is running. Please retry shortly.');return
             try:
                 yield packet(progress='Understanding question')
@@ -267,5 +269,7 @@ def attach(app,sql,lock,settings):
                 if not issue:
                     sql('CREATE TABLE IF NOT EXISTS chat_scope(thread TEXT PRIMARY KEY, body TEXT)')
                     sql('INSERT OR REPLACE INTO chat_scope VALUES(?,?)',(key,json.dumps(f)))
+            from agent.observe82 import chat_result
+            chat_result(status,ctx.get('route'))
             yield packet(result=turn,thread=key if not x.methods else '')
         return StreamingResponse(events(),media_type='application/x-ndjson',headers={'Cache-Control':'no-store'})

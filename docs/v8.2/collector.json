@@ -1,0 +1,63 @@
+{
+  "server": "3.150.0",
+  "scope": "private synthetic",
+  "verified": 60,
+  "spans": 649,
+  "public_links": 0,
+  "inventory_sha256": "3a646866beee3519565b8b765dfc795dcfe760fc3b33874af93efe6ee97d176f",
+  "groups": {
+    "coverage": {
+      "n": 10,
+      "passed": 0,
+      "actions": {
+        "abstain": 10
+      },
+      "retries": 0
+    },
+    "definitions": {
+      "n": 10,
+      "passed": 1,
+      "actions": {
+        "abstain": 9,
+        "answer": 1
+      },
+      "retries": 9
+    },
+    "facts": {
+      "n": 10,
+      "passed": 6,
+      "actions": {
+        "answer": 6,
+        "abstain": 4
+      },
+      "retries": 4
+    },
+    "negative": {
+      "n": 10,
+      "passed": 10,
+      "actions": {
+        "refuse": 5,
+        "abstain": 5
+      },
+      "retries": 0
+    },
+    "routed": {
+      "n": 10,
+      "passed": 8,
+      "actions": {
+        "answer": 8,
+        "abstain": 2
+      },
+      "retries": 0
+    },
+    "visual": {
+      "n": 10,
+      "passed": 8,
+      "actions": {
+        "abstain": 2,
+        "answer": 8
+      },
+      "retries": 2
+    }
+  }
+}

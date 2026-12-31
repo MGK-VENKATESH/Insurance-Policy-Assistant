@@ -85,19 +85,27 @@ def query(q):
     return _batch(q) if batch_enabled.get() else embed([q])[0]
 def search(p,q,method='hybrid',mode='structure',k=60,depth=20,directory=root,timing=None):
     chunks,v,bm=index(p,mode,directory)
+    from agent.observe82 import CURRENT,ranking
+    tracing=CURRENT.get() is not None
     stamp=time.perf_counter()
     if method!='bm25':
         d=v@query(q);dense=np.argsort(-d,kind='stable')[:depth]
     if timing is not None and method!='bm25':timing['dense']+=1000*(time.perf_counter()-stamp)
+    if tracing and method!='bm25':
+        ranking('dense',[chunks[j]['ids'][0] for j in dense],[float(d[j]) for j in dense],stamp)
     stamp=time.perf_counter()
     if method!='dense':
         b=bm.get_scores(lexical_tokens(q));sparse=np.argsort(-b,kind='stable')[:depth]
     if timing is not None and method!='dense':timing['bm25']+=1000*(time.perf_counter()-stamp)
+    if tracing and method!='dense':
+        ranking('bm25',[chunks[j]['ids'][0] for j in sparse],[float(b[j]) for j in sparse],stamp)
     stamp=time.perf_counter()
     if method=='bm25':order,scores=sparse,b
     elif method=='dense':order,scores=dense,d
     else:order,scores=fuse([dense,sparse],k)
     if timing is not None and method=='hybrid':timing['rrf']+=1000*(time.perf_counter()-stamp)
+    if tracing and method=='hybrid':
+        ranking('rrf',[chunks[j]['ids'][0] for j in order[:depth]],[float(scores[j]) for j in order[:depth]],stamp)
     return [dict(**chunks[j],score=float(scores[j])) for j in order[:depth]]
 if __name__=='__main__':
     root.mkdir(exist_ok=True)

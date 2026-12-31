@@ -198,6 +198,7 @@ async function research(i){
   '<p>These measures track retrieved evidence. Answer support and complete exclusions require separate checks.</p>'))
  if(i===7)app.insertAdjacentHTML('afterbegin',evaluation81(s.v81)+agentReport(s.v8))
  if(i===8)app.insertAdjacentHTML('afterbegin',benchmark65(s.load65,s.quality65)+retrievalTiming(s.load64,s.wide64,s.library_prepared))
+ if([7,8,10].includes(i))monitorPanel(i)
 }
 
 const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}
@@ -262,4 +263,63 @@ function studioRuns(t){
  technical('Evidence estimates · lexical coverage and claim checks',a.estimate))+technical('Technical details · ranking, paths, timings and generation',a)).join(''))).join('')+'</div>'+
  (dual?(t.context.agreement?'<p>Both approaches chose the same configuration. Each ran independently.</p>':'')+'<h3>Comparison · time in milliseconds</h3><p>Validation NDCG@10 describes historical retrieval only. Term coverage and claim pass rates are estimates. Runs execute sequentially and may share cached embeddings.</p>'+table(rows,Object.keys(rows[0]))+'<p>'+esc(t.context.verdict)+'</p>':'')+
  technical('End-to-end time and process resources',{ms:t.ms,...t.resources,routing:t.context.timings,first_token:'Unavailable · non-streaming model',cost:'No configured price'})
+}
+
+function monitorPanel(i){
+ const title={7:'Evidence checks',8:'Request performance',10:'Request traces'}[i]
+ app.insertAdjacentHTML('afterbegin',card(title,
+  '<section id="monitor82"><div class="monitorTools"><label>Traffic <select aria-label="Traffic"><option value="live">Live requests</option><option value="synthetic">Synthetic probes</option></select></label><button>Refresh</button><small>V8.2 · Last 1,000 requests within 14 days</small></div><div aria-live="polite"></div></section>'))
+ const root=$('#monitor82'), picker=root.querySelector('select'), body=root.querySelector('[aria-live]')
+ let seq=0
+ async function refresh(){
+  const id=++seq
+  body.textContent='Loading local traces…'
+  try{
+   const data=await api('observability?traffic='+picker.value)
+   if(id!==seq || !root.isConnected)return
+   if(!data.available)throw Error()
+   body.innerHTML=monitorBody(i,data)
+  }catch{
+   if(id===seq)body.textContent='Local telemetry is unavailable. Check the development spool and refresh.'
+  }
+ }
+ picker.onchange=refresh
+ root.querySelector('button').onclick=refresh
+ refresh()
+}
+
+function monitorBody(i,d){
+ const m=d.metrics, synthetic=d.traffic==='synthetic'
+ const ratio=(n,t)=>t?n+' / '+t:'—'
+ const ms=v=>v==null?'—':v+' ms'
+ const cards=i===7?{'Checked samples':ratio((m.samples.passed||0)+(m.samples.failed||0),m.n),
+   'Missing exclusion checks':ratio(m.unchecked,m.required),'Expected page cited':ratio(m.hits,m.known),
+   [synthetic?'Probes passed':'Missing links']:synthetic?ratio(m.probe_pass,m.n):m.missing_links}:
+   {'Requests':m.n,'Median':ms(m.p50),'P95':ms(m.p95),'P99':ms(m.p99)}
+ const summary='<div class="summary">'+Object.entries(cards).map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>'
+ const alerts='<h3>Daily probe alerts · UTC</h3>'+
+   (d.probe_days.length?table(d.probe_days,['day','passed','n','state']):'')+(d.alerts.length?table(d.alerts,['day','state','rate','n']):
+   '<p>No notifications recorded. Two consecutive closed days below 85% trigger an alert. Each day needs at least 10 distinct probes.</p>')
+ if(!m.n)return '<p>No '+(synthetic?'synthetic probes':'live requests')+' in this window.</p>'+alerts
+ const routes=Object.entries(d.by_route).map(([route,r])=>({route,n:r.n,errors:r.errors,
+   answers:r.actions.answer||0,abstained:r.actions.abstain||0,refused:r.actions.refuse||0,
+   retries:r.retries,fallbacks:r.fallbacks,unchecked:ratio(r.unchecked,r.required),unresolved:r.unresolved,
+   verification_failures:r.verification_failures,empty:ratio(r.empty,r.attempts),p99_ms:r.p99}))
+ const times='<h3>Stage latency</h3>'+table(m.timings,['stage','n','p50_ms','p95_ms'])+
+   '<p>Stages may overlap. Total time includes response streaming and excludes background export.</p>'
+ const traffic='<p>'+d.rpm+' requests in the last minute · '+m.errors+' errors or interruptions · '+m.incomplete+' incomplete traces</p>'+
+   '<p>Local export queue · '+d.pending+' pending · '+d.retrying+' retrying · '+(d.lag_s??0)+' s oldest wait · '+d.dropped+' dropped across this process</p>'
+ const checks='<h3>Evidence and routing</h3>'+table(routes,Object.keys(routes[0]))+
+   '<p>Empty searches '+ratio(m.empty,m.attempts)+' · Ranked requests with a matching citation '+ratio(m.matched,m.ranked)+
+   ' · Retries '+m.retries+'</p><p>Structural samples · '+Object.entries(m.samples).map(([k,v])=>esc(k)+' '+v).join(' · ')+
+   '. Linked sources alone cannot establish answer accuracy or complete exclusion recall.</p>'+
+   (synthetic?'<p>Probe checks also require the expected action and, where labelled, the expected page. These results are separate from human evaluation.</p>':'')
+ const usage=details('Model usage and cost',table(Object.entries(m.tokens).map(([token,t])=>({token,reported:ratio(t.reported,m.n),total:t.reported?t.total:null})),['token','reported','total'])+
+   '<p>External API charges $'+m.external_usd+' · Local compute cost unavailable. Missing counts are shown as —.</p>')
+ const days=details('By UTC day',table(Object.entries(d.daily).map(([day,r])=>({day,n:r.n,errors:r.errors,p99_ms:r.p99,probes:synthetic?ratio(r.probe_pass,r.n):null})),['day','n','errors','p99_ms','probes']))
+ const traces='<h3>Latest requests</h3>'+d.recent.map(r=>details(r.started.slice(0,19).replace('T',' ')+' UTC · '+r.route+' · '+r.action+' · '+ms(r.total_ms),
+   '<code>'+esc(r.trace_id)+'</code><p>Grade '+esc(r.grader_score??'—')+' · '+esc(r.verification_status)+' · Sample '+esc(r.sample)+'</p>'+
+   (r.spans.length?table(r.spans,['name','offset_ms','ms','count','score','decision']):'<p>No recorded stages</p>')+
+   (r.turns.length?table(r.turns,['route','required','checked','cited','verbatim_exclusions']):''))).join('')
+ return summary+(i===7?checks+alerts+days:i===8?traffic+times+usage+days+checks:traffic+traces)
 }

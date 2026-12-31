@@ -156,7 +156,7 @@ async function go(i){
  if([7,8,9,10].includes(i)){await activityPanel(i);await research(i)}
 }
 $('#menu').onclick=()=>$('aside').classList.toggle('open')
-api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='V8.1 · Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(location.hash==='#visual-rag'?visualView:0)})
+api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='V8.2 · Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(location.hash==='#visual-rag'?visualView:0)})
 window.addEventListener('hashchange',()=>{
  if(data&&cfg&&location.hash==='#visual-rag'&&idx!==visualView)go(visualView)
 })

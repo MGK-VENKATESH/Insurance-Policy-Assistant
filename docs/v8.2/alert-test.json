@@ -1,0 +1,74 @@
+{
+  "source": "alert-test",
+  "zone": "UTC",
+  "threshold": 0.85,
+  "minimum": 10,
+  "destination": "isolated dashboard inbox",
+  "timeline": [
+    {
+      "day": "2025-01-01",
+      "sample": [
+        8,
+        10
+      ],
+      "notifications": []
+    },
+    {
+      "day": "2025-01-02",
+      "sample": [
+        9,
+        9
+      ],
+      "notifications": []
+    },
+    {
+      "day": "2025-01-03",
+      "sample": [
+        8,
+        10
+      ],
+      "notifications": []
+    },
+    {
+      "day": "2025-01-04",
+      "sample": null,
+      "notifications": []
+    },
+    {
+      "day": "2025-01-05",
+      "sample": [
+        8,
+        10
+      ],
+      "notifications": []
+    },
+    {
+      "day": "2025-01-06",
+      "sample": [
+        7,
+        10
+      ],
+      "notifications": [
+        "firing"
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "sample": [
+        6,
+        10
+      ],
+      "notifications": []
+    },
+    {
+      "day": "2025-01-08",
+      "sample": [
+        17,
+        20
+      ],
+      "notifications": [
+        "resolved"
+      ]
+    }
+  ]
+}

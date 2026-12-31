@@ -1,0 +1,57 @@
+{
+  "config": {
+    "version": "8.2.0",
+    "snapshot": "4cf379a7671f",
+    "baseline": "f3d35e0",
+    "schema": 1,
+    "sample_percent": 10,
+    "sample_by_route": {},
+    "quality_floor": 0.85,
+    "minimum_probes": 10,
+    "zone": "UTC",
+    "retention_days": 14,
+    "queue_limit": 512,
+    "latency_target_ms": 2000
+  },
+  "base_commit": "f3d35e00b2ae155ff7305e38b5caba9580f0e809",
+  "files": {
+    "config/current.json": "82faad77b35a47d5474bc33c60ed8f4f1c609fb499dc100babaaeb341d7ffca3",
+    "config/tiny65.sha256": "1166712859bb77ecbbec5f4f2ff40918b219440cf17ad2096330a768c923c751",
+    "config/v7.json": "ef51fc02843067f04aa7738863b9758a0678935fcfe6bfe0545191a680121fdf",
+    "config/v8.json": "6d1a9ff3e4fe27b0f32e5ef7c474b49750a9ca4a499578ffca0d91950554f383",
+    "config/v81.json": "2278c9d42176b2281f2882a13d3ae20dce51c0d17626da2535ffc4241968822d",
+    "config/v82.json": "fe9a07e65e0b480bf057a001c6ada38ddb196d1af5767840cbf98bfd11578570",
+    "agent/generation.py": "fd19260d1eb9ea4fce16ef64d6961b3d7912bc0c05976a9fa96d9b71ab136b58",
+    "agent/graph8.py": "d83b2f9cedaba8fa4bb58aa4c8a2552c5eed6205596784e6a97d3ec98b26d1d4",
+    "agent/tools8.py": "94b19034b18f2d65b902036556f2e8f0f84662a3c2130d28e7e263bfa89c6846",
+    "agent/automatic8.py": "26465ec4fdb0d014705eb1bc97c9cd3ced7e5a805007f95e4dd4e8bace372e32",
+    "agent/visual7.py": "a03ea43e3a080bcc248fef5a1be23a9678504d60fbc7fcf6ed321cab1de868c5",
+    "agent/observe82.py": "f76bbd7979c387231db5dccd5825b752f3afc3d70a19581928fac0d0a2f4b6c9",
+    "agent/monitor82.py": "db403e5aff1109fc227c2b64c72cdbd0f2707e9b76f32c0527ccc0c2bb972955",
+    "retrieval/index.py": "f7cd3a84b0d3a09ef1e7311a442251bcf2444116ef3c47991e02f2e01527c4a2",
+    "retrieval/tiny65.py": "626b5fa3ffe2bcdd27a6f782bde7afa0462b98e5b953684099b305c6857c4857",
+    "eval/v82/probes.py": "68f4070b167239a76e51775a5c263a0ef95c9450ae2c0e66560b95cdb0be0aa7",
+    "ops/v82/compose.yaml": "b0181016de5d8d07d0448db7da232dd719af999f776130b977ca15dd01ce9a15",
+    "ops/v82/export.py": "72c061091f998a744b51354d6c4e466951ab993b83c1f388d4ae68d36886aebf"
+  },
+  "models": {
+    "MiniLM": {
+      "count": 1,
+      "sha256": "ca70574ee38e5227b4d9330f9aef9cc13ddc0db73d87d86e602daf81d63dedfb"
+    },
+    "TinyBERT": {
+      "count": 1,
+      "sha256": "83acfddcf98b468fe559c1a3e19f2e5994d20dba850c3b93d186cfd74117ce52"
+    },
+    "ColPali": {
+      "count": 605,
+      "sha256": "0f08f7533b1c507d89639b430da46a5c88de4035f059ebc23a1013ed0b918603"
+    },
+    "SmolVLM": {
+      "count": 1,
+      "sha256": "01893bac1cc1ee1729282e0bcbcfc992322c56683f0ae2a4a1979c0b02882433"
+    }
+  },
+  "clock": "perf_counter milliseconds, UTC wall timestamps",
+  "scope": "Local retrieval and visual probes"
+}

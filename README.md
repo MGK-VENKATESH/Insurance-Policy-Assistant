@@ -1,4 +1,8 @@
-# PolicyLens V8.1 | Active development workspace
+# PolicyLens V8.2 | Active development workspace
+
+Open **Research & Experiments** and choose **Evaluation & Quality**, **Performance Analytics** or **Query History & Traces**. Select **Synthetic probes** for the development checks. Live traffic starts separately. The dashboard works with Langfuse stopped.
+
+[V8.2 setup and monitoring](docs/v8.2/README.md) · [Measurements, failures and pending work](docs/v8.2/REPORT.md)
 
 Use **AI Assistant → Automatic** to ask about a public policy edition. The assistant can search text, read a page or verify a table cell. Expand **How I checked** for the route, evidence grade and retry. **Research & Experiments → Evaluation & Quality** shows the V8.1 evaluation, V7.1 comparison and V8.0 development checks. Independent review is pending.
 
@@ -15,7 +19,7 @@ Open **RAG Architectures → [Visual Document RAG](http://127.0.0.1:8130/#visual
 | Project version | Scope | Purpose |
 | --- | --- | --- |
 | CO3 · V6.5.0 · `co3-frozen` | CO1–CO3, snapshot `4cf379a7671f` | Faculty demonstration and preservation of the evidence at the checkpoint |
-| Development · V8.1.0 · `main` | V7 visual retrieval, V7.1 paired evaluation and V8 routing and grading, V8.1 local evaluation | Active development, evaluation and future human review |
+| Development · V8.2.0 · `main` | V7 visual retrieval, V7.1 paired evaluation and V8 routing and grading, V8.1 local evaluation and V8.2 operational monitoring | Active development, evaluation and future human review |
 
 | Local resource | CO3 | Development |
 | --- | --- | --- |

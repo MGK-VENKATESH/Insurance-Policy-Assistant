@@ -27,6 +27,8 @@ def infer(system,prompt,schema,cfg):
     opts=dict(temperature=cfg.get('temperature',0),num_ctx=cfg.get('context_size',3072),num_predict=cfg.get('max_tokens',256),seed=13)
     t=time.perf_counter()
     data=local('POST','chat',json=dict(model=model,stream=False,think=False,format=schema,options=opts,messages=[dict(role='system',content=system),dict(role='user',content=prompt)]),timeout=(3,cfg.get('timeout',50)))
+    from agent.observe82 import generation
+    generation(t,model,data,system.startswith("Check every pair"))
     return data['message']['content'],dict(model=model,provider='Ollama',options=opts,ms=elapsed(t),load_ms=data.get('load_duration',0)/1e6,input_tokens=data.get('prompt_eval_count'),output_tokens=data.get('eval_count'),tokens_per_second=round(data.get('eval_count',0)*1e9/max(1,data.get('eval_duration',0)),2))
 def check(fact,sources):
     u=sources.get(fact.source)

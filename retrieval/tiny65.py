@@ -22,9 +22,15 @@ def model():
 def rerank(query, hits):
     if not hits:
         return []
+    import time
+    from agent.observe82 import CURRENT,ranking
+    start=time.perf_counter()
     pairs = [(query, h['text']) for h in hits]
     with _lock:
         values = model().predict(pairs, batch_size=10, show_progress_bar=False)
     # Preserve upstream order for equal scores. Never mutate cached candidates.
-    return sorted([dict(h, rerank=float(v)) for h, v in zip(hits, values, strict=True)],
+    result = sorted([dict(h, rerank=float(v)) for h, v in zip(hits, values, strict=True)],
                   key=lambda h: -h['rerank'])
+    if CURRENT.get() is not None:
+        ranking("tinybert",[h["ids"][0] for h in result],[h["rerank"] for h in result],start)
+    return result

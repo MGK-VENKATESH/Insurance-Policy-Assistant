@@ -1,0 +1,122 @@
+{
+  "scope": "Serial HTTP, text warmup, normal vision worker, alternating order",
+  "p99_ms": {
+    "off": 7808.55,
+    "on": 6940.22
+  },
+  "paired_median_delta_ms": 0.5,
+  "pairs": [
+    {
+      "id": "PL82-01",
+      "route": "hybrid",
+      "status": "answer",
+      "off": 9.91,
+      "on": 9.58,
+      "match": true
+    },
+    {
+      "id": "PL82-03",
+      "route": "hybrid",
+      "status": "abstain",
+      "off": 16.07,
+      "on": 36.75,
+      "match": true
+    },
+    {
+      "id": "PL82-08",
+      "route": "hybrid",
+      "status": "abstain",
+      "off": 37.61,
+      "on": 15.74,
+      "match": true
+    },
+    {
+      "id": "PL82-11",
+      "route": "hybrid",
+      "status": "abstain",
+      "off": 15.72,
+      "on": 41.7,
+      "match": true
+    },
+    {
+      "id": "PL82-14",
+      "route": "hybrid",
+      "status": "abstain",
+      "off": 33.45,
+      "on": 15.31,
+      "match": true
+    },
+    {
+      "id": "PL82-19",
+      "route": "hybrid",
+      "status": "abstain",
+      "off": 15.76,
+      "on": 39.65,
+      "match": true
+    },
+    {
+      "id": "PL82-24",
+      "route": "visual",
+      "status": "answer",
+      "off": 8941.31,
+      "on": 7955.02,
+      "match": true
+    },
+    {
+      "id": "PL82-31",
+      "route": "sql",
+      "status": "answer",
+      "off": 109.84,
+      "on": 148.85,
+      "match": true
+    },
+    {
+      "id": "PL82-34",
+      "route": "sql",
+      "status": "answer",
+      "off": 109.37,
+      "on": 111.93,
+      "match": true
+    },
+    {
+      "id": "PL82-39",
+      "route": "duration",
+      "status": "abstain",
+      "off": 25.84,
+      "on": 26.67,
+      "match": true
+    },
+    {
+      "id": "PL82-41",
+      "route": "hybrid",
+      "status": "abstain",
+      "off": 227.81,
+      "on": 26.91,
+      "match": true
+    },
+    {
+      "id": "PL82-44",
+      "route": "hybrid",
+      "status": "abstain",
+      "off": 27.24,
+      "on": 41.83,
+      "match": true
+    },
+    {
+      "id": "PL82-51",
+      "route": "refuse",
+      "status": "refuse",
+      "off": 1.96,
+      "on": 1.74,
+      "match": true
+    },
+    {
+      "id": "PL82-56",
+      "route": "personal",
+      "status": "abstain",
+      "off": 1.73,
+      "on": 1.89,
+      "match": true
+    }
+  ]
+}

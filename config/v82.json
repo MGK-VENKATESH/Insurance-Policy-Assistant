@@ -1,0 +1,14 @@
+{
+  "version": "8.2.0",
+  "snapshot": "4cf379a7671f",
+  "baseline": "f3d35e0",
+  "schema": 1,
+  "sample_percent": 10,
+  "sample_by_route": {},
+  "quality_floor": 0.85,
+  "minimum_probes": 10,
+  "zone": "UTC",
+  "retention_days": 14,
+  "queue_limit": 512,
+  "latency_target_ms": 2000
+}

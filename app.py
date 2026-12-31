@@ -12,7 +12,7 @@ from datetime import datetime
 from contextlib import closing
 import hashlib
 import os,sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v81.json').read_text())['version'])
+app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v82.json').read_text())['version'])
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -126,13 +126,26 @@ def handle(p,q,kind="query"):
     safe_q=next((x['question'] for x in questions.values() if x['question']==q),'[redacted]')
     save(kind,dict(time=datetime.now().isoformat(timespec='seconds'),question=safe_q,**{k:v for k,v in r.items() if k!='related'},restrictions={k:[x['id'] for x in v] for k,v in r['related'].items()}))
     return r
+from agent import observe82
+observe82.install_tools()
+app.add_middleware(observe82.Observe)
+
+@app.get('/api/observability')
+def observability(traffic: Literal["live","synthetic"]="live"):
+    from agent.monitor82 import overview
+    return overview(traffic)
+
+
 @app.post('/ask')
 @app.post('/api/ask')
 def answer(x:Input,request:Request):
     if x.baseline:
         from agent.baseline import answer as generate
         valid(x.policy)
-        with lock:return generate(x.policy,x.question,settings())
+        with lock:
+            result=generate(x.policy,x.question,settings())
+        observe82.chat_result('answer' if result["sources"] else 'abstain','baseline')
+        return result
     from agent.automatic8 import api
     with lock:
         r=api(x.question,x.policy,settings())

@@ -46,3 +46,14 @@ aside button.on{box-shadow:inset 3px 0 #58d5bb}
 .v81bar b{text-align:right;font-variant-numeric:tabular-nums}
 #evaluation81 p{color:var(--mut)}
 @media(max-width:600px){.v81stats{grid-template-columns:1fr 1fr}.v81bar{font-size:13px;gap:5px}}
+
+#monitor82{min-width:0;overflow-wrap:anywhere}
+#monitor82 .monitorTools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 18px}
+#monitor82 .monitorTools label{display:flex;align-items:center;gap:10px}
+#monitor82 .summary{padding:16px;border-radius:12px;background:var(--bg)}
+#monitor82 .summary strong{font-size:clamp(18px,2vw,26px)}
+#monitor82 .scroll{max-width:100%;overflow:auto;overflow-wrap:normal}
+#monitor82 details{border-top:1px solid var(--line);padding:12px 0}
+#monitor82 summary{cursor:pointer;color:var(--accent);font-weight:600}
+#monitor82 p,#monitor82 small{color:var(--mut)}
+@media(max-width:800px){#monitor82 .summary{grid-template-columns:repeat(2,minmax(0,1fr))}}

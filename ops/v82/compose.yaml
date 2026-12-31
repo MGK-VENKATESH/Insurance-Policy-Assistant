@@ -1,0 +1,104 @@
+# V3 topology based on https://github.com/langfuse/langfuse/blob/v3.150.0/docker-compose.yml
+name: policylens82
+x-server: &server
+  DATABASE_URL: postgresql://postgres:${PL_PG:?}@postgres:5432/postgres
+  NEXTAUTH_URL: http://127.0.0.1:3082
+  SALT: ${PL_SALT:?}
+  ENCRYPTION_KEY: ${PL_KEY:?}
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${PL_CH:?}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${PL_REDIS:?}
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: pl82minio
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${PL_S3:?}
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: pl82minio
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${PL_S3:?}
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  LANGFUSE_S3_BATCH_EXPORT_ENABLED: "false"
+  LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+  NEXT_TELEMETRY_DISABLED: "1"
+x-dependencies: &dependencies
+  postgres: {condition: service_healthy}
+  clickhouse: {condition: service_healthy}
+  minio: {condition: service_healthy}
+  redis: {condition: service_healthy}
+services:
+  web:
+    image: langfuse/langfuse:3.150.0
+    depends_on: *dependencies
+    ports: ["127.0.0.1:3082:3000"]
+    environment:
+      <<: *server
+      NEXTAUTH_SECRET: ${PL_AUTH:?}
+      LANGFUSE_INIT_ORG_ID: policylens
+      LANGFUSE_INIT_ORG_NAME: PolicyLens
+      LANGFUSE_INIT_PROJECT_ID: pl82
+      LANGFUSE_INIT_PROJECT_NAME: Local observations
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${PL_PUBLIC:?}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${PL_SECRET:?}
+      LANGFUSE_INIT_USER_EMAIL: owner@policylens.invalid
+      LANGFUSE_INIT_USER_NAME: Local operator
+      LANGFUSE_INIT_USER_PASSWORD: ${PL_LOGIN:?}
+      AUTH_DISABLE_SIGNUP: "true"
+  worker:
+    image: langfuse/langfuse-worker:3.150.0
+    depends_on: *dependencies
+    environment: *server
+  postgres:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_PASSWORD: ${PL_PG:?}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: redis:7.4.7-alpine
+    command: ["--requirepass","${PL_REDIS:?}","--maxmemory-policy","noeviction"]
+    volumes: ["queue:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      retries: 30
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8.12.129
+    environment:
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${PL_CH:?}
+    volumes: ["ch:/var/lib/clickhouse"]
+    healthcheck:
+      test: ["CMD-SHELL","wget -q -O- http://127.0.0.1:8123/ping"]
+      interval: 5s
+      retries: 30
+  minio:
+    image: cgr.dev/chainguard/minio@sha256:08a1e736f8d668f69ba57cd71c9b7fe10796ae4a33829f7b7af7c2a1dfa4185d
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && exec minio server --address ":9000" /data'
+    environment:
+      MINIO_ROOT_USER: pl82minio
+      MINIO_ROOT_PASSWORD: ${PL_S3:?}
+    volumes: ["s3:/data"]
+    healthcheck:
+      test: ["CMD","mc","ready","local"]
+      interval: 5s
+      retries: 30
+volumes:
+  pg:
+  queue:
+  ch:
+  s3:

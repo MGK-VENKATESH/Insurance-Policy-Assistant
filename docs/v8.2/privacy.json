@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-31T15:15:59.658380+00:00",
+  "private_canaries": 4,
+  "positive_control": true,
+  "offline_retries": 1,
+  "leaks": 0,
+  "checked": [
+    "local spool",
+    "ingestion payloads",
+    "Langfuse readback"
+  ],
+  "paths": [
+    "/ask",
+    "/api/ask",
+    "/api/converse",
+    "/ask"
+  ],
+  "status": [
+    200,
+    404,
+    200,
+    null
+  ]
+}

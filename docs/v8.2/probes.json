@@ -1,0 +1,200 @@
+{
+  "day": "2026-12-31",
+  "groups": {
+    "facts": 10,
+    "definitions": 10,
+    "visual": 10,
+    "routed": 10,
+    "coverage": 10,
+    "negative": 10
+  },
+  "metrics": {
+    "n": 60,
+    "p50": 45.69,
+    "p95": 2488.66,
+    "p99": 5628.4,
+    "probe_pass": 33,
+    "fallbacks": 0,
+    "errors": 0,
+    "actions": {
+      "answer": 23,
+      "abstain": 32,
+      "refuse": 5
+    },
+    "samples": {
+      "passed": 60
+    },
+    "attempts": 65,
+    "empty": 4,
+    "required": 26,
+    "unchecked": 0,
+    "retries": 15,
+    "missing_links": 0,
+    "incomplete": 0,
+    "unresolved": 0,
+    "matched": 32,
+    "ranked": 40,
+    "known": 18,
+    "hits": 16,
+    "timings": [
+      {
+        "stage": "bm25",
+        "n": 55,
+        "p50_ms": 0.08,
+        "p95_ms": 3.02
+      },
+      {
+        "stage": "colpali",
+        "n": 10,
+        "p50_ms": 398.65,
+        "p95_ms": 3065.38
+      },
+      {
+        "stage": "daily",
+        "n": 8,
+        "p50_ms": 90.74,
+        "p95_ms": 777.52
+      },
+      {
+        "stage": "dense",
+        "n": 55,
+        "p50_ms": 3.85,
+        "p95_ms": 744.23
+      },
+      {
+        "stage": "elapsed",
+        "n": 2,
+        "p50_ms": 81.29,
+        "p95_ms": 128.66
+      },
+      {
+        "stage": "finish",
+        "n": 60,
+        "p50_ms": 0.03,
+        "p95_ms": 0.12
+      },
+      {
+        "stage": "grade",
+        "n": 65,
+        "p50_ms": 0.11,
+        "p95_ms": 0.25
+      },
+      {
+        "stage": "hybrid",
+        "n": 45,
+        "p50_ms": 17.48,
+        "p95_ms": 1107.98
+      },
+      {
+        "stage": "inspect",
+        "n": 65,
+        "p50_ms": 0.11,
+        "p95_ms": 19.9
+      },
+      {
+        "stage": "region_selection",
+        "n": 10,
+        "p50_ms": 6.85,
+        "p95_ms": 22.77
+      },
+      {
+        "stage": "retrieve",
+        "n": 65,
+        "p50_ms": 21.96,
+        "p95_ms": 2350.28
+      },
+      {
+        "stage": "retry_query",
+        "n": 15,
+        "p50_ms": 0.02,
+        "p95_ms": 0.05
+      },
+      {
+        "stage": "route_input",
+        "n": 60,
+        "p50_ms": 0.19,
+        "p95_ms": 0.63
+      },
+      {
+        "stage": "rrf",
+        "n": 55,
+        "p50_ms": 0.03,
+        "p95_ms": 0.04
+      },
+      {
+        "stage": "table",
+        "n": 16,
+        "p50_ms": 0.55,
+        "p95_ms": 18.34
+      },
+      {
+        "stage": "tinybert",
+        "n": 55,
+        "p50_ms": 5.68,
+        "p95_ms": 55.51
+      },
+      {
+        "stage": "vision",
+        "n": 8,
+        "p50_ms": 1630.01,
+        "p95_ms": 3929.75
+      }
+    ],
+    "models": {
+      "SmolVLM": 8
+    },
+    "external_usd": 0.0,
+    "tokens": {
+      "input_tokens": {
+        "total": 0,
+        "reported": 0
+      },
+      "output_tokens": {
+        "total": 0,
+        "reported": 0
+      },
+      "image_tokens": {
+        "total": 1024.0,
+        "reported": 8
+      }
+    }
+  },
+  "failed": [
+    "PL82-03",
+    "PL82-04",
+    "PL82-06",
+    "PL82-08",
+    "PL82-11",
+    "PL82-12",
+    "PL82-13",
+    "PL82-14",
+    "PL82-15",
+    "PL82-16",
+    "PL82-17",
+    "PL82-19",
+    "PL82-20",
+    "PL82-21",
+    "PL82-27",
+    "PL82-39",
+    "PL82-40",
+    "PL82-41",
+    "PL82-42",
+    "PL82-43",
+    "PL82-44",
+    "PL82-45",
+    "PL82-46",
+    "PL82-47",
+    "PL82-48",
+    "PL82-49",
+    "PL82-50"
+  ],
+  "routes": {
+    "hybrid": 30,
+    "visual": 10,
+    "sql": 8,
+    "duration": 2,
+    "refuse": 5,
+    "personal": 5
+  },
+  "scope": "Synthetic ASGI /ask with reusable vision worker"
+}

@@ -1,0 +1,23 @@
+{
+  "count": 30,
+  "paired_equal": 30,
+  "failed": {
+    "T13-08": "source alignment"
+  },
+  "prior": {
+    "ndcg10": 0.8461673061033989,
+    "ranked": 18,
+    "p99_ms": 36204.58
+  },
+  "off": {
+    "ndcg10": 0.8461673061033989,
+    "ranked": 18,
+    "p99_ms": 13676.07
+  },
+  "on": {
+    "ndcg10": 0.8461673061033989,
+    "ranked": 18,
+    "p99_ms": 13756.36
+  },
+  "scope": "Draft workflow comparison, alternating first arm, shared model caches, no HTTP"
+}
