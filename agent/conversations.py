@@ -13,6 +13,7 @@ class Prompt(BaseModel):
     model_config=ConfigDict(str_strip_whitespace=True,extra='forbid')
     question:str=Field(min_length=2,max_length=800)
     interactive:bool=False
+    visual:bool=False
     assistant_mode:Literal['automatic','comparison','manual']='automatic'
     size:int=Field(default=256,ge=32,le=512)
     overlap:int=Field(default=32,ge=0,le=256)
@@ -128,6 +129,8 @@ def attach(app,sql,lock,settings):
     ephemeral={}
     @app.post('/api/converse')
     async def converse(x:Prompt,request:Request):
+        if x.visual and (not x.interactive or x.assistant_mode != 'automatic' or x.upload or x.other or x.methods or x.solo):
+            raise HTTPException(422,'Visual search needs Automatic chat and one library edition.')
         if not x.interactive:
             clean,_,problem=selection.validate(x.model_dump())
             if problem:raise HTTPException(422,problem)
@@ -168,7 +171,12 @@ def attach(app,sql,lock,settings):
                 else:ctx=await asyncio.to_thread(routing.route,x,prev,cfg)
                 if x.interactive and not x.methods:
                     from agent import interactive as ui,comparison
-                    if ctx['route']=='social' or x.question.lower().strip('!. ') in ('ok','okay','how are you','nice','cool','great'):
+                    if ctx['route']=='visual':
+                        from agent.visual7 import answer as visual_answer
+                        yield packet(progress='Searching this edition and reading the selected page locally…')
+                        item=await asyncio.to_thread(visual_answer,ctx['policies'][0],x.question)
+                        ctx.update(status=item['status'],message=item['message'],visual=item)
+                    elif ctx['route']=='social' or x.question.lower().strip('!. ') in ('ok','okay','how are you','nice','cool','great'):
                         ctx.update(route='social',status='answer',requires_retrieval=False,message='')
                         yield packet(progress='Writing a reply with the local model…')
                         try:
@@ -234,6 +242,9 @@ def attach(app,sql,lock,settings):
             ctx['references']=[u['id'] for r in runs for d in r['documents'] for u in d['citations']]
             if ctx.get('room'):
                 ctx['references']=[source['id'] for source in ctx['room']['sources']]
+            if ctx.get('visual'):
+                v=ctx['visual']
+                ctx['references']=[r['id'] for r in [v.get('citation'),*v.get('exclusions',[])] if r]
             if 'state' in ctx:ctx['state']['references']=ctx['references']
             turn=dict(resources=dict(cpu_seconds=time.process_time()-cpu,rss_mb=psutil.Process().memory_info().rss/1e6),thread=key,persisted=bool(cfg['persist'] and not x.methods and key not in ephemeral),id=uuid.uuid4().hex,time=datetime.now().isoformat(timespec='milliseconds'),snapshot=dialog.live.snap,question=x.question,input=x.model_dump(),previous=prev,context=ctx,status=status,runs=runs,error=failure,ms=dialog.elapsed(start))
             if not x.methods and not turn['persisted']:

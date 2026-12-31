@@ -1,0 +1,62 @@
+{
+  "snapshot": "4cf379a7671f",
+  "backend": "metal",
+  "verified": true,
+  "editions": 274,
+  "expected_pages": 5822,
+  "missing_pages_for": [],
+  "totals": {
+    "page_images": 5822,
+    "docling_pages": 195,
+    "sparse_candidates": 74,
+    "indexed_editions": 6,
+    "indexed_pages": 195,
+    "index_bytes": 25884690,
+    "ocr_pages_with_text": 63,
+    "out_of_bounds_cells": 0,
+    "cell_text_mismatches": 0
+  },
+  "sources": {
+    "release": {
+      "kinds": {
+        "benefit_table": 1432,
+        "exclusion_list": 80,
+        "figure": 43,
+        "scan": 2,
+        "table": 768,
+        "waiting_period_table": 8
+      },
+      "tables": 2288,
+      "rows": 26281,
+      "cells": 61861,
+      "with_units": 4809,
+      "spanning": 5368
+    },
+    "docling": {
+      "kinds": {
+        "benefit_table": 82,
+        "caption": 1,
+        "definition": 303,
+        "exclusion_list": 186,
+        "figure": 12,
+        "footnote": 1,
+        "list_item": 1416,
+        "page_footer": 3,
+        "section_header": 307,
+        "table": 22,
+        "text": 680,
+        "waiting_period_table": 1
+      },
+      "tables": 111,
+      "rows": 1571,
+      "cells": 3873,
+      "with_units": 429,
+      "spanning": 58
+    },
+    "native": {
+      "definition": 6796,
+      "exclusion_list": 3301,
+      "paragraph": 88093
+    }
+  }
+}

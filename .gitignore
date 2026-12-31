@@ -24,6 +24,7 @@ docs/ocr/*.txt
 eval/**/*.jsonl
 eval/*.jsonl
 eval/**/*.csv
+!eval/v7/questions.csv
 eval/reports/
 eval/v2/reports/
 notebooks/*.ipynb

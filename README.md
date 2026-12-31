@@ -1,11 +1,13 @@
-# PolicyLens V6.5 | Active development workspace
+# PolicyLens V7.0 | Active development workspace
 
-This is the original V6.5 dashboard and the only workspace for future development. No V7.0–V10.0 implementation was started at the split.
+The development dashboard adds **Visual search** inside **AI Assistant → Automatic**. Choose an exact library edition, ask a question and open the highlighted source. The native release contains 5,822 page images. Docling and ColPali coverage expands by completed edition. Use `bash ops/v7_build.sh status` to check the current counts.
+
+[V7 setup, use and independent review](docs/v7/README.md) · [Parsing quality and measured results](docs/v7/REPORT.md) · [ADR-003](docs/v7/ADR-003.md) · [40 draft cases](eval/v7/questions.csv)
 
 | Project version | Scope | Purpose |
 | --- | --- | --- |
 | CO3 · V6.5.0 · `co3-frozen` | CO1–CO3, snapshot `4cf379a7671f` | Faculty demonstration and preservation of the evidence at the checkpoint |
-| Development · V6.5.0 at the split · `main` | Same baseline, with later work confined to this tree | Ongoing development, experiments, fixes and future human review |
+| Development · V7.0.0 · `main` | V6.5 plus visual document retrieval, SQL cells and highlighted evidence | Active development, evaluation and future human review |
 
 | Local resource | CO3 | Development |
 | --- | --- | --- |
@@ -19,7 +21,7 @@ This is the original V6.5 dashboard and the only workspace for future developmen
 
 Resolve every relative path inside its own project root. Each folder owns its Git repository, Python environments, `config/`, `data/`, `.runtime/`, `eval/`, `notebooks/`, `docs/` and `web/`. The single dashboard retains the assistant, room and ICU evidence in chat, the policy tools, research views, settings and review workspace.
 
-The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The application still reports version 6.5.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
+The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The frozen submission reports 6.5.0. The development server reports 7.0.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
 
 ### Run the active dashboard
 
@@ -31,10 +33,10 @@ unset POLICY_DB POLICY_REVIEW_DIR POLICY_PORT OLLAMA_HOST OLLAMA_MODELS HF_HOME 
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 curl -fsS http://127.0.0.1:11434/api/tags
 bash ops/graph.sh status || bash ops/graph.sh start
-bash ops/v65_serve.sh
+bash ops/v7_serve.sh
 ```
 
-Wait for Uvicorn and open [the development dashboard](http://127.0.0.1:8130/). In another terminal run `curl -fsS http://127.0.0.1:8130/health`. Confirm version 6.5.0, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Press Control+C in the serving terminal. If you started this project's graph, then run `bash ops/graph.sh stop` there.
+Wait for Uvicorn and open [the development dashboard](http://127.0.0.1:8130/). In another terminal run `curl -fsS http://127.0.0.1:8130/health`. Confirm version 7.0.0, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Press Control+C in the serving terminal. If you started this project's graph, then run `bash ops/graph.sh stop` there.
 
 Keep all future changes and reviewer submissions here. Do not check out the academic tag over this working directory. The CO3 dashboard runs from its own complete folder with `bash ops/co3.sh` and its own local models.
 
@@ -44,7 +46,7 @@ The installed environment uses Homebrew Python 3.11.11, Java 21, Neo4j Community
 
 Keep the installed Homebrew Python and the two folder names in place. Virtual environments have absolute launchers. Use one prepared server at a time on this 8 GB Mac to limit memory pressure. Both copies are on one disk. Store an additional encrypted copy on a separate device for disk failure protection.
 
-### Verification on 30 December 2026
+### V6.5 checkpoint verification on 30 December 2026
 
 | Check | Development | CO3 |
 | --- | --- | --- |

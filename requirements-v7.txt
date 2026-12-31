@@ -1,0 +1,14 @@
+docling==2.41.0
+docling-core==2.44.1
+docling-ibm-models==3.8.1
+docling-parse==4.2.3
+colpali-engine==0.3.10
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.51.3
+numpy==1.26.4
+pillow==11.3.0
+pymupdf==1.26.4
+sentencepiece==0.2.3
+opencv-python-headless==4.11.0.86
+mlx==0.31.2; sys_platform == "darwin" and platform_machine == "arm64"

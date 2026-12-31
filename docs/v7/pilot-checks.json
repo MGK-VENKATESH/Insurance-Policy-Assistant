@@ -1,0 +1,115 @@
+{
+  "performance": {
+    "edition_count": 6,
+    "pages": 195,
+    "min_page_mean_cosine": 0.9999775290489197,
+    "total_image_encoding_seconds": 565.798,
+    "median_image_seconds": 2.817,
+    "median_warm_page_rank_seconds": 0.07365,
+    "max_warm_page_rank_seconds": 0.5737
+  },
+  "chat": [
+    {
+      "policy": "46915f85ad9db8",
+      "route": "visual",
+      "status": "answer",
+      "region": "46915f85ad9db8:page:8:table:0",
+      "row": 1,
+      "col": 2,
+      "method": "ColPali v1.3 \u00b7 metal \u00b7 page search",
+      "pages": [
+        9,
+        8,
+        6,
+        11,
+        7
+      ],
+      "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+      "scenario": "room rate and daily calculation"
+    },
+    {
+      "policy": "46915f85ad9db8",
+      "route": "visual",
+      "status": "answer",
+      "region": "46915f85ad9db8:page:8:table:0",
+      "row": 1,
+      "col": 2,
+      "method": "ColPali v1.3 \u00b7 metal \u00b7 page search",
+      "pages": [
+        8,
+        9,
+        7,
+        11,
+        10
+      ],
+      "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+      "scenario": "ICU and shared limit"
+    },
+    {
+      "policy": "46915f85ad9db8",
+      "route": "room_table",
+      "status": "clarify",
+      "region": null,
+      "row": null,
+      "col": null,
+      "method": null,
+      "pages": null,
+      "reader": null,
+      "scenario": "missing sum insured"
+    },
+    {
+      "policy": "23c7acff75957f",
+      "route": "visual",
+      "status": "answer",
+      "region": "23c7acff75957f:page:53:table:0",
+      "row": 3,
+      "col": 2,
+      "method": "ColPali v1.3 \u00b7 metal \u00b7 page search",
+      "pages": [
+        53,
+        26,
+        10,
+        24,
+        25
+      ],
+      "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+      "scenario": "waiting period with newborn exception"
+    },
+    {
+      "policy": "46915f85ad9db8",
+      "route": "visual",
+      "status": "answer",
+      "region": "46915f85ad9db8:page:9:table:0",
+      "row": 8,
+      "col": 1,
+      "method": "ColPali v1.3 \u00b7 metal \u00b7 page search",
+      "pages": [
+        9,
+        11,
+        26,
+        24,
+        25
+      ],
+      "reader": "SmolVLM \u00b7 matching transcription",
+      "scenario": "procedure cell"
+    },
+    {
+      "policy": "0cbb29a799a24e",
+      "route": "visual",
+      "status": "answer",
+      "region": "0cbb29a799a24e:page:10:docling:138",
+      "row": null,
+      "col": null,
+      "method": "ColPali v1.3 \u00b7 metal \u00b7 page search",
+      "pages": [
+        10,
+        8,
+        53,
+        50,
+        4
+      ],
+      "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+      "scenario": "differential billing note"
+    }
+  ]
+}

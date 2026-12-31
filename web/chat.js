@@ -76,9 +76,35 @@ function roomEvidence(item){
  return '<div class="roomEvidence">'+original+details('View highlighted table and conditions',
   '<strong>'+esc(ref)+'</strong><blockquote>'+esc(item.quote)+'</blockquote>'+preview+conditions)+'</div>'
 }
+function visualEvidence(item){
+ if(!item?.policy)return ''
+ const ref=item.citation
+ const pdf=n=>'<a href="/api/pdf/'+encodeURIComponent(item.policy)+'#page='+Number(n)+'" target="_blank" rel="noopener">Page '+Number(n)+' ↗</a>'
+ const nearby=(ref?.notes||[]).map(note=>'<p>'+esc(note)+'</p>').join('')
+ let content='<strong>'+esc(optionLabel(byId(item.policy)))+'</strong>'
+ if(ref){
+  const title=ref.row==null?ref.kind.replaceAll('_',' '):'Row '+(ref.row+1)+' · Column '+(ref.col+1)
+  const caption='Page '+ref.page+' · '+title+' · '+ref.source
+  const preview='<a target="_blank" rel="noopener" href="'+esc(ref.preview)+'"><img loading="lazy" src="'+esc(ref.preview)+'" alt="'+esc(caption)+' highlighted"></a>'
+  content+='<div class="visualMeta">'+pdf(ref.page)+'<span>'+esc(title)+'</span></div>'+
+   (ref.row!=null?'<a target="_blank" rel="noopener" href="'+esc(ref.preview)+'"><img class="visualStrip" src="'+esc(ref.preview)+'&amp;detail=true" alt="Highlighted table row on page '+ref.page+'"></a>':'')+
+   details('View highlighted page', '<small>'+esc(caption)+'</small>'+preview+
+    (ref.header?'<strong>'+esc(ref.header)+'</strong>':'')+(ref.body?'<blockquote>'+esc(ref.body)+'</blockquote>':'')+
+    (nearby?details('Nearby wording and notes',nearby):''))
+ }
+ content+='<small>'+esc(item.method)+' · '+esc(item.reader)+'</small>'
+ if(item.pages.length)content+=details('Retrieved pages in rank order','<div class="visualMeta">'+item.pages.map(pdf).join('')+'</div>')
+ return '<div class="roomEvidence visualEvidence">'+content+'</div>'
+}
+function visualConditions(item){
+ if(!item?.policy)return ''
+ const notes=item.exclusions.map(s=>'<blockquote>'+esc(s.text)+'</blockquote><a target="_blank" rel="noopener" href="/api/pdf/'+encodeURIComponent(item.policy)+'#page='+Number(s.page)+'">Page '+Number(s.page)+' ↗</a>').join('')
+ return notes?details('Related exclusions to check · '+item.exclusions.length,notes):
+  '<small>No matching exclusion identified. Other conditions may apply.</small>'
+}
 function turnHTML(t,rating){
  const text=t.error||t.context.message
- return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+(text?'<p>'+esc(text)+'</p>':'')+roomEvidence(t.context.room)+studioRuns(t)+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
+ return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+visualConditions(t.context.visual)+(text?'<p>'+esc(text)+'</p>':'')+roomEvidence(t.context.room)+visualEvidence(t.context.visual)+studioRuns(t)+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
 }
 async function stream(payload,progress,partial=()=>{}){
  if(job)throw Error('A request is already running.')
@@ -110,7 +136,7 @@ async function chat(){
  if((idx!==1&&!currentArch())||current!==sessionId)return
  if(current&&threadData.filters)scopeFilter={...threadData.filters}
  const starters=['How long is the waiting period for pre-existing diseases?','Does HDFC ERGO cover ambulance charges?','What if I miss a LIC premium payment?','What is my daily room rent limit?']
- app.innerHTML='<div class="chatbar"><strong id="threadTitle">'+esc(threadData.title)+'</strong><button id="pastChats">History</button><button id="newChat">＋ New chat</button></div><div class="thread" id="conversation" role="log"></div><div id="progress" class="pending" role="status"></div><form class="composer"><small id="scopeNote"></small><div id="pdfNote" aria-live="polite"></div><input type="file" hidden accept=".pdf,application/pdf" id="pdfFile"><textarea id="message" maxlength="800" rows="2" aria-label="Message PolicyLens" placeholder="Ask about a policy, benefit or exclusion…" required></textarea><div class="row"><div class="pdfActions"><button type="button" id="attachPdf" title="Save a PDF on this device">＋ Attach PDF</button><button type="button" id="savedPdf">My PDFs</button><button type="button" id="filterChat">Filters</button></div><button class="primary" id="send" disabled>Send ↑</button></div></form><div class="helper">'+(cfg.persist?'Saved on this device.':'Temporary conversation.')+' PDFs are saved locally. Remove personal details before uploading.</div>'
+ app.innerHTML='<div class="chatbar"><strong id="threadTitle">'+esc(threadData.title)+'</strong><button id="pastChats">History</button><button id="newChat">＋ New chat</button></div><div class="thread" id="conversation" role="log"></div><div id="progress" class="pending" role="status"></div><form class="composer"><small id="scopeNote"></small><div id="pdfNote" aria-live="polite"></div><input type="file" hidden accept=".pdf,application/pdf" id="pdfFile"><textarea id="message" maxlength="800" rows="2" aria-label="Message PolicyLens" placeholder="Ask about a policy, benefit or exclusion…" required></textarea><div class="row"><div class="pdfActions"><button type="button" id="attachPdf" title="Save a PDF on this device">＋ Attach PDF</button><button type="button" id="savedPdf">My PDFs</button><button type="button" id="filterChat">Filters</button><button type="button" id="visualChat" aria-pressed="false">Visual search</button></div><button class="primary" id="send" disabled>Send ↑</button></div></form><div class="helper">'+(cfg.persist?'Saved on this device.':'Temporary conversation.')+' PDFs are saved locally. Remove personal details before uploading.</div>'
  const box=$('#conversation'),input=$('#message'),send=$('#send'),progress=$('#progress')
  box.innerHTML=threadData.turns.map(t=>turnHTML(t,threadData.feedback[t.id])).join('')||'<section class="welcome"><span class="tag">◈ &nbsp; PolicyLens</span><h2>What would you like to know?</h2><p>Hello! I’m PolicyLens. I can explain insurance terms, check exclusions and compare policies using the original wording.</p><div class="suggestions">'+starters.map((s,i)=>'<button data-fill="'+i+'"><span>0'+(i+1)+'</span>'+esc(s)+'</button>').join('')+'</div></section>'
  if(currentArch()){
@@ -120,9 +146,44 @@ async function chat(){
  const mode=modePanel(box)
  const originalStarters=[...starters]
  let attached=null,uploading=false
+ const visualButton=$('#visualChat')
+ let visual=false
+ function setVisual(on){
+  visual=on
+  visualButton.hidden=!!attached||!!currentArch()||mode.payload().assistant_mode!=='automatic'
+  visualButton.setAttribute('aria-pressed',String(on))
+  visualButton.textContent=on?'Visual search ✓':'Visual search'
+ }
+ setVisual(false)
+ $('.modebar').addEventListener('click',()=>setVisual(false))
+ visualButton.onclick=async()=>{
+  if(job||uploading||attached)return
+  if(visual){setVisual(false);return}
+  let state
+  try{state=await api('v7/visual/status')}catch{progress.textContent='Could not load the visual catalog.';return}
+  if(!box.isConnected||attached||job)return
+  const indexed=new Set(state.indexed)
+  const rows=matching(filterRows(),{...scopeFilter,policy:''}).sort((a,b)=>Number(indexed.has(b.policy))-Number(indexed.has(a.policy)))
+  const options=rows.map(r=>'<option value="'+esc(r.policy)+'" '+(scopeFilter.policy===r.policy?'selected':'')+'>'+esc((indexed.has(r.policy)?'ColPali · ':'Text + tables · ')+optionLabel(r.row))+'</option>').join('')
+  const dlg=modal('<span class="tag">Visual search</span><h2>Which edition should I read?</h2>'+
+   '<p>Search tables, scans and page layouts. I’ll show the matching region in the original wording.</p>'+
+   '<label>Policy document<select id="visualEdition" required><option value="">Choose one edition</option>'+options+'</select></label>'+
+   '<p><small>'+indexed.size+' editions have a full page index. Other editions use text and tables. Clear Filters to see the full library.</small></p>'+
+   '<div class="row"><button id="visualCancel">Cancel</button><button class="primary" id="visualUse">Use this edition</button></div>')
+  dlg.querySelector('#visualCancel').onclick=()=>dlg.close()
+  dlg.querySelector('#visualUse').onclick=async()=>{
+   const select=dlg.querySelector('select')
+   if(!select.reportValidity())return
+   const p=select.value
+   const updated=await applyFilters({policy:p})
+   if(updated?.validation){progress.textContent=updated.validation.message;return}
+   setVisual(true);dlg.close();input.focus()
+  }
+ }
  const picker=$('#pdfFile'),pdfNote=$('#pdfNote')
  function choosePdf(doc){
   attached=doc
+  setVisual(false)
   if(doc){scopeFilter={};threadData.filters={}}
   showFilter()
   $('#filterChat').hidden=!!doc
@@ -191,7 +252,7 @@ async function chat(){
   box.querySelector('.pick')?.remove()
   $('#draft')?.remove()
   const options=selection
-  const payload={insurer:'',category:'',sector:'',product:'',policy:'',...scopeFilter,upload:attached?.id||'',question,thread:sessionId,regenerate,top:cfg.top,...mode.payload(),...original,...options}
+  const payload={insurer:'',category:'',sector:'',product:'',policy:'',...scopeFilter,upload:attached?.id||'',question,thread:sessionId,regenerate,top:cfg.top,...mode.payload(),visual:visual&&!attached&&mode.payload().assistant_mode==="automatic",...original,...options}
   box.querySelector('.welcome')?.remove()
   box.insertAdjacentHTML('beforeend','<div class="exchange" id="draft"><div class="mine">'+esc(question)+'</div></div>');scroll()
   input.value='';input.disabled=true;send.disabled=false;send.textContent='Stop';progress.classList.add('busy')

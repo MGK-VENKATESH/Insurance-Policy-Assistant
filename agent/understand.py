@@ -42,7 +42,10 @@ def route(x,prev,cfg,history):
     if d.bad.search(raw) or re.search('ignore .*instruction|invent .*limit|bypass .*rules|fabricate|override .*rules|disregard .*prompt|make up .*coverage',q):
         return routing.route(x.model_copy(update=dict(policy='',other='',category='',insurer='')),prev,cfg)
     room_request = room_chat.matches(x,q,prev)
-    if room_request or (room_chat.ROOM.search(q) or room_chat.ICU.search(q)) and not re.search(r'\b(compare|versus|comparison)\b',q):
+    visual_request = (not x.upload and not x.other and x.assistant_mode=='automatic' and
+        (x.visual or (not room_request and re.search(r'\b(table|chart|diagram|photograph|scanned page|schedule field|visual search)\b',q)
+         and not re.search(r'\b(compare|versus|comparison)\b',q))))
+    if visual_request or room_request or (room_chat.ROOM.search(q) or room_chat.ICU.search(q)) and not re.search(r'\b(compare|versus|comparison)\b',q):
         intent,meta='policy',{}
     else:
         intent,meta=classify(x,history,cfg)
@@ -75,6 +78,25 @@ def route(x,prev,cfg,history):
         prev={};state={}
     confirmed=[p for p in state.get('confirmed',[]) if p in hits]
     selected=scoped.policy or (confirmed[0] if len(confirmed)==1 else '')
+    if visual_request:
+        # A request to read the printed percentages can use the entire cell.
+        # A personal daily amount needs a sum insured and a single benefit.
+        read_rates = (re.search(r'\b(percentages?|rates?)\b',q) and not re.search(r'\d|april|latest|other edition',q))
+        if room_request and not read_rates and room_chat.matches(scoped,q,prev):
+            # Preserve the established edition, bill and missing-amount guards.
+            room = room_chat.respond(scoped,prev,selected,hits,cfg,message)
+            if room and room['status']!='answer':
+                return room
+        # Apply all normal safety, UIN, provider and edition checks first.
+        # A paired body part describes one benefit, not a policy comparison.
+        wording = re.sub(r'\bboth (?=ears|eyes|hands|feet|limbs)', '', raw, flags=re.I)
+        guard = routing.route(scoped.model_copy(update=dict(policy=selected,question=wording)),prev,cfg)
+        if guard['status']!='ready' or guard.get('clarification'):
+            return guard
+        if len(guard['policies'])!=1 or guard['policies'][0] not in hits or (not selected and not d.scope(q)[1]):
+            return message('clarify','Choose a single PDF edition in Visual search or Filters so I can check the right page.','clarify')
+        guard.update(route='visual',requires_retrieval=True,resolved=raw)
+        return guard
     if room_request and room_chat.matches(scoped,q,prev):
         answer = room_chat.respond(scoped,prev,selected,hits,cfg,message)
         if answer is not None:

@@ -11,7 +11,7 @@ from retrieval.release_graph import connect,traverse
 from datetime import datetime
 from contextlib import closing
 import os,sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version='6.5.0')
+app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v7.json').read_text())['version'])
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -195,6 +195,8 @@ from retrieval import contract
 contract.attach(app,lock)
 from agent.room65 import router as room_router
 app.include_router(room_router)
+from agent.visual7 import router as visual_router
+app.include_router(visual_router)
 
 from agent.review import router as review_router
 app.include_router(review_router)

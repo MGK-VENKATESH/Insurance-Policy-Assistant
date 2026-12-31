@@ -42,7 +42,7 @@ const {chromium}=require('playwright'), fs=require('fs'),assert=require('assert'
   assert(report.includes(String(current.batched.tiny_miss.p99_ms)))
   assert(report.includes('Current server'))
   const health=await (await page.request.get(new URL('/health',page.url()).href)).json()
-  assert.equal(health.version,'6.5.0')
+  assert.equal(health.version,'7.0.0')
   assert(report.includes(health.library_prepared?'Library prepared at startup':'Library loaded on demand'))
   for(const mode of ['hybrid_miss','bge_miss','hybrid_repeat','bge_repeat']){
    assert(report.includes(String(load.current[mode].p99_ms)))

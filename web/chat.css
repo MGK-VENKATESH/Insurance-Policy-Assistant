@@ -91,3 +91,12 @@ nav details button{padding:8px 10px}
 .roomEvidence>details{background:var(--card);border:1px solid var(--line);border-radius:12px}
 .roomEvidence>details[open]>summary{margin-bottom:12px}
 .reply [data-choice]{display:block;max-width:100%;margin:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#visualChat[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+#visualEdition{display:block;width:100%;min-width:0;margin-top:6px;text-overflow:ellipsis}
+.visualEvidence{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.visualEvidence>*{min-width:0}
+.visualEvidence>small{color:var(--mut)}
+.visualMeta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.visualMeta span{font-size:13px;color:var(--mut)}
+.visualEvidence img{cursor:zoom-in}
+@media(max-width:540px){.composer .row{gap:6px}.composer .pdfActions{max-width:100%;gap:4px}}
