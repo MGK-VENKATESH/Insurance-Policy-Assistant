@@ -94,8 +94,8 @@ class Encoder:
             x=x+self.attention(norm(x,p+"layer_norm1"),p+"self_attn.",True)
             z=self.linear(norm(x,p+"layer_norm2"),p+"mlp.fc1")
             x=x+self.linear(nn.gelu_approx(z),p+"mlp.fc2")
-            if i%4==3:
-                mx.eval(x)
+            # Let Metal queue vision blocks. The first language sync also
+            # consumes the projected image, so no CPU barrier is needed here.
         return self.linear(norm(x,VIS+"post_layernorm"),"model.multi_modal_projector.linear")
 
     def encode(self,question=None,image=None):
@@ -118,7 +118,9 @@ class Encoder:
             z=norm(x,p+"post_attention_layernorm")
             h=nn.gelu_approx(self.linear(z,p+"mlp.gate_proj"))*self.linear(z,p+"mlp.up_proj")
             x=x+self.linear(h,p+"mlp.down_proj")
-            mx.eval(x)
+            # Three syncs instead of one per layer. The last releases intermediates.
+            if i in (1,9,17):
+                mx.eval(x)
         x=self.linear(norm(x,LANG+"norm"),"custom_text_proj")[0].astype(mx.float32)
         return np.array(x/mx.linalg.norm(x,axis=-1,keepdims=True))
 

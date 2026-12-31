@@ -180,3 +180,18 @@ def test_recovered_ocr_cells():
             assert ref["label"]=="37" and ref["col"]==3 and ref["source"]=="ocr"
             ref=evidence(db,p,"What is treatment number 16?",[(19,1.0)])
             assert "Homologous Bone Grafts" in ref["body"]
+def test_ambiguous_ocr_table_provides_page_instead_of_uncertain_numbers(monkeypatch):
+    with connect() as db:
+        sample=db.execute("""SELECT policy,page,count(*) FROM regions WHERE kind='unresolved_table'
+                             GROUP BY policy,page ORDER BY count(*) DESC LIMIT 1""").fetchone()
+    if not sample:
+        pytest.skip("Needs a flagged table")
+    p,n,count=sample
+    prevent=lambda *args: pytest.fail("Ambiguous numeric evidence must stop before vision transcription")
+    monkeypatch.setattr(v,"worker",prevent)
+    monkeypatch.setattr(v,"indexed",lambda p:False)
+    monkeypatch.setattr(v,"evidence",lambda *a:{"page":n})
+    result=v.answer(p,"Which percentage appears in this table?")
+    assert result["status"]=="insufficient"
+    assert result["citation"]["page"]==n and len(result["other_regions"])==count-1
+    assert result["reader"]=="Unverified table layout"

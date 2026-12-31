@@ -92,6 +92,10 @@ function visualEvidence(item){
     (ref.header?'<strong>'+esc(ref.header)+'</strong>':'')+(ref.body?'<blockquote>'+esc(ref.body)+'</blockquote>':'')+
     (nearby?details('Nearby wording and notes',nearby):''))
  }
+ for(const [index,other] of (item.other_regions||[]).entries()){
+  content+=details('Additional table '+(index+2)+' · page '+Number(other.page),
+   '<a target="_blank" rel="noopener" href="'+esc(other.preview)+'"><img loading="lazy" src="'+esc(other.preview)+'" alt="Additional highlighted table"></a>')
+ }
  content+='<small>'+esc(item.method)+' · '+esc(item.reader)+'</small>'
  if(item.pages.length)content+=details('Retrieved pages in rank order','<div class="visualMeta">'+item.pages.map(pdf).join('')+'</div>')
  return '<div class="roomEvidence visualEvidence">'+content+'</div>'

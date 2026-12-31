@@ -31,9 +31,10 @@ def indexed(p):
 @router.get("/status")
 def status():
     ready = []
-    parsed = images = 0
+    parsed = images = unresolved = 0
     if CATALOG.exists():
         with connect() as db:
+            unresolved = db.execute("SELECT count(*) FROM regions WHERE kind='unresolved_table'").fetchone()[0]
             for p, count, docling in db.execute(
                 "SELECT policy,count(*),sum(parser='docling') FROM pages GROUP BY policy"):
                 if p in POLICIES:
@@ -43,7 +44,7 @@ def status():
                         ready.append(p)
     return dict(snapshot=SNAP, backend=BACKEND, pages=images, docling_pages=parsed,
                 indexed=ready, indexed_pages=sum(POLICIES[p]["pages"] for p in ready),
-                runtime=PYTHON.is_file())
+                runtime=PYTHON.is_file(), unresolved_tables=unresolved)
 
 
 def worker(module, payload):
@@ -181,6 +182,19 @@ def lookup(db,p,question):
                   exclusions=related, reader="No visual readback")
     computed = calculation(db,p,question,pages)
     hit = computed[0] if computed else evidence(db,p,question,pages)
+    # Do not present an unstructured OCR number as a verified table value.
+    # An uncertain layout may include two tables with different options.
+    if not computed and (not hit or "row" not in hit):
+        likely_page = pages[0][0] if pages else None
+        for n in dict.fromkeys([hit["page"] if hit else None, likely_page]):
+            if not n:
+                continue
+            pending = db.execute("""SELECT id FROM regions WHERE policy=? AND page=?
+                AND kind='unresolved_table' ORDER BY id""",(p,n)).fetchall()
+            if pending and (not hit or n==hit["page"] or re.search(r"\b(?:factor|table|grid|column|row|percentage|rate)\b",question,re.I)):
+                refs = [citation(db,locate(db,item[0])) for item in pending]
+                result.update(citation=refs[0],other_regions=refs[1:], reader="Unverified table layout")
+                return dict(result,status="insufficient",message=f"The table on page {n} needs a visual check. I can’t reliably align its columns. Check the highlighted region and column headings in the original PDF.")
     if not hit:
         return dict(result,status="insufficient",message="I couldn’t isolate a reliable answer. Specify the benefit, plan tier and sum insured, or check the original pages.")
     ref = citation(db,hit)

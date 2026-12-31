@@ -39,6 +39,7 @@ bash ops/v7_serve.sh
 | `bash ops/v7_build.sh setup` | Create the isolated Python 3.11 environment, install V7 requirements, download four pinned model repositories and prepare local MLX weights. Internet is required for this setup. |
 | `bash ops/v7_build.sh pilot` | Render and verify the active release, OCR low-text pages, then process and evaluate the six complete pilot editions. |
 | `bash ops/v7_build.sh expand` | Resume missing Docling editions and then missing ColPali pages. Requires an existing visual catalog and page images. The final integrity report goes to `.runtime/v7/audit-full.json`. |
+| `caffeinate -i bash ops/v7_build.sh vectors` | On macOS, resume just the page index after every edition has a Docling layout. Prevent idle sleep only until this job and its audit exit. No display or permanent power setting changes. |
 | `bash ops/v7_build.sh all` | Run the release and OCR stages, full parsing/indexing, audit and 40-case evaluation sequentially. |
 | `bash ops/v7_build.sh pause` | Ask the parser to exit at an edition boundary or the encoder to exit at a page boundary. A new build clears the flag. |
 | `bash ops/v7_build.sh status` | Count coverage without running models. |
@@ -48,7 +49,7 @@ bash ops/v7_serve.sh
 To resume after a pause, interruption or reboot, use the same checkout and command. Keep the Mac awake and on power during the full expansion.
 
 ```bash
-nice -n 12 bash ops/v7_build.sh expand >>.runtime/v7/expand.log 2>&1
+caffeinate -i bash ops/v7_build.sh vectors >>.runtime/v7/expand.log 2>&1
 ```
 
 A file lock prevents a second builder. A committed Docling edition is skipped on resume. A verified existing vector is reused. A crash during a page write leaves a temporary file outside the active index. Check the latest run in the log for failures. Earlier failures remain recorded after retries. On a hash mismatch, check the active snapshot and restore the matching public artifact before continuing. Keep previous images, indexes and human labels intact.
@@ -59,6 +60,10 @@ A file lock prevents a second builder. A committed Docling edition is skipped on
 - `.runtime/v7/venv` uses [separate pins](../../requirements-v7.txt) for Docling 2.41, colpali-engine 0.3.10, PyTorch 2.6, Transformers 4.51.3 and SmolVLM. Pillow versions differ between environments. Keep these dependencies isolated. The local Apple Silicon run uses MLX 0.31.2. The optional `POLICY_VISUAL_BACKEND=torch` path needs substantially more memory, builds a separate index and remains untested on this Mac.
 - `.runtime/v7/<snapshot>/visual.sqlite` contains pages, regions, grids, row chunks and typed cells. Region coordinates use PDF points. PDF page numbers start at one. Stored row and column numbers start at zero, and the dashboard displays them starting at one.
 - Models and MLX weights occupied about 8.6 GiB locally. The V7 directory occupied about 12 GiB at pilot time, including runtime and downloads. The large jobs run sequentially. Public model revisions are in [ops/v7_models.py](../../ops/v7_models.py). All inference runs offline.
+
+## When a layout needs review
+
+The automatic layout pass covers 5,822 pages. A page may still contain a table whose columns overlap or cannot be confirmed. For these tables the assistant can show the affected regions and direct the reader to the original document. The [local inventory](../../.runtime/v7/4cf379a7671f/flagged-tables.csv) contains the edition, original page and preview URL for each flag. Run `.venv/bin/python -B -m visual.review` to refresh that inventory. Open the dashboard first so the links work. Save your notes separately because the inventory regenerates. Compare each original row label, heading, value, qualification and unit before using it. No reviewer decisions are written by the inventory export.
 
 ## Independent visual validation
 

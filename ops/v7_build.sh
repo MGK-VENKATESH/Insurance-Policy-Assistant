@@ -22,8 +22,8 @@ case "${1:-}" in
   audit) exec "$py" -m visual.audit --verify --backend "$backend" ;;
   status) exec "$py" -m visual.audit --backend "$backend" ;;
   pause) touch "$dir/pause"; echo 'Pause requested at the next page or edition boundary.'; exit ;;
-  pilot|all|expand|evaluate) ;;
-  *) echo 'Usage: bash ops/v7_build.sh setup|pilot|expand|all|pause|status|audit|evaluate'; exit 2 ;;
+  pilot|all|expand|vectors|evaluate) ;;
+  *) echo 'Usage: bash ops/v7_build.sh setup|pilot|expand|vectors|all|pause|status|audit|evaluate'; exit 2 ;;
 esac
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 "$vpy" -m pip check
@@ -49,7 +49,7 @@ os.execvp("bash",["bash","ops/v7_build.sh",sys.argv[1]])
 PY
 fi
 echo "Visual build $1 · $backend · PID $$"
-if [[ "$1" != expand ]]; then
+if [[ "$1" != expand && "$1" != vectors ]]; then
     "$py" -u -m visual.build --all
     "$py" -u -m visual.enrich
 fi
@@ -61,9 +61,11 @@ if [[ "$1" == pilot ]]; then
     "$vpy" -u -m visual.index --backend "$backend"
     "$vpy" -u -m visual.evaluate --backend "$backend"
 else
-    "$vpy" -u -m visual.layout --all || failed=1
-    if [[ -f "$dir/pause" ]]; then echo 'Paused at an edition boundary.'; exit 0; fi
-    "$py" -u -m visual.recover
+    if [[ "$1" != vectors ]]; then
+        "$vpy" -u -m visual.layout --all || failed=1
+        if [[ -f "$dir/pause" ]]; then echo 'Paused at an edition boundary.'; exit 0; fi
+        "$py" -u -m visual.recover
+    fi
     "$vpy" -u -m visual.index --all --backend "$backend" || failed=1
     if [[ -f "$dir/pause" ]]; then echo 'Paused at a page boundary.'; exit 0; fi
     "$py" -m visual.audit --verify --backend "$backend" > "$dir/audit-full.tmp"
