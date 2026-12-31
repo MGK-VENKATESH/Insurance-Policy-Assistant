@@ -39,6 +39,10 @@ const examples=['How long is the grace period for premium payment? How long is t
 async function go(i){
  if(job)job.abort()
  document.body.classList.toggle('chat',i===1)
+ document.body.classList.toggle('visual-view',i===visualView)
+ if(i===visualView||location.hash==='#visual-rag'){
+  history.replaceState(null,'',location.pathname+location.search+(i===visualView?'#visual-rag':''))
+ }
  if((idx>=12||i>=12)&&idx!==i){
   scopeFilter={};sessionId=i===1?sessionStorage.getItem('lastThread')||'':''
  }
@@ -152,7 +156,10 @@ async function go(i){
  if([7,8,9,10].includes(i)){await activityPanel(i);await research(i)}
 }
 $('#menu').onclick=()=>$('aside').classList.toggle('open')
-api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='V7.0 · Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(0)})
+api('overview').then(async x=>{data=x;data.candidates=(await api('activity')).registry;$('#providers').textContent=Object.keys(x.insurers).join(' · ');cfg=x.settings;pid=(cfg.insurer||cfg.category)?x.policies.find(o=>(!cfg.insurer||o.insurer_id==cfg.insurer)&&(!cfg.category||o.category==cfg.category))?.id||x.default:x.default;document.body.classList.toggle('dark',cfg.dark);$('#badge').textContent='V7.0 · Local · '+x.indexed+' documents · '+x.units.toLocaleString()+' units';go(location.hash==='#visual-rag'?visualView:0)})
+window.addEventListener('hashchange',()=>{
+ if(data&&cfg&&location.hash==='#visual-rag'&&idx!==visualView)go(visualView)
+})
 function morePlots(perf,rows,m)
 {
  if(!perf&&data.expanded_results?.length){

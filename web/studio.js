@@ -10,15 +10,18 @@ const architectures={
 }
 for(const key of ['light','microsoft'])architectures[key][0]+=' · local equivalent'
 const archIds=Object.keys(architectures)
+// Visual retrieval uses Automatic chat, outside the manual text pipelines.
+const visualView=12+archIds.length
 const currentArch=()=>archIds[idx-12]||''
 function navigation(i){
- const groups=[['Workspace',[0,1]],['Corpus',[2,3,4]],['RAG Architectures',archIds.map((_,j)=>j+12)],['Research & Experiments',[5,6,7,8,9,10]]]
+ const groups=[['Workspace',[0,1]],['Corpus',[2,3,4]],['RAG Architectures',[...archIds.map((_,j)=>j+12),visualView]],['Research & Experiments',[5,6,7,8,9,10]]]
  const icons=['▦','◌','▤','§','⇄','⚗','⌘','✓','↗','△','◷','⚙']
- const name=j=>j>=12?architectures[archIds[j-12]][0]:j===10?'Query History & Traces':pages[j]
- const item=j=>'<button data-view="'+j+'" '+(j===i?'aria-current="page" class="on"':'')+' onclick="go('+j+')"><b aria-hidden="true">'+(icons[j]||'◇')+'</b>'+name(j)+'</button>'
+ const name=j=>j===visualView?'Visual Document RAG':j>=12?architectures[archIds[j-12]][0]:j===10?'Query History & Traces':pages[j]
+ const item=j=>'<button data-view="'+j+'" '+(j===i?'aria-current="page" class="on"':'')+' onclick="go('+j+')"><b aria-hidden="true">'+(j===visualView?'▧':icons[j]||'◇')+'</b>'+name(j)+'</button>'
  $('h1').textContent=name(i)
  $('nav').innerHTML=groups.map(([label,items],k)=>'<details data-group="'+k+'" '+(items.includes(i)||(localStorage['group'+k]??(k<2?'1':'0'))==='1'?'open':'')+'><summary>'+label+'</summary>'+items.map(item).join('')+(k===3?'<a href="/review">Validation Workspace ↗</a>':'')+'</details>').join('')+item(11)
  document.querySelectorAll('nav details').forEach(d=>d.ontoggle=()=>{if(d.isConnected)localStorage['group'+d.dataset.group]=d.open?'1':'0'})
+ if(i===visualView)$('nav [aria-current="page"]').scrollIntoView({block:'nearest'})
  if(!$('#fold')){
   $('header').insertAdjacentHTML('afterbegin','<button id="fold" aria-label="Toggle sidebar">☰</button>')
   document.body.classList.toggle('folded',localStorage.fold==='1')

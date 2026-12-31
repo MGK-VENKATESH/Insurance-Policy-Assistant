@@ -1,6 +1,6 @@
 """Loopback-only CO3 API. Run from the repository root."""
 from fastapi import Request,FastAPI,HTTPException
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel,Field
 from typing import Literal
@@ -10,6 +10,7 @@ import corpus as frozen_lab
 from retrieval.release_graph import connect,traverse
 from datetime import datetime
 from contextlib import closing
+import hashlib
 import os,sqlite3,socket,csv,threading
 app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v7.json').read_text())['version'])
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
@@ -183,7 +184,16 @@ def replay(m:str,k:str):
 def research_bookmark():
     return RedirectResponse('/',status_code=303)
 @app.get('/')
-def page():return FileResponse('web/index.html')
+def page():
+    # Keep a cached UI from mixing an older sidebar with newer chat controls.
+    web = Path('web')
+    html = (web / 'index.html').read_text(encoding='utf-8')
+    for asset in web.iterdir():
+        url = f'"/{asset.name}"'
+        if asset.suffix in {'.js', '.css'} and url in html:
+            revision = hashlib.sha256(asset.read_bytes()).hexdigest()[:16]
+            html = html.replace(url, f'"/{asset.name}?v={revision}"')
+    return HTMLResponse(html, headers={'Cache-Control': 'no-store'})
 @app.get('/app.js')
 def js():return FileResponse('web/app.js')
 @app.get('/charts.js')

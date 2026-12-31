@@ -133,21 +133,54 @@ async function stream(payload,progress,partial=()=>{}){
   throw Error('Connection interrupted. Try again.')
  }finally{if(job===controller)job=null}
 }
+// Both entry points use the same live edition list and send visual=true.
+function visualOptions(state,filters){
+ const indexed=new Set(state.indexed)
+ const rows=matching(filterRows(),{...filters,policy:''}).sort((a,b)=>Number(indexed.has(b.policy))-Number(indexed.has(a.policy)))
+ return rows.map(r=>'<option value="'+esc(r.policy)+'" '+(filters.policy===r.policy?'selected':'')+'>'+esc((indexed.has(r.policy)?'ColPali · ':'Text + tables · ')+optionLabel(r.row))+'</option>').join('')
+}
+
+async function visualLibrary(box,input){
+ const panel=document.createElement('section')
+ panel.className='visual-library'
+ panel.innerHTML='<div><label for="visualEdition">Policy edition</label><small role="status">Checking page index…</small></div>'+
+  '<select id="visualEdition" required disabled><option value="">Choose a policy edition</option></select>'
+ box.before(panel)
+ const select=panel.querySelector('select'),status=panel.querySelector('small')
+ try{
+  const state=await api('v7/visual/status')
+  if(!panel.isConnected)return
+  select.insertAdjacentHTML('beforeend',visualOptions(state,scopeFilter))
+  status.textContent=fmt(state.indexed.length)+' indexed editions · '+fmt(state.indexed_pages)+' pages'
+  if(!state.runtime)status.textContent+=' · Text and tables only'
+  if(select.options.length===1){status.textContent='No library editions available.';return}
+  select.disabled=false
+  select.onchange=()=>{
+   scopeFilter=select.value?{policy:select.value}:{}
+   input.oninput()
+   if(select.value)input.focus()
+  }
+ }catch{
+  status.textContent='Could not load the visual library. Reopen Visual Document RAG to retry.'
+ }
+}
+
 async function chat(){
+ const visualOnly=idx===visualView
  const current=sessionId
- threadData=current?(threadData?.id===current&&!cfg.persist?threadData:await api('chats/'+current).catch(()=>{sessionId='';sessionStorage.removeItem('lastThread');return null})):{title:'AI Assistant',turns:[],feedback:{}}
+ threadData=current?(threadData?.id===current&&!cfg.persist?threadData:await api('chats/'+current).catch(()=>{sessionId='';sessionStorage.removeItem('lastThread');return null})):{title:visualOnly?'Visual Document RAG':'AI Assistant',turns:[],feedback:{}}
  if(!threadData)return startChat()
- if((idx!==1&&!currentArch())||current!==sessionId)return
+ if((idx!==1&&!currentArch()&&idx!==visualView)||current!==sessionId)return
  if(current&&threadData.filters)scopeFilter={...threadData.filters}
- const starters=['How long is the waiting period for pre-existing diseases?','Does HDFC ERGO cover ambulance charges?','What if I miss a LIC premium payment?','What is my daily room rent limit?']
+ const starters=visualOnly?['What room rent percentages appear in the benefits table?','Which waiting periods are listed in the policy?','Where does the policy list treatment exclusions?']:['How long is the waiting period for pre-existing diseases?','Does HDFC ERGO cover ambulance charges?','What if I miss a LIC premium payment?','What is my daily room rent limit?']
  app.innerHTML='<div class="chatbar"><strong id="threadTitle">'+esc(threadData.title)+'</strong><button id="pastChats">History</button><button id="newChat">＋ New chat</button></div><div class="thread" id="conversation" role="log"></div><div id="progress" class="pending" role="status"></div><form class="composer"><small id="scopeNote"></small><div id="pdfNote" aria-live="polite"></div><input type="file" hidden accept=".pdf,application/pdf" id="pdfFile"><textarea id="message" maxlength="800" rows="2" aria-label="Message PolicyLens" placeholder="Ask about a policy, benefit or exclusion…" required></textarea><div class="row"><div class="pdfActions"><button type="button" id="attachPdf" title="Save a PDF on this device">＋ Attach PDF</button><button type="button" id="savedPdf">My PDFs</button><button type="button" id="filterChat">Filters</button><button type="button" id="visualChat" aria-pressed="false">Visual search</button></div><button class="primary" id="send" disabled>Send ↑</button></div></form><div class="helper">'+(cfg.persist?'Saved on this device.':'Temporary conversation.')+' PDFs are saved locally. Remove personal details before uploading.</div>'
  const box=$('#conversation'),input=$('#message'),send=$('#send'),progress=$('#progress')
- box.innerHTML=threadData.turns.map(t=>turnHTML(t,threadData.feedback[t.id])).join('')||'<section class="welcome"><span class="tag">◈ &nbsp; PolicyLens</span><h2>What would you like to know?</h2><p>Hello! I’m PolicyLens. I can explain insurance terms, check exclusions and compare policies using the original wording.</p><div class="suggestions">'+starters.map((s,i)=>'<button data-fill="'+i+'"><span>0'+(i+1)+'</span>'+esc(s)+'</button>').join('')+'</div></section>'
+ box.innerHTML=threadData.turns.map(t=>turnHTML(t,threadData.feedback[t.id])).join('')||'<section class="welcome">'+(visualOnly?'<span class="tag">▧ &nbsp; Visual search</span><h2>Find answers on the page</h2><p>Choose a policy above, then ask about a table, scan or clause. I’ll highlight the matching section and link to the original PDF.</p>':'<span class="tag">◈ &nbsp; PolicyLens</span><h2>What would you like to know?</h2><p>Hello! I’m PolicyLens. I can explain insurance terms, check exclusions and compare policies using the original wording.</p>')+'<div class="suggestions">'+starters.map((s,i)=>'<button data-fill="'+i+'"><span>0'+(i+1)+'</span>'+esc(s)+'</button>').join('')+'</div></section>'
  if(currentArch()){
   const [name,path,limit]=architectures[currentArch()]
   box.insertAdjacentHTML('afterbegin','<div class="pathway">'+name+' · '+path+'<p>'+limit+'</p>'+technical('Historical architecture replay · draft labels',studioData?.replay?.methods?.find(r=>r.method===currentArch())||'No replay loaded')+'</div>')
  }
- const mode=modePanel(box)
+ const mode=modePanel(box,visualOnly)
  const originalStarters=[...starters]
  let attached=null,uploading=false
  const visualButton=$('#visualChat')
@@ -158,21 +191,25 @@ async function chat(){
   visualButton.setAttribute('aria-pressed',String(on))
   visualButton.textContent=on?'Visual search ✓':'Visual search'
  }
- setVisual(false)
- $('.modebar').addEventListener('click',()=>setVisual(false))
+ setVisual(visualOnly)
+ if(visualOnly){
+  visualLibrary(box,input)
+  input.placeholder='Ask about a table, scan or policy clause…'
+  $('.pdfActions').hidden=true
+  $('#scopeNote').hidden=true
+  $('.helper').textContent='Check highlighted values and exclusions against the original PDF.'
+ }else $('.modebar').addEventListener('click',()=>setVisual(false))
  visualButton.onclick=async()=>{
   if(job||uploading||attached)return
   if(visual){setVisual(false);return}
   let state
   try{state=await api('v7/visual/status')}catch{progress.textContent='Could not load the visual catalog.';return}
   if(!box.isConnected||attached||job)return
-  const indexed=new Set(state.indexed)
-  const rows=matching(filterRows(),{...scopeFilter,policy:''}).sort((a,b)=>Number(indexed.has(b.policy))-Number(indexed.has(a.policy)))
-  const options=rows.map(r=>'<option value="'+esc(r.policy)+'" '+(scopeFilter.policy===r.policy?'selected':'')+'>'+esc((indexed.has(r.policy)?'ColPali · ':'Text + tables · ')+optionLabel(r.row))+'</option>').join('')
+  const options=visualOptions(state,scopeFilter)
   const dlg=modal('<span class="tag">Visual search</span><h2>Which edition should I read?</h2>'+
    '<p>Search tables, scans and page layouts. I’ll show the matching region in the original wording.</p>'+
    '<label>Policy document<select id="visualEdition" required><option value="">Choose one edition</option>'+options+'</select></label>'+
-   '<p><small>'+indexed.size+' editions have a full page index. Other editions use text and tables. Clear Filters to see the full library.</small></p>'+
+   '<p><small>'+state.indexed.length+' editions have a full page index. Other editions use text and tables. Clear Filters to see the full library.</small></p>'+
    '<div class="row"><button id="visualCancel">Cancel</button><button class="primary" id="visualUse">Use this edition</button></div>')
   dlg.querySelector('#visualCancel').onclick=()=>dlg.close()
   dlg.querySelector('#visualUse').onclick=async()=>{
@@ -243,8 +280,8 @@ async function chat(){
  }
  const scroll=()=>box.scrollTop=box.scrollHeight
  scroll();showFilter(threadData.filter_issue?.message||'')
- $('#pastChats').onclick=historyModal;$('#newChat').onclick=()=>{if(currentArch()){sessionId='';scopeFilter={};chat()}else startChat()};$('#filterChat').onclick=()=>filters()
- input.oninput=()=>{send.disabled=uploading||input.value.trim().length<2;input.style.height='auto';input.style.height=input.scrollHeight+'px'}
+ $('#pastChats').onclick=historyModal;$('#newChat').onclick=()=>{if(visualOnly||currentArch()){sessionId='';scopeFilter={};chat()}else startChat()};$('#filterChat').onclick=()=>filters()
+ input.oninput=()=>{send.disabled=uploading||input.value.trim().length<2||(visualOnly&&!scopeFilter.policy);input.style.height='auto';input.style.height=input.scrollHeight+'px'}
  function draft(v){input.value=v;input.oninput();input.focus()}
  if(pendingDraft){draft(pendingDraft);pendingDraft=''}
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!send.disabled&&!job)submit()}}
@@ -253,6 +290,9 @@ async function chat(){
   if(job||uploading)return
   const question=regenerate?threadData.turns.at(-1).question:input.value.trim()
   if(question.length<2)return
+  const editionPicker=visualOnly?$('#visualEdition'):null
+  if(visualOnly&&!scopeFilter.policy){editionPicker.reportValidity();return}
+  if(editionPicker)editionPicker.disabled=true
   box.querySelector('.pick')?.remove()
   $('#draft')?.remove()
   const options=selection
@@ -279,15 +319,15 @@ async function chat(){
    }
    sessionId=r.thread;mode.save()
 
-   threadData.id=sessionId;if(r.result.persisted&&!currentArch())sessionStorage.setItem('lastThread',sessionId);threadData.turns.push(r.result)
-   if(threadData.turns.length===1)$('#threadTitle').textContent=question.slice(0,64)
+   threadData.id=sessionId;if(r.result.persisted&&!visualOnly&&!currentArch())sessionStorage.setItem('lastThread',sessionId);threadData.turns.push(r.result)
+   if(threadData.turns.length===1&&!visualOnly)$('#threadTitle').textContent=question.slice(0,64)
    $('#draft').outerHTML=turnHTML(r.result,'')
    progress.textContent='';delete scopeFilter.clause;showFilter();scroll()
   }catch(e){
    if(!box.isConnected)return
    $('#draft')?.remove();progress.textContent=e.name==='AbortError'?'Stopped.':e.message;input.value=question
    if(e.validation)setTimeout(()=>filters(e.validation),0)
-  }finally{progress.classList.remove('busy');send.textContent='Send ↑';input.disabled=false;input.oninput();input.focus()}
+  }finally{if(editionPicker)editionPicker.disabled=false;progress.classList.remove('busy');send.textContent='Send ↑';input.disabled=false;input.oninput();input.focus()}
  }
  async function rate(el,reason){
   if(!cfg.persist){el.closest('.tools').querySelector('small').textContent='Temporary chat · feedback not saved';return}
@@ -301,9 +341,9 @@ async function chat(){
   const {act,fill,choice}=el.dataset
   if(fill!==undefined)return draft(starters[fill])
   const item=el.closest('.exchange'),t=threadData.turns.find(v=>v.id==item?.dataset.turn)
-  if(choice){if(attached){progress.textContent='Detach the PDF before choosing a library policy.';return}scopeFilter={policy:choice};showFilter();draft(t.context.state?.pending?.question||t.question);submit();return}
+  if(choice){if(attached){progress.textContent='Detach the PDF before choosing a library policy.';return}scopeFilter={policy:choice};if(visualOnly)$('#visualEdition').value=choice;showFilter();draft(t.context.state?.pending?.question||t.question);submit();return}
   if(!t?.persisted&&t?.persisted===false&&act==='good')return el.textContent='Temporary chat';if(act==='good')return rate(el,'Helpful')
-  if(act==='again'){if(t===threadData.turns.at(-1)&&t.input?.assistant_mode===mode.payload().assistant_mode&&t.input?.interactive&&(t.input.solo?t.input.architecture:'')===currentArch())submit(true);else{draft(t.question);submit()}}
+  if(act==='again'){if((!visualOnly||t.input?.policy===scopeFilter.policy)&&t===threadData.turns.at(-1)&&t.input?.assistant_mode===mode.payload().assistant_mode&&t.input?.interactive&&(t.input.solo?t.input.architecture:'')===currentArch())submit(true);else{draft(t.question);submit()}}
   if(act==='copy'){await navigator.clipboard.writeText([t.context.message,...t.runs.flatMap(r=>r.documents.map(d=>d.pdf?d.pdf.name+'\n'+d.response:edition(byId(d.policy))+'\n'+d.response+'\n'+byId(d.policy).source))].join('\n'));el.textContent='Copied'}
  }
 }

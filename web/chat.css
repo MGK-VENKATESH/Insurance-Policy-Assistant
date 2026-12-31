@@ -100,3 +100,19 @@ nav details button{padding:8px 10px}
 .visualMeta span{font-size:13px;color:var(--mut)}
 .visualEvidence img{cursor:zoom-in}
 @media(max-width:540px){.composer .row{gap:6px}.composer .pdfActions{max-width:100%;gap:4px}}
+/* Keep the current edition visible while reading citations or asking follow-ups. */
+.visual-library{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 8px}
+.visual-library>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.visual-library label{font-weight:600;margin:0}
+.visual-library small{color:var(--accent)}
+.visual-view .composer .row{justify-content:flex-end}
+.visual-view:has(#visualEdition:invalid) .composer .row:before{content:"Choose a policy edition to start";font-size:13px;color:var(--mut);margin-right:auto}
+.visual-view .welcome{padding:12px 0}
+.visual-view .welcome h2{margin-top:12px}
+.visual-view .welcome p{margin:8px 0 18px}
+@media(max-width:650px){
+ .visual-library{padding:9px 11px}
+ .visual-library small{font-size:12px}
+ .visual-view:has(#visualEdition:invalid) .composer .row:before{font-size:11px;max-width:68%}
+ .visual-view .chatbar strong{max-width:none;width:100%;font-size:22px}
+}

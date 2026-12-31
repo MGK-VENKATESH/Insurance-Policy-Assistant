@@ -1,17 +1,17 @@
 // Mode is a conversation preference. Each send also records the effective settings.
-function modePanel(box){
+function modePanel(box,visualOnly=false){
  const locked=currentArch()
  const last=threadData.turns.at(-1)?.input||{}
  const key=()=> 'v6:'+sessionId+':'+locked
  const stored=sessionId?JSON.parse(sessionStorage.getItem(key())||'{}'):{}
- let mode=locked?'manual':stored.mode||last.assistant_mode||'automatic'
+ let mode=visualOnly?'automatic':locked?'manual':stored.mode||last.assistant_mode||'automatic'
  const fields=['retrieval','architecture','split','size','overlap','threshold','top','depth','fusion_k','traversal','graph_weight','graph_mode','llm','temperature','budget','output_limit']
  const remembered=last.assistant_mode==='manual'?Object.fromEntries(fields.filter(k=>last[k]!=null).map(k=>[k,last[k]])):{}
  let manual={retrieval:'hybrid',architecture:'naive',split:'structure',size:256,overlap:32,threshold:.45,top:cfg.top,depth:20,fusion_k:20,traversal:2,graph_weight:1,graph_mode:'local',llm:cfg.model,temperature:cfg.temperature,budget:cfg.context_size,output_limit:cfg.max_tokens,...remembered,...stored.manual}
  if(locked)manual.architecture=locked
  const panel=document.createElement('section')
  panel.className='modebar'
- box.before(panel)
+ if(!visualOnly)box.before(panel)
  function save(){if(sessionId)sessionStorage.setItem(key(),JSON.stringify({mode,manual}))}
  function render(){
   const labels={automatic:'Automatic',comparison:'Comparison',manual:'Manual'}

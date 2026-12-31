@@ -1,6 +1,7 @@
 """Read public test pages, never real chat or reviewer submissions."""
 import csv
 import json
+import re
 from pathlib import Path
 from unittest.mock import patch
 
@@ -25,6 +26,30 @@ def isolated(tmp_path,monkeypatch):
     for schema in ("log(kind TEXT,payload TEXT)","dialogue(id TEXT PRIMARY KEY,title TEXT,updated TEXT,body TEXT)",
                    "reactions(turn TEXT PRIMARY KEY,thread TEXT,reason TEXT,note TEXT)"):
         app.sql("CREATE TABLE "+schema)
+
+
+def test_dashboard_assets_refresh_after_an_edit(tmp_path, monkeypatch):
+    # Simulate an update in a private copy. Existing tabs can cache the old URLs.
+    web = tmp_path / "web"
+    web.mkdir()
+    for file in Path("web").iterdir():
+        if file.name == "index.html" or file.suffix in {".js", ".css"}:
+            (web / file.name).write_bytes(file.read_bytes())
+    monkeypatch.chdir(tmp_path)
+
+    def assets():
+        page = client.get("/")
+        assert page.status_code == 200 and "no-store" in page.headers["cache-control"]
+        return dict(re.findall(r'(?:src|href)="/([\w.-]+)\?v=([a-f0-9]+)"', page.text))
+
+    before = assets()
+    assert {"studio.js", "app.js", "modes.js", "filters.js", "chat.js", "chat.css", "studio.css"} <= before.keys()
+    assert before == assets()
+    sidebar = web / "studio.js"
+    sidebar.write_bytes(sidebar.read_bytes() + b"\n// updated navigation\n")
+    after = assets()
+    assert [name for name in before if before[name] != after[name]] == ["studio.js"]
+    assert client.get("/studio.js?v=" + after["studio.js"]).content == sidebar.read_bytes()
 
 
 def test_numerical_units():
