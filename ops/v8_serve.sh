@@ -8,8 +8,10 @@ export LANGCHAIN_TRACING_V2=false LANGSMITH_TRACING=false
 from importlib.metadata import version
 from agent.graph8 import CONFIG, LOW, HIGH
 from live_corpus import snap
-if snap != CONFIG["snapshot"]:
+import json
+release=json.load(open("config/v81.json"))
+if snap != CONFIG["snapshot"] or snap != release["snapshot"]:
     raise SystemExit("V8 configuration and active snapshot disagree. Verify the release before serving.")
-print("PolicyLens",CONFIG["version"],"LangGraph",version("langgraph"),"CRAG thresholds",LOW,HIGH)
+print("PolicyLens",release["version"],"LangGraph",version("langgraph"),"CRAG thresholds",LOW,HIGH)
 PY
 exec bash ops/v7_serve.sh

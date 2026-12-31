@@ -1,0 +1,13 @@
+{
+  "snapshot": "4cf379a7671f",
+  "run": "93b3337d99a5da1280c120b098b6c7660d2977d6e7a57a9f5f03b3eb8c1e558e",
+  "count": 30,
+  "passed": 29,
+  "failures": [
+    {
+      "id": "T13-08",
+      "reason": "source alignment"
+    }
+  ],
+  "scope": "Draft action and source checks only"
+}

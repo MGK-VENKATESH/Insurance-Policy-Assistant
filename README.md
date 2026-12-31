@@ -1,6 +1,10 @@
-# PolicyLens V8.0 | Active development workspace
+# PolicyLens V8.1 | Active development workspace
 
-Use **AI Assistant → Automatic** to ask about a public policy edition. The assistant can search text, read a page or verify a table cell. Expand **How I checked** for the route, evidence grade and retry. **Research & Experiments → Evaluation & Quality** shows the V7.1 comparison and V8.0 development checks. Independent review is pending.
+Use **AI Assistant → Automatic** to ask about a public policy edition. The assistant can search text, read a page or verify a table cell. Expand **How I checked** for the route, evidence grade and retry. **Research & Experiments → Evaluation & Quality** shows the V8.1 evaluation, V7.1 comparison and V8.0 development checks. Independent review is pending.
+
+[V8.1 evaluation and reviewer guide](docs/v8.1/README.md) · [Measured results and open issues](docs/v8.1/REPORT.md)
+
+The V8.1 dashboard reads aggregate results. The separate RAGAS environment is only needed to generate cases or run model-based metrics. Run `bash ops/v81_eval.sh report` to verify a completed local replay and refresh the report. The formal targets stay pending until independent review.
 
 [V8 setup and walkthrough](docs/v8/README.md) · [V8 regression and remaining issues](docs/v8/REPORT.md) · [V7.1 paired visual comparison](docs/v7.1/REPORT.md)
 
@@ -11,7 +15,7 @@ Open **RAG Architectures → [Visual Document RAG](http://127.0.0.1:8130/#visual
 | Project version | Scope | Purpose |
 | --- | --- | --- |
 | CO3 · V6.5.0 · `co3-frozen` | CO1–CO3, snapshot `4cf379a7671f` | Faculty demonstration and preservation of the evidence at the checkpoint |
-| Development · V8.0.0 · `main` | V7 visual retrieval, V7.1 paired evaluation and V8 routing, grading and exclusion checks | Active development, evaluation and future human review |
+| Development · V8.1.0 · `main` | V7 visual retrieval, V7.1 paired evaluation and V8 routing and grading, V8.1 local evaluation | Active development, evaluation and future human review |
 
 | Local resource | CO3 | Development |
 | --- | --- | --- |
@@ -25,7 +29,7 @@ Open **RAG Architectures → [Visual Document RAG](http://127.0.0.1:8130/#visual
 
 Resolve every relative path inside its own project root. Each folder owns its Git repository, Python environments, `config/`, `data/`, `.runtime/`, `eval/`, `notebooks/`, `docs/` and `web/`. The single dashboard retains the assistant, room and ICU evidence in chat, the policy tools, research views, settings and review workspace.
 
-The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The frozen submission reports 6.5.0. The development server reports 8.0.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
+The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The frozen submission reports 6.5.0. The development server reports 8.1.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
 
 ### Run the active dashboard
 
@@ -40,7 +44,7 @@ bash ops/graph.sh status || bash ops/graph.sh start
 bash ops/v8_serve.sh
 ```
 
-Wait for Uvicorn and open [the development dashboard](http://127.0.0.1:8130/). In another terminal run `curl -fsS http://127.0.0.1:8130/health`. Confirm version 8.0.0, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Press Control+C in the serving terminal. If you started this project's graph, then run `bash ops/graph.sh stop` there.
+Wait for Uvicorn and open [the development dashboard](http://127.0.0.1:8130/). In another terminal run `curl -fsS http://127.0.0.1:8130/health`. Confirm version 8.1.0, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Press Control+C in the serving terminal. If you started this project's graph, then run `bash ops/graph.sh stop` there.
 
 Keep all future changes and reviewer submissions here. Do not check out the academic tag over this working directory. The CO3 dashboard runs from its own complete folder with `bash ops/co3.sh` and its own local models.
 

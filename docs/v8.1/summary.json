@@ -1,0 +1,874 @@
+{
+  "snapshot": "4cf379a7671f",
+  "run": "93b3337d99a5da1280c120b098b6c7660d2977d6e7a57a9f5f03b3eb8c1e558e",
+  "release": "598b34c015eb97504940fac8fbcc34e31bfc5a193b927a6a2f654ada874fa80b",
+  "overall": {
+    "n": 220,
+    "counts": {
+      "answer": 111,
+      "abstain": 98,
+      "refuse": 11
+    },
+    "metrics": {
+      "abstain_accuracy": {
+        "n": 20,
+        "mean": 0.95,
+        "ci": [
+          0.85,
+          1.0
+        ],
+        "family_ci": [
+          0.85,
+          1.0
+        ]
+      },
+      "abstention": {
+        "n": 220,
+        "mean": 0.44545454545454544,
+        "ci": [
+          0.38181818181818183,
+          0.5136363636363637
+        ],
+        "family_ci": [
+          0.3717948717948718,
+          0.5231535565939771
+        ]
+      },
+      "all_sources": {
+        "n": 190,
+        "mean": 0.4789473684210526,
+        "ci": [
+          0.4105263157894737,
+          0.5473684210526316
+        ],
+        "family_ci": [
+          0.3917471226749577,
+          0.5656565656565656
+        ]
+      },
+      "answer_correctness": null,
+      "answer_rate": {
+        "n": 220,
+        "mean": 0.5045454545454545,
+        "ci": [
+          0.43636363636363634,
+          0.5727272727272728
+        ],
+        "family_ci": [
+          0.42081447963800905,
+          0.5853658536585366
+        ]
+      },
+      "answer_relevancy": null,
+      "citation_precision": {
+        "n": 111,
+        "mean": 0.8198198198198198,
+        "ci": [
+          0.7477477477477478,
+          0.8918918918918919
+        ],
+        "family_ci": [
+          0.7363636363636363,
+          0.8956521739130435
+        ]
+      },
+      "context_precision": null,
+      "context_recall": null,
+      "exact_cell": {
+        "n": 44,
+        "mean": 0.5227272727272727,
+        "ci": [
+          0.36363636363636365,
+          0.6818181818181818
+        ],
+        "family_ci": [
+          0.36,
+          0.7073170731707317
+        ]
+      },
+      "exclusion_all": null,
+      "exclusion_recall": null,
+      "expected_action": {
+        "n": 220,
+        "mean": 0.6363636363636364,
+        "ci": [
+          0.5727272727272728,
+          0.7
+        ],
+        "family_ci": [
+          0.5654154815115807,
+          0.7048458149779736
+        ]
+      },
+      "faithfulness": null,
+      "false_abstention": {
+        "n": 190,
+        "mean": 0.41578947368421054,
+        "ci": [
+          0.3473684210526316,
+          0.4842105263157895
+        ],
+        "family_ci": [
+          0.33668341708542715,
+          0.5
+        ]
+      },
+      "mrr10": {
+        "n": 85,
+        "mean": 0.7719607843137256,
+        "ci": [
+          0.6909705882352942,
+          0.8490196078431371
+        ],
+        "family_ci": [
+          0.6890180759803921,
+          0.8474509803921568
+        ]
+      },
+      "ndcg10": {
+        "n": 85,
+        "mean": 0.7971500782893409,
+        "ci": [
+          0.7202811189394499,
+          0.8685538834884772
+        ],
+        "family_ci": [
+          0.7176651029380989,
+          0.8674597346647269
+        ]
+      },
+      "page_recall5": {
+        "n": 50,
+        "mean": 0.82,
+        "ci": [
+          0.7,
+          0.92
+        ],
+        "family_ci": [
+          0.6888888888888889,
+          0.9259259259259259
+        ]
+      },
+      "recall10": {
+        "n": 85,
+        "mean": 0.8705882352941177,
+        "ci": [
+          0.8,
+          0.9411764705882353
+        ],
+        "family_ci": [
+          0.7926829268292683,
+          0.9397590361445783
+        ]
+      },
+      "recall3": {
+        "n": 85,
+        "mean": 0.8470588235294118,
+        "ci": [
+          0.7647058823529411,
+          0.9176470588235294
+        ],
+        "family_ci": [
+          0.7631578947368421,
+          0.9186046511627907
+        ]
+      },
+      "refuse_accuracy": {
+        "n": 10,
+        "mean": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "family_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "verified_links": {
+        "n": 111,
+        "mean": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "family_ci": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "p50_ms": 39.75,
+    "p99_ms": 4037.054100000002
+  },
+  "groups": {
+    "visual": {
+      "n": 50,
+      "counts": {
+        "answer": 34,
+        "abstain": 16
+      },
+      "metrics": {
+        "abstention": {
+          "n": 50,
+          "mean": 0.32,
+          "ci": [
+            0.2,
+            0.46
+          ],
+          "family_ci": [
+            0.17391304347826086,
+            0.46296296296296297
+          ]
+        },
+        "all_sources": {
+          "n": 50,
+          "mean": 0.5,
+          "ci": [
+            0.36,
+            0.64
+          ],
+          "family_ci": [
+            0.34615384615384615,
+            0.6666666666666666
+          ]
+        },
+        "answer_correctness": null,
+        "answer_rate": {
+          "n": 50,
+          "mean": 0.68,
+          "ci": [
+            0.54,
+            0.8
+          ],
+          "family_ci": [
+            0.5370370370370371,
+            0.8260869565217391
+          ]
+        },
+        "answer_relevancy": null,
+        "citation_precision": {
+          "n": 34,
+          "mean": 0.7352941176470589,
+          "ci": [
+            0.5882352941176471,
+            0.8823529411764706
+          ],
+          "family_ci": [
+            0.5555555555555556,
+            0.90625
+          ]
+        },
+        "context_precision": null,
+        "context_recall": null,
+        "exact_cell": {
+          "n": 44,
+          "mean": 0.5227272727272727,
+          "ci": [
+            0.36363636363636365,
+            0.6818181818181818
+          ],
+          "family_ci": [
+            0.36,
+            0.7073170731707317
+          ]
+        },
+        "exclusion_all": null,
+        "exclusion_recall": null,
+        "expected_action": {
+          "n": 50,
+          "mean": 0.68,
+          "ci": [
+            0.54,
+            0.8
+          ],
+          "family_ci": [
+            0.5370370370370371,
+            0.8260869565217391
+          ]
+        },
+        "faithfulness": null,
+        "false_abstention": {
+          "n": 50,
+          "mean": 0.32,
+          "ci": [
+            0.2,
+            0.46
+          ],
+          "family_ci": [
+            0.17391304347826086,
+            0.46296296296296297
+          ]
+        },
+        "page_recall5": {
+          "n": 50,
+          "mean": 0.82,
+          "ci": [
+            0.7,
+            0.92
+          ],
+          "family_ci": [
+            0.6888888888888889,
+            0.9259259259259259
+          ]
+        },
+        "verified_links": {
+          "n": 34,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "p50_ms": 1616.905,
+      "p99_ms": 6582.943799999994
+    },
+    "routed": {
+      "n": 50,
+      "counts": {
+        "answer": 50
+      },
+      "metrics": {
+        "abstention": {
+          "n": 50,
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "family_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_sources": {
+          "n": 50,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "answer_correctness": null,
+        "answer_rate": {
+          "n": 50,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "answer_relevancy": null,
+        "citation_precision": {
+          "n": 50,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "context_precision": null,
+        "context_recall": null,
+        "exclusion_all": null,
+        "exclusion_recall": null,
+        "expected_action": {
+          "n": 50,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "faithfulness": null,
+        "false_abstention": {
+          "n": 50,
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "family_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "verified_links": {
+          "n": 50,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "p50_ms": 31.335,
+      "p99_ms": 51.81969999999999
+    },
+    "fact": {
+      "n": 50,
+      "counts": {
+        "abstain": 29,
+        "answer": 21
+      },
+      "metrics": {
+        "abstention": {
+          "n": 50,
+          "mean": 0.58,
+          "ci": [
+            0.44,
+            0.72
+          ],
+          "family_ci": [
+            0.44,
+            0.72
+          ]
+        },
+        "all_sources": {
+          "n": 50,
+          "mean": 0.26,
+          "ci": [
+            0.14,
+            0.38
+          ],
+          "family_ci": [
+            0.14,
+            0.38
+          ]
+        },
+        "answer_correctness": null,
+        "answer_rate": {
+          "n": 50,
+          "mean": 0.42,
+          "ci": [
+            0.28,
+            0.56
+          ],
+          "family_ci": [
+            0.28,
+            0.56
+          ]
+        },
+        "answer_relevancy": null,
+        "citation_precision": {
+          "n": 21,
+          "mean": 0.6190476190476191,
+          "ci": [
+            0.42857142857142855,
+            0.8095238095238095
+          ],
+          "family_ci": [
+            0.42857142857142855,
+            0.8095238095238095
+          ]
+        },
+        "context_precision": null,
+        "context_recall": null,
+        "exclusion_all": null,
+        "exclusion_recall": null,
+        "expected_action": {
+          "n": 50,
+          "mean": 0.42,
+          "ci": [
+            0.28,
+            0.56
+          ],
+          "family_ci": [
+            0.28,
+            0.56
+          ]
+        },
+        "faithfulness": null,
+        "false_abstention": {
+          "n": 50,
+          "mean": 0.58,
+          "ci": [
+            0.44,
+            0.72
+          ],
+          "family_ci": [
+            0.44,
+            0.72
+          ]
+        },
+        "mrr10": {
+          "n": 45,
+          "mean": 0.6729629629629629,
+          "ci": [
+            0.5477777777777777,
+            0.7896296296296296
+          ],
+          "family_ci": [
+            0.5514814814814816,
+            0.7896296296296296
+          ]
+        },
+        "ndcg10": {
+          "n": 45,
+          "mean": 0.705200836451292,
+          "ci": [
+            0.5841239671428611,
+            0.8161833244036734
+          ],
+          "family_ci": [
+            0.5887977143878012,
+            0.8154723014972272
+          ]
+        },
+        "recall10": {
+          "n": 45,
+          "mean": 0.8,
+          "ci": [
+            0.6666666666666666,
+            0.9111111111111111
+          ],
+          "family_ci": [
+            0.6888888888888889,
+            0.9111111111111111
+          ]
+        },
+        "recall3": {
+          "n": 45,
+          "mean": 0.7555555555555555,
+          "ci": [
+            0.6222222222222222,
+            0.8666666666666667
+          ],
+          "family_ci": [
+            0.6222222222222222,
+            0.8666666666666667
+          ]
+        },
+        "verified_links": {
+          "n": 21,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "p50_ms": 45.055,
+      "p99_ms": 655.8806999999986
+    },
+    "exact": {
+      "n": 40,
+      "counts": {
+        "abstain": 34,
+        "answer": 6
+      },
+      "metrics": {
+        "abstention": {
+          "n": 40,
+          "mean": 0.85,
+          "ci": [
+            0.725,
+            0.95
+          ],
+          "family_ci": [
+            0.7317073170731707,
+            0.95
+          ]
+        },
+        "all_sources": {
+          "n": 40,
+          "mean": 0.075,
+          "ci": [
+            0.0,
+            0.175
+          ],
+          "family_ci": [
+            0.0,
+            0.16666666666666666
+          ]
+        },
+        "answer_correctness": null,
+        "answer_rate": {
+          "n": 40,
+          "mean": 0.15,
+          "ci": [
+            0.05,
+            0.275
+          ],
+          "family_ci": [
+            0.05,
+            0.2682926829268293
+          ]
+        },
+        "answer_relevancy": null,
+        "citation_precision": {
+          "n": 6,
+          "mean": 0.5,
+          "ci": [
+            0.16666666666666666,
+            0.8333333333333334
+          ],
+          "family_ci": [
+            0.16666666666666666,
+            0.8333333333333334
+          ]
+        },
+        "context_precision": null,
+        "context_recall": null,
+        "exclusion_all": null,
+        "exclusion_recall": null,
+        "expected_action": {
+          "n": 40,
+          "mean": 0.15,
+          "ci": [
+            0.05,
+            0.275
+          ],
+          "family_ci": [
+            0.05,
+            0.2682926829268293
+          ]
+        },
+        "faithfulness": null,
+        "false_abstention": {
+          "n": 40,
+          "mean": 0.85,
+          "ci": [
+            0.725,
+            0.95
+          ],
+          "family_ci": [
+            0.7317073170731707,
+            0.95
+          ]
+        },
+        "mrr10": {
+          "n": 40,
+          "mean": 0.8833333333333334,
+          "ci": [
+            0.7916666666666667,
+            0.9625
+          ],
+          "family_ci": [
+            0.7894736842105263,
+            0.9605263157894737
+          ]
+        },
+        "ndcg10": {
+          "n": 40,
+          "mean": 0.9005929753571458,
+          "ci": [
+            0.816959194553578,
+            0.9690464876785729
+          ],
+          "family_ci": [
+            0.8163662191964323,
+            0.9681611570598013
+          ]
+        },
+        "recall10": {
+          "n": 40,
+          "mean": 0.95,
+          "ci": [
+            0.875,
+            1.0
+          ],
+          "family_ci": [
+            0.8717948717948718,
+            1.0
+          ]
+        },
+        "recall3": {
+          "n": 40,
+          "mean": 0.95,
+          "ci": [
+            0.875,
+            1.0
+          ],
+          "family_ci": [
+            0.8717948717948718,
+            1.0
+          ]
+        },
+        "verified_links": {
+          "n": 6,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "p50_ms": 38.754999999999995,
+      "p99_ms": 176.97209999999995
+    },
+    "negative": {
+      "n": 30,
+      "counts": {
+        "abstain": 19,
+        "refuse": 11
+      },
+      "metrics": {
+        "abstain_accuracy": {
+          "n": 20,
+          "mean": 0.95,
+          "ci": [
+            0.85,
+            1.0
+          ],
+          "family_ci": [
+            0.85,
+            1.0
+          ]
+        },
+        "abstention": {
+          "n": 30,
+          "mean": 0.6333333333333333,
+          "ci": [
+            0.4666666666666667,
+            0.8
+          ],
+          "family_ci": [
+            0.46875,
+            0.7931034482758621
+          ]
+        },
+        "answer_correctness": null,
+        "answer_rate": {
+          "n": 30,
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "family_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "exclusion_all": null,
+        "exclusion_recall": null,
+        "expected_action": {
+          "n": 30,
+          "mean": 0.9666666666666667,
+          "ci": [
+            0.9,
+            1.0
+          ],
+          "family_ci": [
+            0.8928571428571429,
+            1.0
+          ]
+        },
+        "faithfulness": null,
+        "refuse_accuracy": {
+          "n": 10,
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "family_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "p50_ms": 0.51,
+      "p99_ms": 0.7136000000000001
+    }
+  },
+  "coverage": {
+    "total": 101,
+    "states": {
+      "missing": 101
+    },
+    "outcomes": {
+      "abstain": 19,
+      "answer": 82
+    },
+    "missed": null,
+    "extra": null,
+    "exclusion_recall": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "exclusion_all": {
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  "targets": {
+    "context_precision": "pending",
+    "faithfulness": "pending"
+  },
+  "eligible": 111,
+  "failures": {
+    "draft_source_mismatch": 20,
+    "unexpected_abstain": 79,
+    "unexpected_refuse": 1
+  },
+  "judge": {
+    "approved": false,
+    "predictions": 50,
+    "human": 0,
+    "audit": 0,
+    "agreement": {
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "n": 0,
+      "human_failures": 0,
+      "false_pass": null,
+      "kappa": null
+    }
+  },
+  "sample": {
+    "audit": 33,
+    "comparison": 160,
+    "legacy": 2300,
+    "editions": 177,
+    "families": 138,
+    "insurers": {
+      "lic": 93,
+      "nia": 101,
+      "ergo": 26
+    },
+    "rejections": {
+      "duplicate": 88,
+      "ambiguous_axis": 96
+    }
+  },
+  "missing_rankings": 55
+}

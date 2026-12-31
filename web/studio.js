@@ -117,6 +117,47 @@ function retrievalTiming(report,wide,prepared){
   esc(start.bge_startup.p50_ms)+' ms.</p><p>Misses use new policy and question pairs. Embeddings may be reused. Repeats reuse rankings. Timings exclude answer generation.</p>'+stress)
 }
 
+function evaluation81(v){
+ if(!v?.overall)return card('V8.1 · Evaluation','No matching report for the active library.')
+ const {overall:o,groups,coverage,judge:j,targets,sample}=v
+ const pct=x=>(100*x).toFixed(1)+'%'
+ const ci=m=>m?.ci?m.ci.map(pct).join(' – '):'—'
+ const value=m=>m?pct(m.mean):'Pending'
+ const metric=(label,key)=>{const m=o.metrics[key]
+   return {measure:label,cases:m?.n,estimate:value(m),interval_95:ci(m),decision:targets[key]||'—'}}
+ const labels={routed:'Multi-step',visual:'Visual',fact:'Facts',exact:'Definitions',negative:'Scope controls'}
+ const bars=Object.entries(groups).map(([key,g])=>{
+   const m=g.metrics.all_sources||g.metrics.expected_action
+   return '<div class="v81bar"><span>'+esc(labels[key])+'</span><progress max="1" value="'+Number(m.mean)+'" aria-label="'+esc(labels[key])+'"></progress><b>'+Math.round(m.mean*m.n)+' / '+m.n+'</b></div>'
+ }).join('')
+ const rows=Object.entries(groups).map(([k,g])=>({group:labels[k],total:g.n,answered:g.counts.answer||0,
+    abstained:g.counts.abstain||0,refused:g.counts.refuse||0,errors:g.counts.error||0,
+    interval_95:ci(g.metrics.all_sources||g.metrics.expected_action)}))
+ const stats=[['Cases',o.n],['Answered',o.counts.answer||0],['Abstained',o.counts.abstain||0],['Refused',o.counts.refuse||0]]
+ const numbers='<div class="v81stats">'+stats.map(([k,n])=>'<div>'+k+'<strong>'+Number(n)+'</strong></div>').join('')+'</div>'
+ const diagnostic=[['All draft sources','all_sources'],['Verified citation links','verified_links'],['Draft citation precision','citation_precision'],
+    ['False abstentions','false_abstention'],['Missing facts','abstain_accuracy'],['Required refusals','refuse_accuracy'],
+    ['Page Recall@5','page_recall5'],['Exact table cells','exact_cell'],['Recall@3','recall3'],['Recall@10','recall10'],['MRR@10','mrr10'],['NDCG@10','ndcg10']]
+ const formal=[['Context precision','context_precision'],['Context recall','context_recall'],['Faithfulness','faithfulness'],
+    ['Answer relevancy','answer_relevancy'],['Answer correctness','answer_correctness'],['Exclusion recall','exclusion_recall'],['Including abstentions','exclusion_all']]
+ const byGroup=Object.entries(groups).flatMap(([k,g])=>formal.flatMap(([name,key])=>{
+   const m=g.metrics[key]
+   return m?[{group:labels[k],measure:name,cases:m.n,estimate:value(m),interval_95:ci(m)}]:[]
+ }))
+ const measures=a=>table(a.map(([label,key])=>metric(label,key)),['measure','cases','estimate','interval_95','decision'])
+ return card('V8.1 · Automatic evaluation','<section id="evaluation81"><span class="tag">'+
+    (j.approved?'Judge approved':'Human review pending')+'</span><p>Local replay · '+sample.editions+' editions · '+sample.families+' product families · Extractive answers</p>'+numbers+
+    '<h3>Draft source matches and scope checks</h3>'+bars+
+    '<p>The first four groups require every draft source. Scope controls measure the expected refusal or abstention. A source match alone cannot establish correctness.</p>'+
+    '<details><summary>Outcomes and 95% intervals</summary>'+table(rows,Object.keys(rows[0]))+measures(diagnostic)+
+    '<p>Ranking metrics exclude '+v.missing_rankings+' text cases without a returned ranking. Local median '+o.p50_ms.toFixed(1)+' ms · p99 '+(o.p99_ms/1000).toFixed(2)+' s with a reusable visual worker.</p></details>'+
+    '<details><summary>Human validation and RAGAS metrics</summary><p>Sample audit '+j.audit+' / '+sample.audit+
+    ' · Judge labels '+j.human+' / 50 · Exclusion reviews '+(coverage.total-(coverage.states.missing||0))+' / '+coverage.total+'</p>'+
+    (j.agreement.n?'<p>Cohen’s κ '+(j.agreement.kappa?.toFixed(3)??'undefined')+' · False passes '+j.agreement.fp+' / '+j.agreement.human_failures+'</p>':'')+
+    measures(formal)+(byGroup.length?table(byGroup,Object.keys(byGroup[0])):'')+
+    '<p>Acceptance requires a validated judge and a lower 95% bound above 70% for context precision and 85% for faithfulness. RAGAS uses answered, answerable cases. Missing scores stay pending.</p></details></section>')
+}
+
 function agentReport(v){
  if(!v?.routing)return ''
  const count=m=>Number(m.correct)+' / '+Number(m.count)
@@ -155,7 +196,7 @@ async function research(i){
  const pending=s.v62?.benchmark?'':'<p>Independent retrieval scores are pending review and adjudication.</p>'
  app.insertAdjacentHTML('afterbegin',card('V6.4 · Retrieval evaluation',reports+pending+
   '<p>These measures track retrieved evidence. Answer support and complete exclusions require separate checks.</p>'))
- if(i===7)app.insertAdjacentHTML('afterbegin',agentReport(s.v8))
+ if(i===7)app.insertAdjacentHTML('afterbegin',evaluation81(s.v81)+agentReport(s.v8))
  if(i===8)app.insertAdjacentHTML('afterbegin',benchmark65(s.load65,s.quality65)+retrievalTiming(s.load64,s.wide64,s.library_prepared))
 }
 

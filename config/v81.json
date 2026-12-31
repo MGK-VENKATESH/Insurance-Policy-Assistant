@@ -1,0 +1,33 @@
+{
+  "version": "8.1.0",
+  "baseline": "7dfd116",
+  "snapshot": "4cf379a7671f",
+  "seed": 13081,
+  "ragas": "0.4.4",
+  "generator": "quotes",
+  "judge": "qwen2.5:3b",
+  "embeddings": "nomic-embed-text:latest",
+  "minimum": {
+    "context_precision": 0.7,
+    "faithfulness": 0.85
+  },
+  "bootstrap": 10000,
+  "splits": {
+    "evaluation": {
+      "visual": 50,
+      "routed": 50,
+      "fact": 50,
+      "exact": 40,
+      "negative": 30
+    },
+    "judge": {
+      "fact": 25,
+      "exact": 25
+    },
+    "holdout": {
+      "exact": 25,
+      "fact": 25,
+      "negative": 10
+    }
+  }
+}

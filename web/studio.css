@@ -37,3 +37,12 @@ aside button.on{box-shadow:inset 3px 0 #58d5bb}
 .dual article,.single article{min-width:0}
 .pick input[type=number]{width:95px}
 @media(max-width:660px){.modebar small{display:none}.modebar button{padding:6px 8px}.chatbar{padding:6px 0}.chatbar strong{font-size:17px}.modebar{padding-bottom:5px}}
+
+.v81stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;color:var(--mut)}
+.v81stats div{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.v81stats strong{display:block;font-size:1.6rem;color:var(--ink)}
+.v81bar{display:grid;grid-template-columns:8em 1fr 5em;align-items:center;gap:10px;margin:9px 0}
+.v81bar progress{width:100%;min-width:0;height:14px;accent-color:var(--accent)}
+.v81bar b{text-align:right;font-variant-numeric:tabular-nums}
+#evaluation81 p{color:var(--mut)}
+@media(max-width:600px){.v81stats{grid-template-columns:1fr 1fr}.v81bar{font-size:13px;gap:5px}}

@@ -1,0 +1,25 @@
+{
+  "snapshot": "4cf379a7671f",
+  "sources": {
+    "eval/questions.jsonl": 140,
+    "eval/v2/questions.jsonl": 1860,
+    "eval/gold30.jsonl": 30,
+    "data/v62/4cf379a7671f/gold.jsonl": 30,
+    "data/v62/4cf379a7671f/benchmark.jsonl": 120,
+    "eval/v7/questions.csv": 40,
+    "docs/v8/calibration.json": 80
+  },
+  "verified_references": 290,
+  "prior_editions": 173,
+  "near_pairs": 1,
+  "same_edition_pairs": 0,
+  "audit_by_type": {
+    "visual": 8,
+    "routed": 8,
+    "fact": 7,
+    "exact": 6,
+    "negative": 4
+  },
+  "holdout_checksum": true,
+  "normalized_duplicates": 0
+}
