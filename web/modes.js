@@ -17,7 +17,7 @@ function modePanel(box,visualOnly=false){
   const labels={automatic:'Automatic',comparison:'Comparison',manual:'Manual'}
   panel.innerHTML=(locked?'<b>'+esc(architectures[locked][0])+'</b>':Object.entries(labels).map(([k,label])=>'<button data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+label+'</button>').join(''))+
   (mode==='manual'?'<button id="configure">Configure · '+esc(manual.retrieval)+' / '+esc(manual.architecture)+'</button>':
-    '<small>'+(mode==='automatic'?'Ask in your own words. I’ll find and check the relevant clauses.':'Choose a search method, inspect passages and compare two answers.')+'</small>')
+    '<small>'+(mode==='automatic'?'Ask about a clause, table or benefit. I’ll check the sources and flag exclusions.':'Choose a search method, inspect passages and compare two answers.')+'</small>')
  }
  panel.onclick=async e=>{
   if(job)return

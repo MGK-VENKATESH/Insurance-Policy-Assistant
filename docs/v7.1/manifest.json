@@ -1,0 +1,12 @@
+{
+  "snapshot": "4cf379a7671f",
+  "inputs": {
+    "questions.csv": "00edb26b6b270cf2e98cb4026a0c3f57ecb971437a5da24693b865deb7d7508e",
+    "gold.jsonl": "a9dc886a8efb43beb8a9c9b59fb1f26efaffa73caf8a42ff370c49e2420f7482",
+    "current.json": "82faad77b35a47d5474bc33c60ed8f4f1c609fb499dc100babaaeb341d7ffca3"
+  },
+  "baseline": "65d01a5",
+  "encoder": "all-MiniLM-L6-v2",
+  "mode": "hybrid",
+  "generator": "quotes"
+}

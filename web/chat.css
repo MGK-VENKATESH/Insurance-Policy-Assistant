@@ -116,3 +116,11 @@ nav details button{padding:8px 10px}
  .visual-view:has(#visualEdition:invalid) .composer .row:before{font-size:11px;max-width:68%}
  .visual-view .chatbar strong{max-width:none;width:100%;font-size:22px}
 }
+
+.agentEvidence{margin:1rem 0 .6rem;overflow-wrap:anywhere;font-size:.94em;line-height:1.55}
+.agentEvidence summary{cursor:pointer;font-weight:600;padding:.4rem 0}
+.agentEvidence li{margin:.4rem 0}
+.agentCheck{border-left:3px solid var(--accent);padding:.4rem .9rem;margin:.5rem 0;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.agentCheck>p{margin:.45rem 0}
+.agentCheck blockquote{margin:.7rem 0;padding:.7rem}
+.agentEvidence details[open]{max-height:24rem;overflow:auto}

@@ -1,0 +1,7 @@
+{
+  "version": "8.0.0",
+  "snapshot": "4cf379a7671f",
+  "lower": 0.25,
+  "upper": 0.90,
+  "calibration": "40 development fixtures, unreviewed · eval.v8.calibrate"
+}

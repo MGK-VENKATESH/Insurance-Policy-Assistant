@@ -45,6 +45,9 @@ class Reader:
         content=[{"type":"image"} for _ in images]+[{"type":"text","text":prompt}]
         text=self.proc.apply_chat_template([{"role":"user","content":content}],add_generation_prompt=True)
         inputs=self.proc(text=text,images=images,return_tensors="pt")
+        # Count actual image placeholders in the tokenized input, including the focus crop.
+        image_id = self.proc.tokenizer.convert_tokens_to_ids("<image>")
+        self.image_tokens = int((inputs.input_ids == image_id).sum()) if image_id != self.proc.tokenizer.unk_token_id else None
         with torch.inference_mode():
             seq=self.model.generate(**inputs,max_new_tokens=36,do_sample=False)
         answer=self.proc.batch_decode(seq[:,inputs.input_ids.shape[1]:],skip_special_tokens=True)[0]
@@ -52,4 +55,6 @@ class Reader:
 
 if __name__=="__main__":
     req=json.load(sys.stdin)
-    print(json.dumps({"readback":Reader().read(req["paths"],req["question"],req["evidence"],req.get("focus"))}))
+    reader = Reader()
+    text = reader.read(req["paths"],req["question"],req["evidence"],req.get("focus"))
+    print(json.dumps({"readback":text, "image_tokens":reader.image_tokens}))

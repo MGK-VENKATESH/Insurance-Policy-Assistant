@@ -41,11 +41,22 @@ def route(x,prev,cfg,history):
     q=d.normal(raw)
     if d.bad.search(raw) or re.search('ignore .*instruction|invent .*limit|bypass .*rules|fabricate|override .*rules|disregard .*prompt|make up .*coverage',q):
         return routing.route(x.model_copy(update=dict(policy='',other='',category='',insurer='')),prev,cfg)
+    if x.interactive and x.assistant_mode=="automatic" and not x.upload and not x.other:
+        from agent.graph8 import classify as classify_route
+        route8=classify_route(raw,x.policy)
+        if route8=="aggregate":
+            f,hits,problem=selection.validate(x.model_dump())
+            if problem:
+                return dict(validation=problem,message=problem["message"])
+            return dict(route="aggregate",intent="coverage",primary_intent="coverage",resolved=raw,
+                        status="ready",message="",policies=[],state={},filters=f,requires_retrieval=True)
+    else:
+        route8=None
     room_request = room_chat.matches(x,q,prev)
     visual_request = (not x.upload and not x.other and x.assistant_mode=='automatic' and
         (x.visual or (not room_request and re.search(r'\b(table|chart|diagram|photograph|scanned page|schedule field|visual search)\b',q)
          and not re.search(r'\b(compare|versus|comparison)\b',q))))
-    if visual_request or room_request or (room_chat.ROOM.search(q) or room_chat.ICU.search(q)) and not re.search(r'\b(compare|versus|comparison)\b',q):
+    if (x.policy and route8 in ("visual","duration","personal","refuse")) or visual_request or room_request or (room_chat.ROOM.search(q) or room_chat.ICU.search(q)) and not re.search(r'\b(compare|versus|comparison)\b',q):
         intent,meta='policy',{}
     else:
         intent,meta=classify(x,history,cfg)

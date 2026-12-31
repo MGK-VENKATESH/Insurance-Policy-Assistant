@@ -171,11 +171,14 @@ def attach(app,sql,lock,settings):
                 else:ctx=await asyncio.to_thread(routing.route,x,prev,cfg)
                 if x.interactive and not x.methods:
                     from agent import interactive as ui,comparison
-                    if ctx['route']=='visual':
-                        from agent.visual7 import answer as visual_answer
-                        yield packet(progress='Searching this edition and reading the selected page locally…')
-                        item=await asyncio.to_thread(visual_answer,ctx['policies'][0],x.question)
-                        ctx.update(status=item['status'],message=item['message'],visual=item)
+                    from agent import automatic8
+                    if automatic8.eligible(x,ctx):
+                        yield packet(progress='Checking the sources, exclusions and supporting evidence…')
+                        try:
+                            runs=await asyncio.to_thread(automatic8.handle,x,ctx,cfg)
+                        except PermissionError:
+                            ctx.pop('room',None)
+                            ctx.update(status='clarify',message='Please check the selected edition and filters. I could not verify this evidence.')
                     elif ctx['route']=='social' or x.question.lower().strip('!. ') in ('ok','okay','how are you','nice','cool','great'):
                         ctx.update(route='social',status='answer',requires_retrieval=False,message='')
                         yield packet(progress='Writing a reply with the local model…')
@@ -245,6 +248,10 @@ def attach(app,sql,lock,settings):
             if ctx.get('visual'):
                 v=ctx['visual']
                 ctx['references']=[r['id'] for r in [v.get('citation'),*v.get('other_regions',[]),*v.get('exclusions',[])] if r]
+            if ctx.get('agent') and not ctx.get('room'):
+                ctx['references']=list(dict.fromkeys(ctx['references']+[
+                    u['id'] for a in ctx['agent'] for u in a['sources']]+[
+                    u['id'] for a in ctx['agent'] for c in a['checks'] for u in c.get('exclusions',[])]))
             if 'state' in ctx:ctx['state']['references']=ctx['references']
             turn=dict(resources=dict(cpu_seconds=time.process_time()-cpu,rss_mb=psutil.Process().memory_info().rss/1e6),thread=key,persisted=bool(cfg['persist'] and not x.methods and key not in ephemeral),id=uuid.uuid4().hex,time=datetime.now().isoformat(timespec='milliseconds'),snapshot=dialog.live.snap,question=x.question,input=x.model_dump(),previous=prev,context=ctx,status=status,runs=runs,error=failure,ms=dialog.elapsed(start))
             if not x.methods and not turn['persisted']:

@@ -19,3 +19,4 @@ matplotlib
 psutil
 
 networkx>=3.2,<4
+langgraph==1.2.25

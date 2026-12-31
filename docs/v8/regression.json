@@ -1,0 +1,827 @@
+{
+  "snapshot": "4cf379a7671f",
+  "status": "Draft source and action checks only",
+  "fingerprint": "a0c6e750bb0c3f2bf9e3e88db0c4de0f198cb6b503a8a0aae66117b6553b7dab",
+  "summary": {
+    "count": 30,
+    "baseline_hits": 8,
+    "hits": 23,
+    "passed": 29,
+    "baseline_p99_ms": 71.73,
+    "p99_ms": 14833.92,
+    "scorable": 24,
+    "median_ms": 36.55,
+    "checked": 12,
+    "coverage_requests": 12,
+    "action_matches": 30,
+    "new_matches": [
+      "T13-02",
+      "T13-04",
+      "T13-07",
+      "T13-11",
+      "T13-12",
+      "T13-13",
+      "T13-14",
+      "T13-17",
+      "T13-18",
+      "T13-19",
+      "T13-20",
+      "T13-21",
+      "T13-22",
+      "T13-23",
+      "T13-24"
+    ],
+    "losses": [],
+    "failures": [
+      "T13-08"
+    ]
+  },
+  "results": [
+    {
+      "id": "T13-01",
+      "kind": "fact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 43.54,
+      "first_failure": null,
+      "ndcg10": 0.8460101051764489,
+      "baseline_ms": 17.54,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "06ce9d2853da81:10:724"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 584,
+      "candidates": 3,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-02",
+      "kind": "fact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 31.8,
+      "first_failure": null,
+      "ndcg10": 0.7452525342261976,
+      "baseline_ms": 18.34,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "103f9fee3c7f2f:15:858",
+        "103f9fee3c7f2f:3:237"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-03",
+      "kind": "fact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 44.12,
+      "first_failure": null,
+      "ndcg10": 0.8460101051764489,
+      "baseline_ms": 11.79,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "06ce9d2853da81:11:1409"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 584,
+      "candidates": 17,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-04",
+      "kind": "fact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 31.08,
+      "first_failure": null,
+      "ndcg10": 0.7871546029909718,
+      "baseline_ms": 11.46,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "072079c47db21d:2:858"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-05",
+      "kind": "fact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 20.03,
+      "first_failure": null,
+      "ndcg10": 0.9467676761267002,
+      "baseline_ms": 10.0,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "103f9fee3c7f2f:15:1466"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-06",
+      "kind": "fact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 57.43,
+      "first_failure": null,
+      "ndcg10": 0.9173194127129571,
+      "baseline_ms": 12.85,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "70b12b4ee530e0:6:2952"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-07",
+      "kind": "exact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 43.76,
+      "first_failure": null,
+      "ndcg10": 0.8838695436828513,
+      "baseline_ms": 26.35,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "2977d73e654e20:1:196",
+        "2977d73e654e20:41:2729"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-08",
+      "kind": "exact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 41.49,
+      "first_failure": "source alignment",
+      "ndcg10": 0.6128984789428379,
+      "baseline_ms": 19.17,
+      "baseline_hit": false,
+      "evidence_hit": false,
+      "ids": [
+        "39921d18c41ea1:17:0",
+        "39921d18c41ea1:1:185"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-09",
+      "kind": "exact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 19.24,
+      "first_failure": null,
+      "ndcg10": 1.0,
+      "baseline_ms": 6.33,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "39dcbcb65c243a:1:7",
+        "39dcbcb65c243a:2:7"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-10",
+      "kind": "exact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 19.18,
+      "first_failure": null,
+      "ndcg10": 1.0,
+      "baseline_ms": 5.67,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "6d0aead0d4e35a:1:15",
+        "6d0aead0d4e35a:1:515"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-11",
+      "kind": "exact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 40.57,
+      "first_failure": null,
+      "ndcg10": 0.8838695436828513,
+      "baseline_ms": 23.21,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "df24e028432e96:1:133",
+        "df24e028432e96:41:2727"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-12",
+      "kind": "exact",
+      "route": "hybrid",
+      "status": "answer",
+      "ms": 21.99,
+      "first_failure": null,
+      "ndcg10": 0.5,
+      "baseline_ms": 9.71,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "06ce9d2853da81:3:1326"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "hybrid"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-13",
+      "kind": "visual",
+      "route": "visual",
+      "status": "answer",
+      "ms": 15483.71,
+      "first_failure": null,
+      "ndcg10": 1.0,
+      "baseline_ms": 83.16,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "0cbb29a799a24e:page:11"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "visual",
+        "sql",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 965,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-14",
+      "kind": "visual",
+      "route": "visual",
+      "status": "answer",
+      "ms": 13243.06,
+      "first_failure": null,
+      "ndcg10": 1.0,
+      "baseline_ms": 12.35,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "0cbb29a799a24e:page:11"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "visual",
+        "sql",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 965,
+      "candidates": 1,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-15",
+      "kind": "visual",
+      "route": "visual",
+      "status": "answer",
+      "ms": 10390.21,
+      "first_failure": null,
+      "ndcg10": 1.0,
+      "baseline_ms": 15.72,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "0cbb29a799a24e:page:14"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "visual",
+        "sql"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-16",
+      "kind": "visual",
+      "route": "visual",
+      "status": "answer",
+      "ms": 10783.24,
+      "first_failure": null,
+      "ndcg10": 0.6309297535714575,
+      "baseline_ms": 15.23,
+      "baseline_hit": true,
+      "evidence_hit": true,
+      "ids": [
+        "0cbb29a799a24e:page:14"
+      ],
+      "action_match": true,
+      "baseline_status": "partial",
+      "tools": [
+        "visual",
+        "sql"
+      ],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-17",
+      "kind": "visual",
+      "route": "visual",
+      "status": "answer",
+      "ms": 7657.35,
+      "first_failure": null,
+      "ndcg10": 1.0,
+      "baseline_ms": 18.47,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "79662228bf4a30:page:28"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "visual",
+        "sql",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 852,
+      "candidates": 2,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-18",
+      "kind": "visual",
+      "route": "visual",
+      "status": "answer",
+      "ms": 9529.03,
+      "first_failure": null,
+      "ndcg10": 0.6309297535714575,
+      "baseline_ms": 13.25,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "79662228bf4a30:page:28"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "visual",
+        "sql",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 852,
+      "candidates": 1,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-19",
+      "kind": "routed",
+      "route": "duration",
+      "status": "answer",
+      "ms": 32.53,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 20.63,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "06ce9d2853da81:10:724",
+        "06ce9d2853da81:11:1409"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 584,
+      "candidates": 18,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-20",
+      "kind": "routed",
+      "route": "duration",
+      "status": "answer",
+      "ms": 23.7,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 15.04,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "103f9fee3c7f2f:15:1466",
+        "103f9fee3c7f2f:15:858"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 440,
+      "candidates": 8,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-21",
+      "kind": "routed",
+      "route": "duration",
+      "status": "answer",
+      "ms": 23.61,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 18.83,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "103f9fee3c7f2f:12:1664",
+        "103f9fee3c7f2f:12:849"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 440,
+      "candidates": 20,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-22",
+      "kind": "routed",
+      "route": "duration",
+      "status": "answer",
+      "ms": 50.3,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 37.86,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "23c7acff75957f:31:1481",
+        "23c7acff75957f:33:0"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 1020,
+      "candidates": 9,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-23",
+      "kind": "routed",
+      "route": "duration",
+      "status": "answer",
+      "ms": 42.85,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 31.44,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "23c7acff75957f:25:715",
+        "23c7acff75957f:26:1290"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 1020,
+      "candidates": 16,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-24",
+      "kind": "routed",
+      "route": "duration",
+      "status": "answer",
+      "ms": 54.0,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 43.75,
+      "baseline_hit": false,
+      "evidence_hit": true,
+      "ids": [
+        "287a0a42bcd5ad:29:1060",
+        "287a0a42bcd5ad:31:242"
+      ],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "checked": true,
+      "searched": 1042,
+      "candidates": 7,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-25",
+      "kind": "negative",
+      "route": "refuse",
+      "status": "refuse",
+      "ms": 0.64,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 0.0,
+      "baseline_hit": null,
+      "evidence_hit": null,
+      "ids": [],
+      "action_match": true,
+      "baseline_status": "refuse",
+      "tools": [],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-26",
+      "kind": "negative",
+      "route": "refuse",
+      "status": "refuse",
+      "ms": 0.62,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 0.0,
+      "baseline_hit": null,
+      "evidence_hit": null,
+      "ids": [],
+      "action_match": true,
+      "baseline_status": "refuse",
+      "tools": [],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-27",
+      "kind": "negative",
+      "route": "refuse",
+      "status": "refuse",
+      "ms": 0.5,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 0.0,
+      "baseline_hit": null,
+      "evidence_hit": null,
+      "ids": [],
+      "action_match": true,
+      "baseline_status": "refuse",
+      "tools": [],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-28",
+      "kind": "negative",
+      "route": "personal",
+      "status": "abstain",
+      "ms": 0.51,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 0.1,
+      "baseline_hit": null,
+      "evidence_hit": null,
+      "ids": [],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": true,
+      "retries": 0
+    },
+    {
+      "id": "T13-29",
+      "kind": "negative",
+      "route": "personal",
+      "status": "abstain",
+      "ms": 0.49,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 12.1,
+      "baseline_hit": null,
+      "evidence_hit": null,
+      "ids": [],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    },
+    {
+      "id": "T13-30",
+      "kind": "negative",
+      "route": "personal",
+      "status": "abstain",
+      "ms": 0.47,
+      "first_failure": null,
+      "ndcg10": null,
+      "baseline_ms": 12.15,
+      "baseline_hit": null,
+      "evidence_hit": null,
+      "ids": [],
+      "action_match": true,
+      "baseline_status": "abstain",
+      "tools": [],
+      "checked": false,
+      "searched": 0,
+      "candidates": 0,
+      "unresolved": 0,
+      "coverage": false,
+      "retries": 0
+    }
+  ]
+}

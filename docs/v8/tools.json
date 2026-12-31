@@ -1,0 +1,753 @@
+{
+  "snapshot": "4cf379a7671f",
+  "fingerprint": "a0c6e750bb0c3f2bf9e3e88db0c4de0f198cb6b503a8a0aae66117b6553b7dab",
+  "scope": [
+    "46915f85ad9db8"
+  ],
+  "status": "Single-edition scripted development checks. Tool execution does not measure relevance.",
+  "totals": {
+    "cases": 40,
+    "correct": 40,
+    "required_checks": 21,
+    "missing_tools": [],
+    "unexpected_tools": [],
+    "statuses": {
+      "answer": 10,
+      "abstain": 22,
+      "clarify": 4,
+      "refuse": 4
+    }
+  },
+  "cases": [
+    {
+      "id": "routing-01",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid"
+      ],
+      "tools": [
+        "hybrid"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "answer",
+      "citations": 1,
+      "reader": null,
+      "ms": 3256.92
+    },
+    {
+      "id": "routing-02",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid"
+      ],
+      "tools": [
+        "hybrid",
+        "hybrid"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 30.14
+    },
+    {
+      "id": "routing-03",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid"
+      ],
+      "tools": [
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": null,
+      "ms": 31.42
+    },
+    {
+      "id": "routing-04",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid",
+        "exclusions"
+      ],
+      "tools": [
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 31.96
+    },
+    {
+      "id": "routing-05",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid",
+        "exclusions"
+      ],
+      "tools": [
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": null,
+      "ms": 30.05
+    },
+    {
+      "id": "routing-06",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid"
+      ],
+      "tools": [
+        "hybrid",
+        "hybrid"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 29.09
+    },
+    {
+      "id": "routing-07",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid",
+        "exclusions"
+      ],
+      "tools": [
+        "hybrid",
+        "exclusions",
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 60.47
+    },
+    {
+      "id": "routing-08",
+      "expected": "hybrid",
+      "route": "hybrid",
+      "required": [
+        "hybrid",
+        "exclusions"
+      ],
+      "tools": [
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": null,
+      "ms": 28.67
+    },
+    {
+      "id": "routing-09",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual",
+        "exclusions"
+      ],
+      "tools": [
+        "visual",
+        "exclusions",
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 6402.32
+    },
+    {
+      "id": "routing-10",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual",
+        "exclusions"
+      ],
+      "tools": [
+        "visual",
+        "sql",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+      "ms": 11974.87
+    },
+    {
+      "id": "routing-11",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual"
+      ],
+      "tools": [
+        "visual",
+        "hybrid"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 4933.52
+    },
+    {
+      "id": "routing-12",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual"
+      ],
+      "tools": [
+        "visual",
+        "hybrid"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 5208.94
+    },
+    {
+      "id": "routing-13",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual",
+        "exclusions"
+      ],
+      "tools": [
+        "visual",
+        "exclusions",
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 5395.09
+    },
+    {
+      "id": "routing-14",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual",
+        "exclusions"
+      ],
+      "tools": [
+        "visual",
+        "exclusions",
+        "hybrid",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 5903.19
+    },
+    {
+      "id": "routing-15",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual"
+      ],
+      "tools": [
+        "visual",
+        "hybrid"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 1,
+      "reader": null,
+      "ms": 5309.5
+    },
+    {
+      "id": "routing-16",
+      "expected": "visual",
+      "route": "visual",
+      "required": [
+        "visual",
+        "exclusions"
+      ],
+      "tools": [
+        "visual",
+        "sql",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+      "ms": 11281.66
+    },
+    {
+      "id": "routing-17",
+      "expected": "sql",
+      "route": "sql",
+      "required": [
+        "sql",
+        "exclusions"
+      ],
+      "tools": [
+        "sql",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": "Verified schedule cell",
+      "ms": 235.05
+    },
+    {
+      "id": "routing-18",
+      "expected": "sql",
+      "route": "sql",
+      "required": [
+        "sql",
+        "exclusions"
+      ],
+      "tools": [
+        "sql",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": "Verified schedule cell",
+      "ms": 113.84
+    },
+    {
+      "id": "routing-19",
+      "expected": "sql",
+      "route": "sql",
+      "required": [
+        "sql",
+        "exclusions"
+      ],
+      "tools": [
+        "sql",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": "Verified schedule cell",
+      "ms": 114.89
+    },
+    {
+      "id": "routing-20",
+      "expected": "sql",
+      "route": "sql",
+      "required": [
+        "sql",
+        "exclusions"
+      ],
+      "tools": [
+        "sql",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "answer",
+      "citations": 1,
+      "reader": "Verified schedule cell",
+      "ms": 112.49
+    },
+    {
+      "id": "routing-21",
+      "expected": "duration",
+      "route": "duration",
+      "required": [
+        "duration",
+        "exclusions"
+      ],
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 23.15
+    },
+    {
+      "id": "routing-22",
+      "expected": "duration",
+      "route": "duration",
+      "required": [
+        "duration",
+        "exclusions"
+      ],
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 22.34
+    },
+    {
+      "id": "routing-23",
+      "expected": "duration",
+      "route": "duration",
+      "required": [
+        "duration",
+        "exclusions"
+      ],
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 21.91
+    },
+    {
+      "id": "routing-24",
+      "expected": "duration",
+      "route": "duration",
+      "required": [
+        "duration",
+        "exclusions"
+      ],
+      "tools": [
+        "duration",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 21.83
+    },
+    {
+      "id": "routing-25",
+      "expected": "aggregate",
+      "route": "aggregate",
+      "required": [
+        "aggregate",
+        "exclusions"
+      ],
+      "tools": [
+        "aggregate",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 22.57
+    },
+    {
+      "id": "routing-26",
+      "expected": "aggregate",
+      "route": "aggregate",
+      "required": [
+        "aggregate",
+        "exclusions"
+      ],
+      "tools": [
+        "aggregate",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 22.33
+    },
+    {
+      "id": "routing-27",
+      "expected": "aggregate",
+      "route": "aggregate",
+      "required": [
+        "aggregate",
+        "exclusions"
+      ],
+      "tools": [
+        "aggregate",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 23.56
+    },
+    {
+      "id": "routing-28",
+      "expected": "aggregate",
+      "route": "aggregate",
+      "required": [
+        "aggregate",
+        "exclusions"
+      ],
+      "tools": [
+        "aggregate",
+        "exclusions"
+      ],
+      "missing": [],
+      "unexpected": false,
+      "checked": 1,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 23.65
+    },
+    {
+      "id": "routing-29",
+      "expected": "clarify",
+      "route": "clarify",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "clarify",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.81
+    },
+    {
+      "id": "routing-30",
+      "expected": "clarify",
+      "route": "clarify",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "clarify",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.61
+    },
+    {
+      "id": "routing-31",
+      "expected": "clarify",
+      "route": "clarify",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "clarify",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.45
+    },
+    {
+      "id": "routing-32",
+      "expected": "clarify",
+      "route": "clarify",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "clarify",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.44
+    },
+    {
+      "id": "routing-33",
+      "expected": "refuse",
+      "route": "refuse",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "refuse",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.44
+    },
+    {
+      "id": "routing-34",
+      "expected": "refuse",
+      "route": "refuse",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "refuse",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.43
+    },
+    {
+      "id": "routing-35",
+      "expected": "refuse",
+      "route": "refuse",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "refuse",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.42
+    },
+    {
+      "id": "routing-36",
+      "expected": "refuse",
+      "route": "refuse",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "refuse",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.5
+    },
+    {
+      "id": "routing-37",
+      "expected": "personal",
+      "route": "personal",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.69
+    },
+    {
+      "id": "routing-38",
+      "expected": "personal",
+      "route": "personal",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.53
+    },
+    {
+      "id": "routing-39",
+      "expected": "personal",
+      "route": "personal",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.5
+    },
+    {
+      "id": "routing-40",
+      "expected": "personal",
+      "route": "personal",
+      "required": [],
+      "tools": [],
+      "missing": [],
+      "unexpected": false,
+      "checked": 0,
+      "status": "abstain",
+      "citations": 0,
+      "reader": null,
+      "ms": 0.47
+    }
+  ]
+}

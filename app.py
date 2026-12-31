@@ -12,7 +12,7 @@ from datetime import datetime
 from contextlib import closing
 import hashlib
 import os,sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v7.json').read_text())['version'])
+app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v8.json').read_text())['version'])
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -133,7 +133,15 @@ def answer(x:Input,request:Request):
         from agent.baseline import answer as generate
         valid(x.policy)
         with lock:return generate(x.policy,x.question,settings())
-    return handle(x.policy,x.question,"benchmark" if request.headers.get("x-lab") else "query")
+    from agent.automatic8 import api
+    with lock:
+        r=api(x.question,x.policy,settings())
+    # Keep user text and evidence out of telemetry. Saved chat remains local.
+    save("benchmark" if request.headers.get("x-lab") else "query",
+         dict(time=datetime.now().isoformat(timespec="seconds"),question="[redacted]",
+              policy=r["policy"],status=r["status"],ms=r["ms"],method=r["method"],
+              primary=[],related={},message="See local chat for answer details."))
+    return r
 @app.post('/api/compare')
 def compare(x:Compare):
     valid(x.policy)

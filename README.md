@@ -1,4 +1,8 @@
-# PolicyLens V7.0 | Active development workspace
+# PolicyLens V8.0 | Active development workspace
+
+Use **AI Assistant → Automatic** to ask about a public policy edition. The assistant can search text, read a page or verify a table cell. Expand **How I checked** for the route, evidence grade and retry. **Research & Experiments → Evaluation & Quality** shows the V7.1 comparison and V8.0 development checks. Independent review is pending.
+
+[V8 setup and walkthrough](docs/v8/README.md) · [V8 regression and remaining issues](docs/v8/REPORT.md) · [V7.1 paired visual comparison](docs/v7.1/REPORT.md)
 
 Open **RAG Architectures → [Visual Document RAG](http://127.0.0.1:8130/#visual-rag)** or use **AI Assistant → Automatic → Visual search**. Choose an exact library edition, ask a question and open the highlighted source. All 5,822 pages from 274 public editions passed the [layout, image and ColPali index audit](docs/v7/full-audit.json). The 40 development questions cover six editions and await independent review. Use `bash ops/v7_build.sh status` for local counts.
 
@@ -7,7 +11,7 @@ Open **RAG Architectures → [Visual Document RAG](http://127.0.0.1:8130/#visual
 | Project version | Scope | Purpose |
 | --- | --- | --- |
 | CO3 · V6.5.0 · `co3-frozen` | CO1–CO3, snapshot `4cf379a7671f` | Faculty demonstration and preservation of the evidence at the checkpoint |
-| Development · V7.0.0 · `main` | V6.5 plus visual document retrieval, SQL cells and highlighted evidence | Active development, evaluation and future human review |
+| Development · V8.0.0 · `main` | V7 visual retrieval, V7.1 paired evaluation and V8 routing, grading and exclusion checks | Active development, evaluation and future human review |
 
 | Local resource | CO3 | Development |
 | --- | --- | --- |
@@ -21,7 +25,7 @@ Open **RAG Architectures → [Visual Document RAG](http://127.0.0.1:8130/#visual
 
 Resolve every relative path inside its own project root. Each folder owns its Git repository, Python environments, `config/`, `data/`, `.runtime/`, `eval/`, `notebooks/`, `docs/` and `web/`. The single dashboard retains the assistant, room and ICU evidence in chat, the policy tools, research views, settings and review workspace.
 
-The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The frozen submission reports 6.5.0. The development server reports 7.0.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
+The local annotated tag `v1.0-co3-complete` identifies the packaged academic source on a side branch from `47564d6`. The release name is a checkpoint label. The frozen submission reports 6.5.0. The development server reports 8.0.0. Git omits private and untracked material, including raw policies, databases, keys and weights. Keep the complete folders private.
 
 ### Run the active dashboard
 
@@ -33,16 +37,16 @@ unset POLICY_DB POLICY_REVIEW_DIR POLICY_PORT OLLAMA_HOST OLLAMA_MODELS HF_HOME 
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 curl -fsS http://127.0.0.1:11434/api/tags
 bash ops/graph.sh status || bash ops/graph.sh start
-bash ops/v7_serve.sh
+bash ops/v8_serve.sh
 ```
 
-Wait for Uvicorn and open [the development dashboard](http://127.0.0.1:8130/). In another terminal run `curl -fsS http://127.0.0.1:8130/health`. Confirm version 7.0.0, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Press Control+C in the serving terminal. If you started this project's graph, then run `bash ops/graph.sh stop` there.
+Wait for Uvicorn and open [the development dashboard](http://127.0.0.1:8130/). In another terminal run `curl -fsS http://127.0.0.1:8130/health`. Confirm version 8.0.0, 274 indexed documents and the `library_prepared`, `tiny_prepared`, `ollama`, `neo4j` and `bge` flags. Press Control+C in the serving terminal. If you started this project's graph, then run `bash ops/graph.sh stop` there.
 
 Keep all future changes and reviewer submissions here. Do not check out the academic tag over this working directory. The CO3 dashboard runs from its own complete folder with `bash ops/co3.sh` and its own local models.
 
 ### Dependencies on this Mac
 
-The installed environment uses Homebrew Python 3.11.11, Java 21, Neo4j Community 5.26.0, Ollama with `qwen2.5:3b`, MiniLM, local BGE and TinyBERT files, PyMuPDF and English OCR data. The Ollama model collection also contains `nomic-embed-text`. The local dashboard uses ECharts. Browser checks use Node.js, Playwright and installed Chrome. See [Python pins](requirements.lock), [evaluation tools](requirements-v5.txt) and [JavaScript pins](package-lock.json). The existing `.venv`, `.runtime/v5/tools` and `node_modules` are included locally. No installation is required for the tested native startup.
+V8 adds LangGraph 1.2.25 to the development environment. The installed environment uses Homebrew Python 3.11.11, Java 21, Neo4j Community 5.26.0, Ollama with `qwen2.5:3b`, MiniLM, local BGE and TinyBERT files, PyMuPDF and English OCR data. The Ollama model collection also contains `nomic-embed-text`. The local dashboard uses ECharts. Browser checks use Node.js, Playwright and installed Chrome. See [Python pins](requirements.lock), [evaluation tools](requirements-v5.txt) and [JavaScript pins](package-lock.json). The existing `.venv`, `.runtime/v5/tools` and `node_modules` are included locally. No installation is required for the tested native startup.
 
 Keep the installed Homebrew Python and the two folder names in place. Virtual environments have absolute launchers. Use one prepared server at a time on this 8 GB Mac to limit memory pressure. Both copies are on one disk. Store an additional encrypted copy on a separate device for disk failure protection.
 

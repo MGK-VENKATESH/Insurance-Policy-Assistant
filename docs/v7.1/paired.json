@@ -1,0 +1,2408 @@
+{
+  "snapshot": "4cf379a7671f",
+  "status": "Draft development references. Human answer audit pending.",
+  "fingerprint": "a0c6e750bb0c3f2bf9e3e88db0c4de0f198cb6b503a8a0aae66117b6553b7dab",
+  "rows": [
+    {
+      "id": "V7-01",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 2785.62,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:8:1186"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 11447.88,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          8,
+          9,
+          6,
+          5,
+          23
+        ],
+        "sources": [
+          "46915f85ad9db8:page:8:table:0"
+        ],
+        "cell": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-02",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 186.86,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:8:1569"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 9683.27,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          8,
+          7,
+          9,
+          1,
+          21
+        ],
+        "sources": [
+          "46915f85ad9db8:page:8:table:0"
+        ],
+        "cell": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-03",
+      "type": "Table cell",
+      "text": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 34.61,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:9:382"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 9677.98,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          9,
+          25,
+          16,
+          26,
+          24
+        ],
+        "sources": [
+          "46915f85ad9db8:page:9:table:0"
+        ],
+        "cell": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-04",
+      "type": "Table cell",
+      "text": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 155.5,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:9:582"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 9049.95,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          9,
+          26,
+          24,
+          11,
+          25
+        ],
+        "sources": [
+          "46915f85ad9db8:page:9:table:0"
+        ],
+        "cell": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-05",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 42.05,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:4:616"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 9506.22,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          9,
+          26,
+          25,
+          24,
+          8
+        ],
+        "sources": [
+          "46915f85ad9db8:page:9:table:0"
+        ],
+        "cell": [
+          12,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-06",
+      "type": "Table cell",
+      "text": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 153.47,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:11:1246"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 9257.07,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          11,
+          10,
+          9,
+          8,
+          14
+        ],
+        "sources": [
+          "46915f85ad9db8:page:11:table:0"
+        ],
+        "cell": [
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-07",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 32.85,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:17:2360"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql"
+        ],
+        "ms": 8204.83,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          17,
+          18,
+          12,
+          20,
+          7
+        ],
+        "sources": [
+          "46915f85ad9db8:page:17:table:0"
+        ],
+        "cell": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-08",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 109.52,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:19:1073"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql"
+        ],
+        "ms": 7755.55,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          19,
+          21,
+          20,
+          7,
+          17
+        ],
+        "sources": [
+          "46915f85ad9db8:page:19:table:0"
+        ],
+        "cell": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-09",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 115.28,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:15:1051"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 8555.87,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          15,
+          16,
+          20,
+          24,
+          18
+        ],
+        "sources": [
+          "23c7acff75957f:page:15:table:0"
+        ],
+        "cell": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-10",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 220.94,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:15:2014"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 8912.93,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          15,
+          21,
+          16,
+          19,
+          24
+        ],
+        "sources": [
+          "23c7acff75957f:page:15:table:1"
+        ],
+        "cell": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-11",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 93.77,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:16:62"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 8294.77,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          16,
+          20,
+          21,
+          15,
+          1
+        ],
+        "sources": [
+          "23c7acff75957f:page:16:table:0"
+        ],
+        "cell": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-12",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 229.8,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:21:185"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 7977.35,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          21,
+          16,
+          17,
+          5,
+          1
+        ],
+        "sources": [
+          "23c7acff75957f:page:21:table:0"
+        ],
+        "cell": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-13",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 42.88,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:23:62"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql"
+        ],
+        "ms": 9170.78,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          23,
+          24,
+          19,
+          15,
+          21
+        ],
+        "sources": [
+          "23c7acff75957f:page:23:table:0"
+        ],
+        "cell": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-14",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 178.06,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:23:62"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql"
+        ],
+        "ms": 8685.75,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          23,
+          20,
+          24,
+          18,
+          16
+        ],
+        "sources": [
+          "23c7acff75957f:page:23:table:0"
+        ],
+        "cell": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-15",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 39.65,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:38:393"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql"
+        ],
+        "ms": 11022.32,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          38,
+          13,
+          37,
+          1,
+          36
+        ],
+        "sources": [
+          "23c7acff75957f:page:38:table:0"
+        ],
+        "cell": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "id": "V7-16",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 341.57,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:53:1008"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 13738.89,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          53,
+          25,
+          39,
+          8,
+          27
+        ],
+        "sources": [
+          "23c7acff75957f:page:53:table:0"
+        ],
+        "cell": [
+          9,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-17",
+      "type": "Table cell",
+      "text": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 58.03,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:53:752"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 50.26,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:53:752"
+        ],
+        "cell": null
+      }
+    },
+    {
+      "id": "V7-18",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 92.66,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:53:277"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 117.13,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:53:277"
+        ],
+        "cell": null
+      }
+    },
+    {
+      "id": "V7-19",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 124.83,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:26:743"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 13977.92,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          53,
+          17,
+          26,
+          44,
+          43
+        ],
+        "sources": [
+          "23c7acff75957f:page:53:table:0"
+        ],
+        "cell": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-20",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 358.63,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "23c7acff75957f:17:730"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 17038.22,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          17,
+          53,
+          25,
+          27,
+          26
+        ],
+        "sources": [
+          "23c7acff75957f:page:53:table:0"
+        ],
+        "cell": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-21",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 155.1,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "06ce9d2853da81:9:2230"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 18941.93,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          9,
+          8,
+          11,
+          7,
+          12
+        ],
+        "sources": [
+          "06ce9d2853da81:page:9:table:0"
+        ],
+        "cell": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-22",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 317.33,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "06ce9d2853da81:23:2699"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 17033.44,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          9,
+          23,
+          13,
+          7,
+          21
+        ],
+        "sources": [
+          "06ce9d2853da81:page:9:table:0"
+        ],
+        "cell": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-23",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 59.35,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "06ce9d2853da81:15:1126"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql"
+        ],
+        "ms": 16826.79,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          15,
+          16,
+          6,
+          11,
+          19
+        ],
+        "sources": [
+          "06ce9d2853da81:page:15:table:0"
+        ],
+        "cell": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-24",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 316.01,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "06ce9d2853da81:19:766"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 22643.98,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          19,
+          18,
+          22,
+          23,
+          8
+        ],
+        "sources": [
+          "06ce9d2853da81:page:19:table:1"
+        ],
+        "cell": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-25",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 106.04,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "06ce9d2853da81:19:766"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 12292.46,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          19,
+          18,
+          9,
+          10,
+          7
+        ],
+        "sources": [
+          "06ce9d2853da81:page:19:table:1"
+        ],
+        "cell": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-26",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 366.56,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:11:1454"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 11879.88,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          11,
+          18,
+          17,
+          19,
+          16
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:11:table:1"
+        ],
+        "cell": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-27",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 106.77,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:53:2079"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 11466.52,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          17,
+          18,
+          19,
+          21,
+          16
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:17:table:0"
+        ],
+        "cell": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-28",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 300.41,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:18:1501"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 10088.38,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "SmolVLM \u00b7 matching transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          18,
+          19,
+          21,
+          11,
+          17
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:18:table:0"
+        ],
+        "cell": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-29",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 106.98,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:19:1610"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 10675.18,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          19,
+          18,
+          17,
+          11,
+          16
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:19:table:0"
+        ],
+        "cell": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-30",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 491.27,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:21:2191"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 14079.1,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          21,
+          17,
+          19,
+          18,
+          11
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:21:table:0"
+        ],
+        "cell": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "id": "V7-31",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 93.75,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:32:891"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 13948.07,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          23,
+          24,
+          22,
+          38,
+          19
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:23:table:1"
+        ],
+        "cell": [
+          7,
+          3
+        ]
+      }
+    },
+    {
+      "id": "V7-32",
+      "type": "Table cell",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 291.91,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": false,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:41:427"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "visual",
+          "sql",
+          "exclusions"
+        ],
+        "ms": 11842.2,
+        "retry": true,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": true,
+        "pages": [
+          41,
+          10,
+          12,
+          40,
+          7
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:41:table:0"
+        ],
+        "cell": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "V7-33",
+      "type": "Form field",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 72.05,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "189d691d73a98d:17:1399"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual"
+        ],
+        "ms": 11508.33,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": null,
+        "pages": [
+          4,
+          3,
+          1,
+          17,
+          2
+        ],
+        "sources": [
+          "189d691d73a98d:page:4:text:1"
+        ],
+        "cell": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "V7-34",
+      "type": "Form field",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 222.73,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "189d691d73a98d:4:188"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual"
+        ],
+        "ms": 10924.39,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": null,
+        "pages": [
+          4,
+          9,
+          7,
+          8,
+          1
+        ],
+        "sources": [
+          "189d691d73a98d:page:4:text:2"
+        ],
+        "cell": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "V7-35",
+      "type": "Form field",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 50.06,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "189d691d73a98d:15:498"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual"
+        ],
+        "ms": 12143.35,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": null,
+        "pages": [
+          4,
+          7,
+          9,
+          16,
+          17
+        ],
+        "sources": [
+          "189d691d73a98d:page:4:text:5"
+        ],
+        "cell": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "V7-36",
+      "type": "Form field",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "hybrid"
+        ],
+        "ms": 258.38,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "189d691d73a98d:16:2551"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": false,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual"
+        ],
+        "ms": 11016.74,
+        "retry": false,
+        "tokens": 128,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": null,
+        "pages": [
+          4,
+          3,
+          16,
+          5,
+          9
+        ],
+        "sources": [
+          "189d691d73a98d:page:4:docling:62"
+        ],
+        "cell": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "V7-37",
+      "type": "Scan",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 112.11,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "bb1896368b4b07:7:3189"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "exclusions"
+        ],
+        "ms": 10487.75,
+        "retry": false,
+        "tokens": 64,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": null,
+        "pages": [
+          4,
+          1,
+          5,
+          6,
+          8
+        ],
+        "sources": [
+          "bb1896368b4b07:page:1:image:0"
+        ],
+        "cell": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "V7-38",
+      "type": "Photograph",
+      "text": {
+        "correct": false,
+        "status": "abstain",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions",
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 142.0,
+        "retry": true,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "0cbb29a799a24e:8:1541"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": false,
+        "status": "answer",
+        "route": "visual",
+        "tools": [
+          "visual",
+          "exclusions"
+        ],
+        "ms": 11002.75,
+        "retry": false,
+        "tokens": 64,
+        "paid_api_usd": 0,
+        "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+        "page_hit": true,
+        "cell_hit": null,
+        "pages": [
+          1,
+          29,
+          30,
+          24,
+          20
+        ],
+        "sources": [
+          "0cbb29a799a24e:page:1:docling:2"
+        ],
+        "cell": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "V7-39",
+      "type": "Paragraph",
+      "text": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid"
+        ],
+        "ms": 36.91,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "06ce9d2853da81:2:213"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid"
+        ],
+        "ms": 8.39,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "06ce9d2853da81:2:213"
+        ],
+        "cell": null
+      }
+    },
+    {
+      "id": "V7-40",
+      "type": "Paragraph",
+      "text": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 25.48,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:13:1455"
+        ],
+        "cell": null
+      },
+      "automatic": {
+        "correct": true,
+        "status": "answer",
+        "route": "hybrid",
+        "tools": [
+          "hybrid",
+          "exclusions"
+        ],
+        "ms": 55.0,
+        "retry": false,
+        "tokens": 0,
+        "paid_api_usd": 0,
+        "reader": null,
+        "page_hit": false,
+        "cell_hit": null,
+        "pages": [],
+        "sources": [
+          "46915f85ad9db8:13:1455"
+        ],
+        "cell": null
+      }
+    }
+  ],
+  "metrics": {
+    "Form field": {
+      "n": 4,
+      "text": 0,
+      "automatic": 3,
+      "difference": 0.75,
+      "interval": [
+        0.25,
+        1.0
+      ],
+      "wins": [
+        "V7-33",
+        "V7-34",
+        "V7-35"
+      ],
+      "losses": []
+    },
+    "Paragraph": {
+      "n": 2,
+      "text": 2,
+      "automatic": 2,
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": [],
+      "losses": []
+    },
+    "Photograph": {
+      "n": 1,
+      "text": 0,
+      "automatic": 0,
+      "difference": 0.0,
+      "interval": null,
+      "wins": [],
+      "losses": []
+    },
+    "Scan": {
+      "n": 1,
+      "text": 0,
+      "automatic": 1,
+      "difference": 1.0,
+      "interval": null,
+      "wins": [
+        "V7-37"
+      ],
+      "losses": []
+    },
+    "Table cell": {
+      "n": 32,
+      "text": 4,
+      "automatic": 31,
+      "difference": 0.8438,
+      "interval": [
+        0.7188,
+        0.9688
+      ],
+      "wins": [
+        "V7-01",
+        "V7-02",
+        "V7-05",
+        "V7-07",
+        "V7-08",
+        "V7-09",
+        "V7-10",
+        "V7-11",
+        "V7-12",
+        "V7-13",
+        "V7-14",
+        "V7-15",
+        "V7-16",
+        "V7-19",
+        "V7-20",
+        "V7-21",
+        "V7-22",
+        "V7-23",
+        "V7-24",
+        "V7-25",
+        "V7-26",
+        "V7-27",
+        "V7-28",
+        "V7-29",
+        "V7-30",
+        "V7-31",
+        "V7-32"
+      ],
+      "losses": []
+    },
+    "Overall": {
+      "n": 40,
+      "text": 6,
+      "automatic": 37,
+      "difference": 0.775,
+      "interval": [
+        0.65,
+        0.9
+      ],
+      "wins": [
+        "V7-01",
+        "V7-02",
+        "V7-05",
+        "V7-07",
+        "V7-08",
+        "V7-09",
+        "V7-10",
+        "V7-11",
+        "V7-12",
+        "V7-13",
+        "V7-14",
+        "V7-15",
+        "V7-16",
+        "V7-19",
+        "V7-20",
+        "V7-21",
+        "V7-22",
+        "V7-23",
+        "V7-24",
+        "V7-25",
+        "V7-26",
+        "V7-27",
+        "V7-28",
+        "V7-29",
+        "V7-30",
+        "V7-31",
+        "V7-32",
+        "V7-33",
+        "V7-34",
+        "V7-35",
+        "V7-37"
+      ],
+      "losses": []
+    }
+  },
+  "totals": {
+    "text": {
+      "median_ms": 120.06,
+      "p99_ms": 1890.82,
+      "statuses": {
+        "abstain": 32,
+        "answer": 8
+      },
+      "image_tokens": 0,
+      "tokens_unknown": 0,
+      "paid_api_usd": 0,
+      "visual_calls": 0,
+      "page_hits": 0,
+      "cell_hits": 0,
+      "retries": 32
+    },
+    "automatic": {
+      "median_ms": 10799.78,
+      "p99_ms": 21200.18,
+      "statuses": {
+        "answer": 39,
+        "abstain": 1
+      },
+      "image_tokens": 4480,
+      "tokens_unknown": 0,
+      "paid_api_usd": 0,
+      "visual_calls": 36,
+      "page_hits": 36,
+      "cell_hits": 30,
+      "retries": 2
+    }
+  },
+  "storage_bytes": {
+    "images": 1303732487,
+    "colpali-v13-metal": 772823924,
+    "visual.sqlite": 165863424
+  }
+}

@@ -187,7 +187,16 @@ def lookup(db,p,question):
     result = dict(policy=p, method=method, pages=[n for n,_ in pages or []],
                   exclusions=related, reader="No visual readback")
     computed = calculation(db,p,question,pages)
-    hit = computed[0] if computed else evidence(db,p,question,pages)
+    from visual.schedule8 import explicit_cell
+    constrained, address = explicit_cell(db,p,question) if not computed else (False,None)
+    if constrained:
+        if not address:
+            return dict(result,status="insufficient",message="I could not resolve one table for that plan, year and sum insured. Please check the schedule.")
+        hit = locate(db,address["id"],address["row"],address["col"])
+        hit.update(address)
+        result["method"] += " · exact SQL axes"
+    else:
+        hit = computed[0] if computed else evidence(db,p,question,pages)
     # Do not present an unstructured OCR number as a verified table value.
     # An uncertain layout may include two tables with different options.
     if not computed and (not hit or "row" not in hit):
@@ -205,6 +214,8 @@ def lookup(db,p,question):
         return dict(result,status="insufficient",message="I couldn’t isolate a reliable answer. Specify the benefit, plan tier and sum insured, or check the original pages.")
     ref = citation(db,hit)
     result["citation"] = ref
+    result["selection_score"] = hit.get("score")
+    result["location_only"] = bool(hit.get("location_only"))
     # Rerank within the retrieved pages. The vision model receives the selected page
     # and parsed evidence. Its free text can never add an amount or change a unit.
     body = ref["body"]
@@ -219,8 +230,10 @@ def lookup(db,p,question):
             "SELECT substr(body,1,140) FROM regions WHERE policy=? AND page=? AND id!=? "
             "AND body!=? AND source='native' ORDER BY id LIMIT 3",(p,ref["page"],ref["id"],body)))
     try:
-        read = worker("vision",dict(paths=[str(check_image(db,p,ref["page"]))],
-                      question=question,evidence=context,focus=focus))["readback"]
+        response = worker("vision",dict(paths=[str(check_image(db,p,ref["page"]))],
+                      question=question,evidence=context,focus=focus))
+        result["image_tokens"] = response.get("image_tokens")
+        read = response["readback"]
         match = bool(body and clean(read).casefold()==clean(body).casefold())
         result["reader"] = ("SmolVLM · matching transcription" if match else
                             "Source only · SmolVLM did not confirm the transcription")

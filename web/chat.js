@@ -106,9 +106,35 @@ function visualConditions(item){
  return notes?details('Related exclusions to check · '+item.exclusions.length,notes):
   '<small>No matching exclusion identified. Other conditions may apply.</small>'
 }
+function automaticAnswer(t){
+ if(!t.context.agent)return studioRuns(t)
+ return t.runs.map(run=>answerHTML(run)).join('')
+}
+function agentEvidence(context){
+ if(!context.agent)return ''
+ return context.agent.map(a=>{
+  const matches=a.checks.flatMap(c=>c.exclusions||[])
+  const missed=a.checks.flatMap(c=>c.unresolved||[])
+  const method={hybrid:'Hybrid text search',visual:'Visual search',sql:'Table calculation',duration:'Duration calculation',aggregate:'Cross-policy search'}
+  const scope=a.screen.length?details('Editions checked · '+a.screen.length,
+   a.screen.map(r=>'<p>'+esc(optionLabel(byId(r.policy)))+' · '+esc(r.state)+'</p>').join('')):''
+  const sources=a.sources.map(cite).join('')
+  const rows=a.history.map((h,i)=>'<li><b>'+esc(i?'Retry':'First pass')+'</b> · '+esc(h.tool)+' · '+esc(h.action)+'<br>'+
+    esc(h.reason)+' · '+Number(h.score).toFixed(2)+' · '+Math.round(h.tool_ms)+' ms</li>').join('')
+  const checked=a.checks.reduce((n,c)=>n+c.searched,0)
+  const audit=a.coverage&&a.history.length?
+   '<div class="agentCheck"><b>Exclusion check</b> · '+(checked?checked.toLocaleString()+' passages checked':'Incomplete')+
+    (matches.length?details('Related clauses to review · '+matches.length,matches.map(cite).join('')):
+     '<p>I couldn’t verify an applicable exclusion. Check the policy and schedule before relying on this result.</p>')+
+    (missed.length?'<p>Unresolved references · '+esc([...new Set(missed)].join(', '))+'</p>':'')+'</div>':''
+  return '<section class="agentEvidence">'+scope+sources+audit+
+   (a.history.length?details('How I checked · '+esc(method[a.route]||a.route)+' · '+(a.ms/1000).toFixed(2)+' s',
+    '<p>'+esc(a.tools.join(' → '))+'</p><ol>'+rows+'</ol><small>These scores guide retrieval. They do not estimate coverage. Provisional retry and answer thresholds are '+a.thresholds.map(x=>Number(x).toFixed(2)).join(' and ')+'.</small>'):'')+'</section>'
+ }).join('')
+}
 function turnHTML(t,rating){
  const text=t.error||t.context.message
- return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+visualConditions(t.context.visual)+(text?'<p>'+esc(text)+'</p>':'')+roomEvidence(t.context.room)+visualEvidence(t.context.visual)+studioRuns(t)+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
+ return '<div class="exchange" data-turn="'+t.id+'"><div class="mine">'+esc(t.question)+'</div><div class="reply"><span class="tag">◈ PolicyLens</span>'+(t.context.agent?'':visualConditions(t.context.visual))+(text?'<p>'+esc(text)+'</p>':'')+roomEvidence(t.context.room)+visualEvidence(t.context.visual)+automaticAnswer(t)+agentEvidence(t.context)+(t.context.choices||[]).map(p=>'<button data-choice="'+p+'">'+esc(optionLabel(byId(p)))+'</button>').join('')+(t.runs.some(r=>r.documents.some(d=>d.primary))?'<small>Check exclusions, limits and your schedule. This is not a coverage decision.</small>':'')+'<div class="tools"><button data-act="copy">Copy</button><button data-act="again">Regenerate</button><button data-act="good">Helpful</button><select aria-label="Negative feedback"><option value="">Not helpful…</option>'+opts(['Not helpful','Incorrect policy','Irrelevant answer','Incorrect conversation context','Incomplete explanation','Missing exclusion','Incorrect citation','Incomplete answer','Other'])+'</select><small>'+esc(rating)+'</small></div></div></div>'
 }
 async function stream(payload,progress,partial=()=>{}){
  if(job)throw Error('A request is already running.')
@@ -323,6 +349,9 @@ async function chat(){
    if(threadData.turns.length===1&&!visualOnly)$('#threadTitle').textContent=question.slice(0,64)
    $('#draft').outerHTML=turnHTML(r.result,'')
    progress.textContent='';delete scopeFilter.clause;showFilter();scroll()
+   // Long answers should open at the question, with details available below.
+   const latest=box.querySelector('.exchange:last-child')
+   if(r.result.context?.agent && latest?.offsetHeight>box.clientHeight)latest.scrollIntoView({block:'start'})
   }catch(e){
    if(!box.isConnected)return
    $('#draft')?.remove();progress.textContent=e.name==='AbortError'?'Stopped.':e.message;input.value=question

@@ -117,6 +117,30 @@ function retrievalTiming(report,wide,prepared){
   esc(start.bge_startup.p50_ms)+' ms.</p><p>Misses use new policy and question pairs. Embeddings may be reused. Repeats reuse rankings. Timings exclude answer generation.</p>'+stress)
 }
 
+function agentReport(v){
+ if(!v?.routing)return ''
+ const count=m=>Number(m.correct)+' / '+Number(m.count)
+ let body='<p class="tag">Development checks · independent review pending</p>'+
+   '<p>Routing decisions '+count(v.routing)+' · Grading actions '+count(v.grading)+'</p>'+
+   '<p>Routing uses scripted questions. Grading was measured on the examples used to tune the thresholds.</p>'
+ if(v.tools)body+='<p>Tool audit · '+v.tools.required_checks+' questions required exclusion checks. '+
+   v.tools.missing_tools.length+' cases missed a required tool or check. Human review of applicability is pending.</p>'
+ if(v.regression){
+   const r=v.regression
+   body+='<p>Regression · '+r.passed+' / '+r.count+' action and evidence checks passed.</p>'
+   if(r.scorable)body+='<p>Reference sources · '+r.hits+' / '+r.scorable+' matched, compared with '+r.baseline_hits+
+    ' in the earlier text baseline. Local p99 was '+(r.p99_ms/1000).toFixed(2)+' s against a target below 2 s.</p>'
+ }
+ if(v.metrics){
+   const rows=Object.entries(v.metrics).map(([type,m])=>({type,cases:m.n,text:m.text,automatic:m.automatic,
+    change:(m.difference*100).toFixed(1)+' pp',interval:m.interval?m.interval.map(x=>(x*100).toFixed(1)).join(' to ')+' pp':'Single case'}))
+   body+='<h3>V7.1 · Reference matches by evidence type</h3>'+table(rows,Object.keys(rows[0]))+
+    '<p>Counts reflect the cited page and, for tables, the reference value. Forms and images use field or region checks. Intervals use paired resampling. A source match alone cannot verify the answer.</p>'+
+    '<p>Median local time · Text '+v.totals.text.median_ms+' ms · Automatic '+v.totals.automatic.median_ms+' ms</p>'
+ }
+ return card('V8.0 · Routing and evidence checks',body)
+}
+
 async function research(i){
  const s=await api('studio')
  if(idx!==i)return
@@ -131,6 +155,7 @@ async function research(i){
  const pending=s.v62?.benchmark?'':'<p>Independent retrieval scores are pending review and adjudication.</p>'
  app.insertAdjacentHTML('afterbegin',card('V6.4 · Retrieval evaluation',reports+pending+
   '<p>These measures track retrieved evidence. Answer support and complete exclusions require separate checks.</p>'))
+ if(i===7)app.insertAdjacentHTML('afterbegin',agentReport(s.v8))
  if(i===8)app.insertAdjacentHTML('afterbegin',benchmark65(s.load65,s.quality65)+retrievalTiming(s.load64,s.wide64,s.library_prepared))
 }
 
@@ -180,7 +205,7 @@ function studioRuns(t){
  if(!t.runs[0]?.architecture)return t.runs.map(answerHTML).join('')
  const rec=t.context.recommendation,dual=t.runs.length===2
  const rows=t.runs.map(r=>({
-  retrieval:r.method,architecture:r.architecture,chunking:r.split,reranker:r.traces.some(a=>a.reranker)?'BGE':'—',
+  retrieval:r.method,architecture:r.architecture,chunking:r.split,reranker:r.traces.some(a=>a.reranker)?(r.configuration?.reranker||'BGE'):'—',
   graph:r.traces.some(a=>a.graph)?r.architecture:'—',evidence:r.documents.reduce((n,d)=>n+d.citations.length,0),
   grounding:r.status,validation_ndcg10:rec?.historical_validation?.[r.method]?.ndcg10??'N/A',
   claim_pass:r.traces.map(a=>a.estimate?.claim_pass_rate?.toFixed(2)??'—').join(' / '),
