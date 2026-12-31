@@ -1,0 +1,77 @@
+{
+  "snapshot": "4cf379a7671f",
+  "backend": "metal",
+  "verified": true,
+  "editions": 274,
+  "expected_pages": 5822,
+  "missing_pages_for": [],
+  "totals": {
+    "page_images": 5822,
+    "docling_pages": 5822,
+    "sparse_candidates": 74,
+    "indexed_pages": 5822,
+    "index_bytes": 772823924,
+    "indexed_editions": 274,
+    "ocr_pages_with_text": 63,
+    "out_of_bounds_cells": 0,
+    "cell_text_mismatches": 0
+  },
+  "sources": {
+    "release": {
+      "kinds": {
+        "benefit_table": 1432,
+        "exclusion_list": 80,
+        "figure": 43,
+        "scan": 2,
+        "table": 768,
+        "waiting_period_table": 8
+      },
+      "tables": 2288,
+      "rows": 26281,
+      "cells": 61861,
+      "with_units": 4809,
+      "spanning": 5368
+    },
+    "docling": {
+      "kinds": {
+        "benefit_table": 1299,
+        "caption": 24,
+        "checkbox_unselected": 4,
+        "code": 19,
+        "definition": 8381,
+        "exclusion_list": 2973,
+        "figure": 914,
+        "footnote": 29,
+        "list_item": 37326,
+        "page_footer": 144,
+        "page_header": 4,
+        "section_header": 13788,
+        "table": 717,
+        "text": 37385,
+        "unresolved_table": 46,
+        "waiting_period_table": 8
+      },
+      "tables": 2104,
+      "rows": 28426,
+      "cells": 74667,
+      "with_units": 8562,
+      "spanning": 940
+    },
+    "ocr": {
+      "kinds": {
+        "ocr": 1298,
+        "procedure_list": 2
+      },
+      "tables": 2,
+      "rows": 60,
+      "cells": 240,
+      "with_units": 0,
+      "spanning": 0
+    },
+    "native": {
+      "definition": 6796,
+      "exclusion_list": 3301,
+      "paragraph": 88093
+    }
+  }
+}

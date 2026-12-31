@@ -1,0 +1,34 @@
+[
+  {
+    "policy": "7ed7fca34fb107",
+    "pages": [
+      17,
+      16,
+      33,
+      37,
+      20
+    ],
+    "method": "ColPali v1.3 \u00b7 metal \u00b7 page search",
+    "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+    "region": "7ed7fca34fb107:page:17:table:0",
+    "row": 1,
+    "col": 1,
+    "previews": true
+  },
+  {
+    "policy": "4aef7dc1839222",
+    "pages": [
+      19,
+      21,
+      24,
+      5,
+      8
+    ],
+    "method": "ColPali v1.3 \u00b7 metal \u00b7 page search",
+    "reader": "Source only \u00b7 SmolVLM did not confirm the transcription",
+    "region": "4aef7dc1839222:page:19:docling:328",
+    "row": 9,
+    "col": 3,
+    "previews": true
+  }
+]

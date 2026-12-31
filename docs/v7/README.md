@@ -2,6 +2,10 @@
 
 Use the development folder only. The CO3 copy has its own resources and stays frozen. The scripts resolve paths from this repository and use the active public snapshot. Model files, the SQL catalog, page images, vectors and worksheets stay under the ignored `.runtime/v7/` directory. Never send reviewer keys, uploaded policies or personal questions to model services.
 
+## Verified build
+
+The [31 December audit](full-audit.json) covered 274 public editions and 5,822 pages in snapshot `4cf379a7671f`. All files are present on the development Mac. On this installation, skip setup and indexing and go directly to step 3 below. The quick `status` command always reports `verified: false` because it only counts files. Run `bash ops/v7_build.sh audit` to repeat the integrity check. See the [report](REPORT.md) for the six-edition evaluation and remaining manual checks.
+
 ## Run the existing installation on the Mac
 
 1. Open the development project in VS Code, then choose **Terminal → New Terminal**. Check the ongoing build before starting other large models.
@@ -46,7 +50,7 @@ bash ops/v7_serve.sh
 | `bash ops/v7_build.sh audit` | Check original PDF and JPEG hashes, existing vector shapes and image ties, SQL integrity, boxes and cell strings. Review missing and unresolved items separately. |
 | `bash ops/v7_build.sh evaluate` | Recompute the edition-scoped draft metrics after the pilot is available. The default Metal run replaces `docs/v7/results.json`. The first run is retained separately. |
 
-To resume after a pause, interruption or reboot, use the same checkout and command. Keep the Mac awake and on power during the full expansion.
+To resume after a pause, interruption or reboot, use the same checkout and command. Keep the Mac on power with the lid open during a rebuild. Closing the lid can suspend processing even with `caffeinate -i`. The display may sleep.
 
 ```bash
 caffeinate -i bash ops/v7_build.sh vectors >>.runtime/v7/expand.log 2>&1

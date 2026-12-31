@@ -1,6 +1,6 @@
 # PolicyLens V7.0 | Active development workspace
 
-The development dashboard adds **Visual search** inside **AI Assistant → Automatic**. Choose an exact library edition, ask a question and open the highlighted source. The native release contains 5,822 page images. Docling and ColPali coverage expands by completed edition. Use `bash ops/v7_build.sh status` to check the current counts.
+The development dashboard adds **Visual search** inside **AI Assistant → Automatic**. Choose an exact library edition, ask a question and open the highlighted source. All 5,822 pages from 274 public editions passed the [layout, image and ColPali index audit](docs/v7/full-audit.json). The 40 development questions cover six editions and await independent review. Use `bash ops/v7_build.sh status` for local counts.
 
 [V7 setup, use and independent review](docs/v7/README.md) · [Parsing quality and measured results](docs/v7/REPORT.md) · [ADR-003](docs/v7/ADR-003.md) · [40 draft cases](eval/v7/questions.csv)
 

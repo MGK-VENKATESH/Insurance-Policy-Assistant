@@ -1,0 +1,17 @@
+{
+  "snapshot": "4cf379a7671f",
+  "backend": "metal",
+  "editions": 274,
+  "unique_verified_pages": 5822,
+  "total_bytes": 772823924,
+  "index_mib": 737.02,
+  "median_logged_seconds_per_page": 3.175,
+  "min_page_mean_cosine": 0.9999749064445496,
+  "stored_cells": 136768,
+  "flagged_regions": 46,
+  "flagged_pages": 34,
+  "flagged_editions": 20,
+  "evaluation_editions": 6,
+  "predictions_unchanged_from": "aea07f4",
+  "median_rank_ms": 73.2
+}

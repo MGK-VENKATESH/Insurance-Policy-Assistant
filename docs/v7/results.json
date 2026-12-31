@@ -51,7 +51,7 @@
         5,
         23
       ],
-      "seconds": 0.5737,
+      "seconds": 0.5604,
       "region": "46915f85ad9db8:page:8:table:0",
       "row": 1,
       "col": 2
@@ -68,7 +68,7 @@
         1,
         21
       ],
-      "seconds": 0.0848,
+      "seconds": 0.0884,
       "region": "46915f85ad9db8:page:8:table:0",
       "row": 2,
       "col": 2
@@ -85,7 +85,7 @@
         26,
         24
       ],
-      "seconds": 0.067,
+      "seconds": 0.0645,
       "region": "46915f85ad9db8:page:9:table:0",
       "row": 1,
       "col": 1
@@ -102,7 +102,7 @@
         11,
         25
       ],
-      "seconds": 0.0649,
+      "seconds": 0.065,
       "region": "46915f85ad9db8:page:9:table:0",
       "row": 8,
       "col": 1
@@ -119,7 +119,7 @@
         24,
         8
       ],
-      "seconds": 0.0664,
+      "seconds": 0.066,
       "region": "46915f85ad9db8:page:9:table:0",
       "row": 12,
       "col": 1
@@ -136,7 +136,7 @@
         8,
         14
       ],
-      "seconds": 0.0689,
+      "seconds": 0.0664,
       "region": "46915f85ad9db8:page:11:table:0",
       "row": 6,
       "col": 2
@@ -153,7 +153,7 @@
         20,
         7
       ],
-      "seconds": 0.0695,
+      "seconds": 0.0671,
       "region": "46915f85ad9db8:page:17:table:0",
       "row": 3,
       "col": 1
@@ -170,7 +170,7 @@
         7,
         17
       ],
-      "seconds": 0.0664,
+      "seconds": 0.0644,
       "region": "46915f85ad9db8:page:19:table:0",
       "row": 2,
       "col": 1
@@ -187,7 +187,7 @@
         24,
         18
       ],
-      "seconds": 0.107,
+      "seconds": 0.0999,
       "region": "23c7acff75957f:page:15:table:0",
       "row": 2,
       "col": 1
@@ -204,7 +204,7 @@
         19,
         24
       ],
-      "seconds": 0.0819,
+      "seconds": 0.0751,
       "region": "23c7acff75957f:page:15:table:1",
       "row": 3,
       "col": 1
@@ -221,7 +221,7 @@
         15,
         1
       ],
-      "seconds": 0.0762,
+      "seconds": 0.0729,
       "region": "23c7acff75957f:page:16:table:0",
       "row": 5,
       "col": 1
@@ -238,7 +238,7 @@
         5,
         1
       ],
-      "seconds": 0.0751,
+      "seconds": 0.0735,
       "region": "23c7acff75957f:page:21:table:0",
       "row": 4,
       "col": 2
@@ -255,7 +255,7 @@
         15,
         21
       ],
-      "seconds": 0.0747,
+      "seconds": 0.077,
       "region": "23c7acff75957f:page:23:table:0",
       "row": 2,
       "col": 2
@@ -272,7 +272,7 @@
         18,
         16
       ],
-      "seconds": 0.0729,
+      "seconds": 0.0737,
       "region": "23c7acff75957f:page:23:table:0",
       "row": 3,
       "col": 1
@@ -289,7 +289,7 @@
         1,
         36
       ],
-      "seconds": 0.0736,
+      "seconds": 0.0786,
       "region": "23c7acff75957f:page:38:table:0",
       "row": 4,
       "col": 3
@@ -306,7 +306,7 @@
         8,
         27
       ],
-      "seconds": 0.0735,
+      "seconds": 0.0744,
       "region": "23c7acff75957f:page:53:table:0",
       "row": 9,
       "col": 2
@@ -323,7 +323,7 @@
         13,
         11
       ],
-      "seconds": 0.0743,
+      "seconds": 0.0749,
       "region": "23c7acff75957f:page:53:table:0",
       "row": 6,
       "col": 2
@@ -340,7 +340,7 @@
         24,
         25
       ],
-      "seconds": 0.0754,
+      "seconds": 0.077,
       "region": "23c7acff75957f:page:53:table:0",
       "row": 3,
       "col": 2
@@ -357,7 +357,7 @@
         44,
         43
       ],
-      "seconds": 0.0731,
+      "seconds": 0.074,
       "region": "23c7acff75957f:page:53:table:0",
       "row": 5,
       "col": 1
@@ -374,7 +374,7 @@
         27,
         26
       ],
-      "seconds": 0.0723,
+      "seconds": 0.0715,
       "region": "23c7acff75957f:page:53:table:0",
       "row": 4,
       "col": 2
@@ -391,7 +391,7 @@
         7,
         12
       ],
-      "seconds": 0.0799,
+      "seconds": 0.0792,
       "region": "06ce9d2853da81:page:9:table:0",
       "row": 3,
       "col": 2
@@ -408,7 +408,7 @@
         7,
         21
       ],
-      "seconds": 0.0665,
+      "seconds": 0.069,
       "region": "06ce9d2853da81:page:9:table:0",
       "row": 4,
       "col": 2
@@ -442,7 +442,7 @@
         23,
         8
       ],
-      "seconds": 0.1145,
+      "seconds": 0.1228,
       "region": "06ce9d2853da81:page:19:table:1",
       "row": 3,
       "col": 1
@@ -459,7 +459,7 @@
         10,
         7
       ],
-      "seconds": 0.0664,
+      "seconds": 0.0679,
       "region": "06ce9d2853da81:page:19:table:1",
       "row": 6,
       "col": 1
@@ -476,7 +476,7 @@
         19,
         16
       ],
-      "seconds": 0.138,
+      "seconds": 0.1436,
       "region": "0cbb29a799a24e:page:11:table:1",
       "row": 4,
       "col": 1
@@ -493,7 +493,7 @@
         21,
         16
       ],
-      "seconds": 0.1181,
+      "seconds": 0.1197,
       "region": "0cbb29a799a24e:page:17:table:0",
       "row": 3,
       "col": 1
@@ -510,7 +510,7 @@
         11,
         17
       ],
-      "seconds": 0.1207,
+      "seconds": 0.1202,
       "region": "0cbb29a799a24e:page:18:table:0",
       "row": 3,
       "col": 1
@@ -527,7 +527,7 @@
         11,
         16
       ],
-      "seconds": 0.1227,
+      "seconds": 0.124,
       "region": "0cbb29a799a24e:page:19:table:0",
       "row": 4,
       "col": 1
@@ -544,7 +544,7 @@
         18,
         11
       ],
-      "seconds": 0.1199,
+      "seconds": 0.12,
       "region": "0cbb29a799a24e:page:21:table:0",
       "row": 5,
       "col": 1
@@ -561,7 +561,7 @@
         38,
         19
       ],
-      "seconds": 0.1176,
+      "seconds": 0.1195,
       "region": "0cbb29a799a24e:page:23:table:1",
       "row": 7,
       "col": 3
@@ -578,7 +578,7 @@
         40,
         7
       ],
-      "seconds": 0.0737,
+      "seconds": 0.0706,
       "region": "0cbb29a799a24e:page:41:table:0",
       "row": 1,
       "col": 2
@@ -595,7 +595,7 @@
         17,
         2
       ],
-      "seconds": 0.0743,
+      "seconds": 0.0724,
       "region": "189d691d73a98d:page:4:text:1",
       "row": null,
       "col": null
@@ -612,7 +612,7 @@
         8,
         1
       ],
-      "seconds": 0.065,
+      "seconds": 0.0629,
       "region": "189d691d73a98d:page:4:text:2",
       "row": null,
       "col": null
@@ -629,7 +629,7 @@
         16,
         17
       ],
-      "seconds": 0.0648,
+      "seconds": 0.0623,
       "region": "189d691d73a98d:page:4:text:5",
       "row": null,
       "col": null
@@ -646,7 +646,7 @@
         5,
         9
       ],
-      "seconds": 0.0648,
+      "seconds": 0.062,
       "region": "189d691d73a98d:page:4:docling:62",
       "row": null,
       "col": null
@@ -663,7 +663,7 @@
         6,
         8
       ],
-      "seconds": 0.0638,
+      "seconds": 0.0658,
       "region": "bb1896368b4b07:page:1:image:0",
       "row": null,
       "col": null
@@ -680,7 +680,7 @@
         24,
         20
       ],
-      "seconds": 0.0739,
+      "seconds": 0.0714,
       "region": "0cbb29a799a24e:page:1:docling:2",
       "row": null,
       "col": null
@@ -697,7 +697,7 @@
         1,
         3
       ],
-      "seconds": 0.0677,
+      "seconds": 0.0642,
       "region": "06ce9d2853da81:page:2:text:4",
       "row": null,
       "col": null
@@ -714,7 +714,7 @@
         16,
         15
       ],
-      "seconds": 0.0677,
+      "seconds": 0.0654,
       "region": "46915f85ad9db8:page:13:docling:205",
       "row": null,
       "col": null

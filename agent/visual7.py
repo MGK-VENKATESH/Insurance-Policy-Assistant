@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException, Response
 from PIL import Image, ImageDraw
 from agent import room65, room_chat
 from visual.store import CATALOG, POLICIES, ROOT, SNAP, clean, connect, source
-from visual.search import check_image, evidence, exclusions, box_valid
+from visual.search import check_image, evidence, exclusions, box_valid, numbered_rates
 
 router = APIRouter(prefix="/api/v7/visual")
 CONFIG = json.loads(Path("config/v7.json").read_text())
@@ -66,12 +66,18 @@ def locate(db, rid, row=-1, col=-1):
         raise ValueError("Unknown region")
     data = dict(rec, box=json.loads(rec["box"]))
     if (row,col) != (-1,-1):
-        cell = db.execute("""SELECT value,box,original,header,unit FROM cells JOIN grids
+        cell = db.execute("""SELECT value,box,original,header,unit,header_rows FROM cells JOIN grids
              ON grid=id WHERE grid=? AND r=? AND c=?""", (rid,row,col)).fetchone()
-        if not cell or row < 0 or col < 0 or clean(json.loads(cell["original"])[row][col]) != cell["value"]:
+        original=json.loads(cell["original"]) if cell else []
+        if not cell or row < 0 or col < 0 or clean(original[row][col]) != cell["value"]:
             raise ValueError("Cannot verify cell")
+        # A continued schedule can start with a benefit and its rate. Do not
+        # repeat that rate as a heading in the preview or the vision prompt.
+        header=cell["header"]
+        if cell["header_rows"]==1 and numbered_rates(original):
+            header="Percentage" if col==len(original[0])-1 else "Item"
         data.update(row=row, col=col, body=cell["value"], box=json.loads(cell["box"]),
-                    header=cell["header"], unit=cell["unit"])
+                    header=header, unit=cell["unit"])
     if not box_valid(data):
         raise ValueError("Invalid page coordinates")
     return data

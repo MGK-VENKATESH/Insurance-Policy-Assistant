@@ -33,6 +33,24 @@ def same_grid(a,b):
     return overlap>.85*max((X-x)*(Y-y),(U-u)*(V-v))
 
 
+def numbered_rates(rows):
+    """Recognise two successive numbered benefits on a page without a repeated header."""
+    # Both parsers sometimes label the first data row as a header. The number
+    # and description can occupy one cell or two. Require a single rate axis.
+    if len(rows)<2 or len(rows[0]) not in (2,3) or len(rows[0])!=len(rows[1]):
+        return False
+    numbers=[]
+    for row in rows[:2]:
+        if len(row)==3 and not re.fullmatch(r"\d+[.)]",clean(row[0])):
+            return False
+        label=" ".join(clean(part) for part in row[:-1])
+        serial=re.match(r"^(\d+)[.)]\s+[A-Za-z]",label)
+        if not serial or not re.fullmatch(r"\d+(?:\.\d+)?\s*%",clean(row[-1])):
+            return False
+        numbers.append(int(serial[1]))
+    return numbers[1]==numbers[0]+1
+
+
 def candidates(db,p,question,pages=None):
     """Use both table axes. Prices are never matched against the answer itself."""
     q=terms(question)
@@ -44,6 +62,11 @@ def candidates(db,p,question,pages=None):
         return []
     rank={n:i for i,(n,_) in enumerate(pages)}
     where="policy=? AND page IN ("+",".join("?" for _ in rank)+")"
+    # Keep the parser output intact. Correct only the interpretation of a
+    # numbered percentage grid when locating a row for this question.
+    rate_grids={rid for rid,raw in db.execute(f"""SELECT id,original FROM regions
+        JOIN grids USING(id) WHERE {where} AND header_rows=1 AND instr(headers,'%')>0""",
+        (p,*rank)) if numbered_rates(json.loads(raw))}
     verified={}
     for r in db.execute(f"""SELECT page,box FROM regions JOIN grids USING(id)
              WHERE {where} AND source='release' AND EXISTS
@@ -56,8 +79,10 @@ def candidates(db,p,question,pages=None):
         data["box"]=json.loads(data["box"])
         if not box_valid(data):
             continue
+        rates=data["id"] in rate_grids
         cells=db.execute("""SELECT c.*,g.notes,g.headers FROM cells c JOIN grids g ON c.grid=g.id
-          WHERE c.grid=? AND c.r>=g.header_rows AND c.c>0 AND c.row_name!=''""",(data["id"],)).fetchall()
+          WHERE c.grid=? AND (c.r>=g.header_rows OR ?) AND c.c>0 AND c.row_name!=''""",
+          (data["id"],rates)).fetchall()
         if cells:
             if data["source"]=="docling" and any(same_grid(data["box"],b) for b in verified.get(data["page"],[])):
                 continue
@@ -67,7 +92,11 @@ def candidates(db,p,question,pages=None):
                 # A numbering column is often followed by a procedure column.
                 # Never treat a previous benefit amount as a row identifier.
                 headers=json.loads(c["headers"])
-                if data["kind"]=="procedure_list":
+                if rates:
+                    if c["c"]!=len(headers)-1:
+                        continue
+                    name=c["row_name"]
+                elif data["kind"]=="procedure_list":
                     if c["c"]%2==0:
                         continue
                     name=db.execute("SELECT value FROM cells WHERE grid=? AND r=? AND c=?",
@@ -81,7 +110,7 @@ def candidates(db,p,question,pages=None):
                 else:
                     name=c["row_name"]
                 entry=dict(data,box=json.loads(c["box"]),row=c["r"],col=c["c"],
-                         label=name,header=c["header"],body=c["value"],unit=c["unit"],
+                         label=name,header="Percentage" if rates else c["header"],body=c["value"],unit=c["unit"],
                          amount=c["amount"],span=[c["rs"],c["cs"]],notes=json.loads(c["notes"]))
                 if box_valid(entry):
                     rows.append(entry)

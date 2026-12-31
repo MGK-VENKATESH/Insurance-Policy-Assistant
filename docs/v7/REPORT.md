@@ -1,10 +1,10 @@
 # PolicyLens V7.0 · Parsing quality and visual retrieval
 
-Snapshot `4cf379a7671f` · 30 December 2026 · development measurements · human validation pending.
+Snapshot `4cf379a7671f` · 30–31 December 2026 · development measurements · human validation pending.
 
 ## Scope of the measured run
 
-All 274 cleared public editions were checked against the active SHA-256 manifest. All 5,822 JPEGs were present and passed hash verification. The Docling and ColPali pilot covers all pages in six of those editions. Additional processing writes to the same development catalog. Use `bash ops/v7_build.sh status` for current coverage.
+All 274 cleared public editions were checked against the active SHA-256 manifest. All 5,822 JPEGs were present and passed hash verification. The [full audit](full-audit.json) also verified all 5,822 Docling pages and ColPali entries. The evaluation uses only the six editions listed below. Search is scoped to the selected edition.
 
 | Pilot wording | Edition ID | PDF pages |
 | --- | --- | ---: |
@@ -45,7 +45,7 @@ The first Docling run collided with an OCR write. Shorter OCR transactions and s
 | Reference page in first five | 40/40 (100%) | 40/40 (100%) |
 | Exact table cell | 28/32 (87.5%) | 32/32 (100%) |
 
-[First run](initial-results.json) · [Re-run](results.json) · [Index and assistant checks](pilot-checks.json)
+[First run](initial-results.json) · [Final re-run](results.json) · [Index and assistant checks](pilot-checks.json)
 
 - Page Recall@5 is the fraction of the 40 single-page references appearing among the five highest ColPali scores for that edition. A question on an eight-page edition is an easier test than open-library retrieval.
 - Cell accuracy requires a page hit, exact region ID, zero-based physical row and column, and a matching literal after whitespace and case normalisation. A wrong parser ID, missing answer or wrong amount counts as a miss. The eight non-table questions contribute only to page recall.
@@ -56,9 +56,10 @@ The first Docling run collided with an OCR write. Shorter OCR transactions and s
 
 Live local chat requests tested the daily room limit for one lakh, the ICU limit for 250,000, a missing sum insured, the congenital-disease exception, a septoplasty cell and Star's differential-billing footnote. The first two returned the daily and overall limits from the verified October 2021 table on page 8. The incomplete question requested the sum insured. The exception appeared in the row label on page 53 and the billing note on page 10. The page 9 septoplasty highlight was checked against the rendered source. SmolVLM exactly transcribed one of five visual requests. Four used labelled source extracts. The sixth request went through the existing room clarification. These checks expose the limitation of a small reader on dense or multiline cells.
 
-The measured index took 565.798 seconds summed over 195 images. The minimum page-average cosine between original and restored int8 token vectors was 0.9999775. The exploratory MLX probe peaked at about 2.63 GB of MLX allocations. This excludes other services and system memory. The median warm ranking time was 73.65 ms across 40 requests and excludes worker startup, evidence selection, image checks and transcription. A separate cold local septoplasty call took approximately 7.8 seconds.
+The pilot index took 565.798 seconds summed over 195 images. The minimum page-average cosine between original and restored int8 token vectors was 0.9999775. The exploratory MLX probe peaked at about 2.63 GB of MLX allocations. This excludes other services and system memory. The pilot median ranking time was 73.65 ms across 40 requests and excludes worker startup, evidence selection, image checks and transcription. A separate cold local septoplasty call took approximately 7.8 seconds.
 
 See the [decision record](ADR-003.md) and [operator guide](README.md).
+
 ## Full-library parsing update · 31 December 2026
 
 The layout pass completed for 274 editions and 5,822 pages. Alongside the 2,288 original native grids, Docling stored 2,104 grids with 28,426 rows and 74,667 cells. The OCR recovery pass added two ruled lists with 60 physical rows and 240 cells. The SQL store therefore holds 136,768 boxed cells across parser representations. Some represent the same evidence twice. Four malformed Docling coordinates were excluded from cell lookup. No stored cell was outside its page or differed from its own parser's source string in the check after layout completion.
@@ -66,3 +67,11 @@ The layout pass completed for 274 editions and 5,822 pages. Alongside the 2,288 
 **Manual inspection queue.** 46 regions across 34 pages in 20 editions lack a dependable grid. Some include low-resolution factor tables where OCR gave inconsistent digits at different image scales. All 46 image previews opened in the local verification run. The interface shows the original image for an uncertain table and declines to supply an unverified figure. Two recovered procedure lists retain the OCR warning because punctuation and word spacing can still differ. Full layout coverage refers to pages processed, not a claim of perfect table extraction.
 
 **Throughput.** The first expansion ran at reduced priority. After 555 vectors the run resumed with normal scheduling and a temporary macOS idle-sleep assertion. Fewer synchronizations between MLX operations preserved the test page's vectors exactly. Three timed runs of each scheduling approach gave medians of 2.35 and 2.22 seconds respectively. Exact equivalence across the whole corpus was not measured.
+
+## Final verification
+
+The [index summary](index-summary.json) reconciles the page logs against every edition and PDF page in the active manifest. The two logs contain exactly 5,822 unique page entries. Their byte counts sum to 772,823,924 bytes (737.02 MiB). Median logged processing time was 3.175 seconds per page. Minimum page-mean cosine after int8 restoration was 0.9999749. The [full audit](full-audit.json) passed SQL integrity, foreign-key, bounds, text consistency, source hash, image hash and vector checks. These checks cannot identify a misinterpreted header or an incorrect OCR character.
+
+Two additional requests outside the 40-case set exercised [a continued table and a recovered scan](additional-checks.json). Both returned full-page and row previews. For edition `7ed7fca34fb107`, ColPali ranked page 17 first. The parser had mistaken the first benefit's rate for a heading on a continuing table. Retrieval now recognises sequentially numbered rows ending in a single percentage, includes the first row and uses a neutral percentage label. This leaves the parser record unchanged. For edition `4aef7dc1839222`, the treatment list ranked first on page 19. Both final checks displayed source-only evidence because SmolVLM did not confirm the transcriptions. They are functional checks, excluded from the scored set.
+
+After the continuation fix, all 40 [predictions](results.json) matched checkpoint `aea07f4` apart from timing. Median ranking latency was 73.2 ms on this run. The measured 40/40 page hits and 32/32 cells apply only to the six-edition development set. Independent review is pending. See the [verification and review steps](PROGRESS.md).

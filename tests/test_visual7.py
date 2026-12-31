@@ -195,3 +195,33 @@ def test_ambiguous_ocr_table_provides_page_instead_of_uncertain_numbers(monkeypa
     assert result["status"]=="insufficient"
     assert result["citation"]["page"]==n and len(result["other_regions"])==count-1
     assert result["reader"]=="Unverified table layout"
+
+
+def test_numbered_rate_detection():
+    from visual.search import numbered_rates
+    assert numbered_rates([["9. Benefit A","100%"],["10. Benefit B","75%"]])
+    assert numbered_rates([["6)","First","100%"],["7)","Second","75%"]])
+    assert not numbered_rates([["Benefit","100%"],["1. Benefit A","75%"]])
+    assert not numbered_rates([["6) First","100%"],["8) Second","75%"]])
+    assert not numbered_rates([["6) First","100%","50%"],["7) Second","75%","40%"]])
+
+
+def test_continued_percentage_schedule(monkeypatch):
+    p="7ed7fca34fb107"
+    with connect() as db:
+        if not db.execute("SELECT 1 FROM grids WHERE id=?",(p+":page:17:table:0",)).fetchone():
+            pytest.skip("Requires the full expansion")
+        first=evidence(db,p,"What percentage is listed for loss of the central nervous system?",[(17,1.)])
+        assert first["row"]==0 and first["body"]=="100%"
+
+    def local(module,request):
+        if module=="query":
+            return [[17,5],[16,4],[33,3],[37,2],[20,1]]
+        assert "100%" not in request["evidence"] and "75%" not in request["evidence"]
+        return {"readback":"75%"}
+    monkeypatch.setattr(v,"worker",local)
+    monkeypatch.setattr(v,"indexed",lambda p:True)
+    answer=v.answer(p,"What percentage does the table show for permanent total loss of hearing in both ears?")
+    assert answer["citation"]["header"]=="Percentage"
+    assert answer["citation"]["page"]==17 and answer["citation"]["row"]==1
+    assert "75%" in answer["message"] and "100%" not in answer["message"]
