@@ -199,6 +199,7 @@ async function research(i){
  if(i===7)app.insertAdjacentHTML('afterbegin',evaluation81(s.v81)+agentReport(s.v8))
  if(i===8)app.insertAdjacentHTML('afterbegin',benchmark65(s.load65,s.quality65)+retrievalTiming(s.load64,s.wide64,s.library_prepared))
  if([7,8,10].includes(i))monitorPanel(i)
+ if(i===7)correctionPanel()
 }
 
 const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}
@@ -268,7 +269,7 @@ function studioRuns(t){
 function monitorPanel(i){
  const title={7:'Evidence checks',8:'Request performance',10:'Request traces'}[i]
  app.insertAdjacentHTML('afterbegin',card(title,
-  '<section id="monitor82"><div class="monitorTools"><label>Traffic <select aria-label="Traffic"><option value="live">Live requests</option><option value="synthetic">Synthetic probes</option></select></label><button>Refresh</button><small>V8.2 · Last 1,000 requests within 14 days</small></div><div aria-live="polite"></div></section>'))
+  '<section id="monitor82"><div class="monitorTools"><label>Traffic <select aria-label="Traffic"><option value="live">Live requests</option><option value="synthetic">Synthetic probes</option></select></label><button>Refresh</button><small>V9.0 · Last 1,000 requests within 14 days</small></div><div aria-live="polite"></div></section>'))
  const root=$('#monitor82'), picker=root.querySelector('select'), body=root.querySelector('[aria-live]')
  let seq=0
  async function refresh(){
@@ -319,7 +320,40 @@ function monitorBody(i,d){
  const days=details('By UTC day',table(Object.entries(d.daily).map(([day,r])=>({day,n:r.n,errors:r.errors,p99_ms:r.p99,probes:synthetic?ratio(r.probe_pass,r.n):null})),['day','n','errors','p99_ms','probes']))
  const traces='<h3>Latest requests</h3>'+d.recent.map(r=>details(r.started.slice(0,19).replace('T',' ')+' UTC · '+r.route+' · '+r.action+' · '+ms(r.total_ms),
    '<code>'+esc(r.trace_id)+'</code><p>Grade '+esc(r.grader_score??'—')+' · '+esc(r.verification_status)+' · Sample '+esc(r.sample)+'</p>'+
-   (r.spans.length?table(r.spans,['name','offset_ms','ms','count','score','decision']):'<p>No recorded stages</p>')+
-   (r.turns.length?table(r.turns,['route','required','checked','cited','verbatim_exclusions']):''))).join('')
- return summary+(i===7?checks+alerts+days:i===8?traffic+times+usage+days+checks:traffic+traces)
+   (r.spans.length?table(r.spans,['name','offset_ms','ms','count','score','decision','hop','mode','new_sources','grade']):'<p>No recorded stages</p>')+
+   (r.turns.length?table(r.turns,['route','required','checked','cited','verbatim_exclusions','hops','stop','verified_claims','source_fallback']):''))).join('')
+ const recovery=m.corrective_turns?'<h3>Correction activity</h3><p>'+m.hops+' retrieval rounds across '+m.corrective_turns+
+   ' turns · '+m.recovered+' answers recovered · '+m.verified_claims+' citation checks passed · '+m.source_fallbacks+' wording fallbacks</p>'+
+   '<p>Stop reasons · '+Object.entries(m.stops).map(([key,n])=>esc(key.replaceAll('_',' '))+' '+n).join(' · ')+'</p>':''
+ return summary+recovery+(i===7?checks+alerts+days:i===8?traffic+times+usage+days+checks:traffic+traces)
+}
+
+async function correctionPanel(){
+ app.insertAdjacentHTML('afterbegin',card('V9.0 · Evidence recovery',
+  '<section id="correction9" aria-live="polite">Loading open diagnostics…</section>'))
+ const panel=$('#correction9')
+ try{
+  const data=await api('correction')
+  if(!panel.isConnected)return
+  if(!data.available)throw Error()
+  const d=data.development, reg=data.regression.v9, v=data.visual, m=data.probes.metrics
+  const fraction=value=>Math.round(value.mean*value.n)+' / '+value.n
+  const rows=[['Expected action','expected_action'],['All draft sources found','all_sources'],
+    ['False abstentions','false_abstention'],['Answers with valid links','verified_links']].map(([measure,k])=>({
+     measure,earlier_replay:fraction(d.previous[k]),V9:fraction(d.current[k])
+    }))
+  const counts={'Open questions':d.current.n,'Action gains':d.action_wins,'Action losses':d.action_losses,
+    'Regression checks':reg.passed+' / '+reg.n}
+  panel.innerHTML='<span class="tag">'+(data.enabled?'Correction enabled':'V8.2 rollback active')+'</span>'+
+    '<p>Open development replay using policy quotations. Action gains count responses that changed to the expected action.</p>'+
+    '<div class="summary">'+Object.entries(counts).map(([k,n])=>'<div><small>'+esc(k)+'</small><strong>'+esc(n)+'</strong></div>').join('')+'</div>'+
+    table(rows,['measure','earlier_replay','V9'])+
+    '<p>Draft evidence checks only. Human review and the paired hallucination test are pending.</p>'+
+    details('Retrieval rounds and remaining failures',
+      table(Object.entries(d.hops).map(([rounds,questions])=>({rounds,questions})),['rounds','questions'])+
+      '<p>Zero rounds includes requests stopped by the policy guard.</p>'+
+      '<p>Visual page hits '+v.page_hits+' / '+v.n+' · Exact table cells '+v.correct_cells+' / '+v.tables+
+      (m?' · Operational probes passed '+m.probe_pass+' / '+m.n:'')+'</p>'+
+      Object.entries(reg.failures).map(([k,s])=>'<p>'+esc(k)+' · '+esc(s)+'</p>').join(''))
+ }catch{panel.textContent='Matching V9 replay reports are unavailable. Run the development evaluation to refresh them.'}
 }

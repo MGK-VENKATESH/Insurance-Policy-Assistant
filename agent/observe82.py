@@ -14,6 +14,7 @@ from langchain_core.tracers.context import register_configure_hook
 
 CFG=json.loads(Path("config/v82.json").read_text())
 ROOT=Path(".runtime/v82")
+RELEASE=json.loads(Path("config/v9.json").read_text())
 CURRENT=ContextVar("pl82_request",default=None)
 PROBE=ContextVar("pl82_probe",default=None)  # Set only by the offline driver, never a request header.
 ROUTES={"hybrid","duration","visual","aggregate","sql","personal","clarify","refuse",
@@ -97,7 +98,7 @@ class Trace(BaseCallbackHandler):
         self.active={}
         self.row=dict(trace_id=uuid4().hex,started=datetime.now(timezone.utc).isoformat(),
             endpoint=path,traffic="live",user_role="anonymous",query=REDACTED,rewritten_query=None,
-            schema=CFG["schema"],snapshot=CFG["snapshot"],version=CFG["version"],
+            schema=CFG["schema"],snapshot=CFG["snapshot"],version=RELEASE["version"] if os.getenv("POLICY_CORRECTIVE","1")!="0" else CFG["version"],
             retriever_config_version="v8-"+CFG["baseline"],prompt_version="v8-"+CFG["baseline"],
             route="other",action="error",answer=REDACTED,candidates=[],reranked=[],citations=[],
             verification_status="unassessed",grader_score=None,model_id=None,cost=0.0,
@@ -147,7 +148,12 @@ class Trace(BaseCallbackHandler):
         elif name=="grade":
             h=out["history"][-1]
             r["grader_score"]=number(h["score"])
-            stage(name,start,score=r["grader_score"],decision=h["action"] if h["action"] in
+            detail={}
+            if h.get("mode") in {"initial","rewrite","duration_rule","alternate","linked"}:
+                detail.update(mode=h["mode"],hop=number(h.get("hop")),new_sources=number(h.get("new_sources")))
+                if h.get("grade") in {"blocked","incorrect","ambiguous","correct"}:
+                    detail["grade"]=h["grade"]
+            stage(name,start,score=r["grader_score"],**detail,decision=h["action"] if h["action"] in
                   {"retry","answer","abstain","fallback"} else "other")
         elif name=="retry_query":
             r["rewritten_query"]=REDACTED
@@ -169,6 +175,14 @@ class Trace(BaseCallbackHandler):
                 checked=bool(checks) and all(c["searched"]>0 for c in checks),
                 cited=len(refs),verification=status,retries=max(0,len(a["history"])-1),
                 verbatim_exclusions=sum(bool(e.get("text")) and e["text"] in a["message"] for e in exclusions))
+            result=a.get("correction")
+            if result:
+                stop=result.get("stop")
+                allowed={"sufficient","weak_evidence","policy_guard","deadline","cycle","budget",
+                         "no_progress","verification_failed","conflict"}
+                turn.update(hops=len(a["history"]),stop=stop if stop in allowed else "other",
+                            recovered=bool(result.get("recovered")),verified_claims=len(a["sentence_citations"]),
+                            source_fallback=bool(a.get("source_fallback")))
             r["turns"].append(turn)
             r["action"]=action
             r["verification_status"]=status

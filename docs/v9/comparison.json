@@ -1,0 +1,519 @@
+{
+  "run": "106a3942fb096b979e3c66b55c4c8f569fbbe77a4064e60c90bcae9698ae869f",
+  "scope": "Open nonvisual cases. Separate runs, descriptive timings only.",
+  "single": {
+    "n": 170,
+    "expected": 134,
+    "actions": {
+      "answer": 105,
+      "abstain": 54,
+      "refuse": 11
+    },
+    "ranked": 90,
+    "ndcg10": 0.8025693334612429,
+    "rounds": 140,
+    "p50_ms": 24.79,
+    "p99_ms": 91.69
+  },
+  "corrective": {
+    "n": 170,
+    "expected": 140,
+    "actions": {
+      "answer": 111,
+      "abstain": 48,
+      "refuse": 11
+    },
+    "ranked": 85,
+    "ndcg10": 0.8291228225542102,
+    "rounds": 183,
+    "p50_ms": 32.09,
+    "p99_ms": 325.51
+  },
+  "gains": 6,
+  "losses": 0,
+  "v82_probes": {
+    "overall": {
+      "n": 60,
+      "passed": 33,
+      "actions": {
+        "answer": 23,
+        "abstain": 32,
+        "refuse": 5
+      },
+      "stops": {},
+      "p50": 45.69,
+      "p95": 2488.66,
+      "p99": 5628.4,
+      "external_usd": 0.0,
+      "tokens": {
+        "input_tokens": {
+          "total": 0,
+          "reported": 0
+        },
+        "output_tokens": {
+          "total": 0,
+          "reported": 0
+        },
+        "image_tokens": {
+          "total": 1024.0,
+          "reported": 8
+        }
+      },
+      "retrieval_attempts": 65,
+      "retrieval_ms": {
+        "0.5": 21.96,
+        "0.95": 2350.28,
+        "0.99": 5274.78
+      }
+    },
+    "routes": {
+      "hybrid": {
+        "n": 30,
+        "passed": 7,
+        "actions": {
+          "answer": 7,
+          "abstain": 23
+        },
+        "stops": {},
+        "p50": 40.78,
+        "p95": 861.01,
+        "p99": 3258.06,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 43,
+        "retrieval_ms": {
+          "0.5": 17.45,
+          "0.95": 73.96,
+          "0.99": 2826.7
+        }
+      },
+      "visual": {
+        "n": 10,
+        "passed": 8,
+        "actions": {
+          "abstain": 2,
+          "answer": 8
+        },
+        "stops": {},
+        "p50": 2177.65,
+        "p95": 5716.98,
+        "p99": 5944.77,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 1024.0,
+            "reported": 8
+          }
+        },
+        "retrieval_attempts": 12,
+        "retrieval_ms": {
+          "0.5": 2027.88,
+          "0.95": 5275.74,
+          "0.99": 5280.44
+        }
+      },
+      "sql": {
+        "n": 8,
+        "passed": 8,
+        "actions": {
+          "answer": 8
+        },
+        "stops": {},
+        "p50": 110.01,
+        "p95": 849.29,
+        "p99": 1158.21,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 8,
+        "retrieval_ms": {
+          "0.5": 91.19,
+          "0.95": 778.0,
+          "0.99": 1073.2
+        }
+      },
+      "duration": {
+        "n": 2,
+        "passed": 0,
+        "actions": {
+          "abstain": 2
+        },
+        "stops": {},
+        "p50": 109.4,
+        "p95": 161.89,
+        "p99": 166.56,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 2,
+        "retrieval_ms": {
+          "0.5": 81.32,
+          "0.95": 128.69,
+          "0.99": 132.9
+        }
+      },
+      "refuse": {
+        "n": 5,
+        "passed": 5,
+        "actions": {
+          "refuse": 5
+        },
+        "stops": {},
+        "p50": 1.4,
+        "p95": 1.51,
+        "p99": 1.51,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 0,
+        "retrieval_ms": {
+          "0.5": null,
+          "0.95": null,
+          "0.99": null
+        }
+      },
+      "personal": {
+        "n": 5,
+        "passed": 5,
+        "actions": {
+          "abstain": 5
+        },
+        "stops": {},
+        "p50": 1.43,
+        "p95": 1.72,
+        "p99": 1.73,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 0,
+        "retrieval_ms": {
+          "0.5": null,
+          "0.95": null,
+          "0.99": null
+        }
+      }
+    }
+  },
+  "v9_probes": {
+    "overall": {
+      "n": 60,
+      "passed": 43,
+      "actions": {
+        "answer": 33,
+        "abstain": 22,
+        "refuse": 5
+      },
+      "stops": {
+        "sufficient": 33,
+        "no_progress": 5,
+        "policy_guard": 22
+      },
+      "p50": 42.21,
+      "p95": 2239.62,
+      "p99": 3437.08,
+      "external_usd": 0.0,
+      "tokens": {
+        "input_tokens": {
+          "total": 0,
+          "reported": 0
+        },
+        "output_tokens": {
+          "total": 0,
+          "reported": 0
+        },
+        "image_tokens": {
+          "total": 1024.0,
+          "reported": 8
+        }
+      },
+      "retrieval_attempts": 65,
+      "retrieval_ms": {
+        "0.5": 19.32,
+        "0.95": 2117.75,
+        "0.99": 3360.01
+      }
+    },
+    "routes": {
+      "hybrid": {
+        "n": 30,
+        "passed": 16,
+        "actions": {
+          "answer": 16,
+          "abstain": 14
+        },
+        "stops": {
+          "sufficient": 16,
+          "no_progress": 4,
+          "policy_guard": 10
+        },
+        "p50": 39.07,
+        "p95": 72.34,
+        "p99": 2103.4,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 41,
+        "retrieval_ms": {
+          "0.5": 16.75,
+          "0.95": 28.11,
+          "0.99": 1764.47
+        }
+      },
+      "visual": {
+        "n": 10,
+        "passed": 8,
+        "actions": {
+          "abstain": 2,
+          "answer": 8
+        },
+        "stops": {
+          "policy_guard": 2,
+          "sufficient": 8
+        },
+        "p50": 1648.21,
+        "p95": 3590.06,
+        "p99": 3983.45,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 1024.0,
+            "reported": 8
+          }
+        },
+        "retrieval_attempts": 12,
+        "retrieval_ms": {
+          "0.5": 1509.72,
+          "0.95": 3456.3,
+          "0.99": 3927.02
+        }
+      },
+      "sql": {
+        "n": 8,
+        "passed": 8,
+        "actions": {
+          "answer": 8
+        },
+        "stops": {
+          "sufficient": 8
+        },
+        "p50": 207.32,
+        "p95": 280.25,
+        "p99": 295.85,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 8,
+        "retrieval_ms": {
+          "0.5": 92.0,
+          "0.95": 157.15,
+          "0.99": 169.17
+        }
+      },
+      "duration": {
+        "n": 2,
+        "passed": 1,
+        "actions": {
+          "answer": 1,
+          "abstain": 1
+        },
+        "stops": {
+          "sufficient": 1,
+          "no_progress": 1
+        },
+        "p50": 47.67,
+        "p95": 51.0,
+        "p99": 51.3,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 4,
+        "retrieval_ms": {
+          "0.5": 5.94,
+          "0.95": 6.29,
+          "0.99": 6.33
+        }
+      },
+      "refuse": {
+        "n": 5,
+        "passed": 5,
+        "actions": {
+          "refuse": 5
+        },
+        "stops": {
+          "policy_guard": 5
+        },
+        "p50": 1.53,
+        "p95": 1.7,
+        "p99": 1.73,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 0,
+        "retrieval_ms": {
+          "0.5": null,
+          "0.95": null,
+          "0.99": null
+        }
+      },
+      "personal": {
+        "n": 5,
+        "passed": 5,
+        "actions": {
+          "abstain": 5
+        },
+        "stops": {
+          "policy_guard": 5
+        },
+        "p50": 1.62,
+        "p95": 1.91,
+        "p99": 1.95,
+        "external_usd": 0.0,
+        "tokens": {
+          "input_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "output_tokens": {
+            "total": 0,
+            "reported": 0
+          },
+          "image_tokens": {
+            "total": 0,
+            "reported": 0
+          }
+        },
+        "retrieval_attempts": 0,
+        "retrieval_ms": {
+          "0.5": null,
+          "0.95": null,
+          "0.99": null
+        }
+      }
+    }
+  }
+}

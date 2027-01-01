@@ -119,8 +119,15 @@ function agentEvidence(context){
   const scope=a.screen.length?details('Editions checked · '+a.screen.length,
    a.screen.map(r=>'<p>'+esc(optionLabel(byId(r.policy)))+' · '+esc(r.state)+'</p>').join('')):''
   const sources=a.sources.map(cite).join('')
-  const rows=a.history.map((h,i)=>'<li><b>'+esc(i?'Retry':'First pass')+'</b> · '+esc(h.tool)+' · '+esc(h.action)+'<br>'+
-    esc(h.reason)+' · '+Number(h.score).toFixed(2)+' · '+Math.round(h.tool_ms)+' ms</li>').join('')
+  const modes={initial:'First pass',rewrite:'Refined search',duration_rule:'Checked duration',linked:'Followed clause links',alternate:'Switched source'}
+  const rows=a.history.map((h,i)=>{
+   const title=modes[h.mode]||(i?'Retry':'First pass')
+   const grade=h.grade?' · '+esc(h.grade)+' · '+Number(h.new_sources)+' new sources':''
+   const stop=h.stop&&h.stop!=='continue'?'<br>Stopped · '+esc(h.stop.replaceAll('_',' '))+
+    ' · Citation checks passed · '+Number(h.verified_claims||0)+(h.source_fallback?' · Original wording only':''):''
+   return '<li><b>'+esc(title)+'</b> · '+esc(h.tool)+grade+' · '+esc(h.action)+'<br>'+
+    esc(h.reason)+' · '+Number(h.score).toFixed(2)+' · '+Math.round(h.tool_ms)+' ms'+stop+'</li>'
+  }).join('')
   const checked=a.checks.reduce((n,c)=>n+c.searched,0)
   const audit=a.coverage&&a.history.length?
    '<div class="agentCheck"><b>Exclusion check</b> · '+(checked?checked.toLocaleString()+' passages checked':'Incomplete')+

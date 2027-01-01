@@ -1,13 +1,13 @@
-mode,frequency,severity,effort,priority,trace,stage,fix,status,hybrid_remaining
-Missing exception,11,5,2,27.5,fixed.jsonl#Q006,ranking,Fetch restrictions independently,review,8
-Code mismatch,6,4,1,24.0,fixed.jsonl#Q008,ranking,Boost exact clause and code,review,0
-Partial span,12,4,2,24.0,fixed.jsonl#Q018,assembly,Reassemble source span at page offset,review,5
-Incomplete multi-hop,19,5,3,31.67,fixed.jsonl#Q011,assembly,Retrieve each required clause,review,19
-semantic evidence omitted,19,4,2,38.0,fixed.jsonl#Q001,ranking,Expand insurance synonyms,review,16
-definition evidence omitted,13,4,2,26.0,fixed.jsonl#Q002,ranking,Filter by definition headings,review,1
-limit evidence omitted,3,4,2,6.0,fixed.jsonl#Q063,assembly,Keep unit with cap,review,0
-waiting evidence omitted,9,4,2,18.0,fixed.jsonl#Q006,ranking,Attach waiting period to benefit,review,9
-coverage evidence omitted,2,4,2,4.0,fixed.jsonl#Q093,ranking,Retrieve exclusion sub-items,review,0
-fact evidence omitted,2,4,2,4.0,fixed.jsonl#Q066,assembly,Match numeric tokens,review,0
-Lost after retrieval,45,5,3,75.0,fixed.jsonl#Q004,assembly,Verify evidence after selection,review,31
-No gold in context,25,5,2,62.5,fixed.jsonl#Q001,ranking,Test hybrid candidates,review,11
+id,fp_code,description,example_question_id,trace_url,first_failing_stage,frequency,severity_1to5,effort_days,priority,planned_fix,status,verified_in_commit,owner,residual_risk,mode,severity,effort,trace,stage,fix,hybrid_remaining
+F01,FP1–FP4,Missing exception,Q006,../eval/reports/fixed.jsonl#Q006,ranking,11,5,2,27.5,Fetch restrictions independently,review,,Retrieval,The required clause may be absent from the ranked candidates.,Missing exception,5,2,fixed.jsonl#Q006,ranking,Fetch restrictions independently,8
+F02,FP1–FP4,Code mismatch,Q008,../eval/reports/fixed.jsonl#Q008,ranking,6,4,1,24.0,Boost exact clause and code,review,,Retrieval,The required clause may be absent from the ranked candidates.,Code mismatch,4,1,fixed.jsonl#Q008,ranking,Boost exact clause and code,0
+F03,FP5–FP7,Partial span,Q018,../eval/reports/fixed.jsonl#Q018,assembly,12,4,2,24.0,Reassemble source span at page offset,review,,Agentic,Selected wording can omit a condition even when retrieval finds it.,Partial span,4,2,fixed.jsonl#Q018,assembly,Reassemble source span at page offset,5
+F04,FP5–FP7,Incomplete multi-hop,Q011,../eval/reports/fixed.jsonl#Q011,assembly,19,5,3,31.67,Retrieve each required clause,review,,Agentic,Selected wording can omit a condition even when retrieval finds it.,Incomplete multi-hop,5,3,fixed.jsonl#Q011,assembly,Retrieve each required clause,19
+F05,FP1–FP4,semantic evidence omitted,Q001,../eval/reports/fixed.jsonl#Q001,ranking,19,4,2,38.0,Expand insurance synonyms,review,,Retrieval,The required clause may be absent from the ranked candidates.,semantic evidence omitted,4,2,fixed.jsonl#Q001,ranking,Expand insurance synonyms,16
+F06,FP1–FP4,definition evidence omitted,Q002,../eval/reports/fixed.jsonl#Q002,ranking,13,4,2,26.0,Filter by definition headings,review,,Retrieval,The required clause may be absent from the ranked candidates.,definition evidence omitted,4,2,fixed.jsonl#Q002,ranking,Filter by definition headings,1
+F07,FP5–FP7,limit evidence omitted,Q063,../eval/reports/fixed.jsonl#Q063,assembly,3,4,2,6.0,Keep unit with cap,review,,Agentic,Selected wording can omit a condition even when retrieval finds it.,limit evidence omitted,4,2,fixed.jsonl#Q063,assembly,Keep unit with cap,0
+F08,FP1–FP4,waiting evidence omitted,Q006,../eval/reports/fixed.jsonl#Q006,ranking,9,4,2,18.0,Attach waiting period to benefit,review,,Retrieval,The required clause may be absent from the ranked candidates.,waiting evidence omitted,4,2,fixed.jsonl#Q006,ranking,Attach waiting period to benefit,9
+F09,FP1–FP4,coverage evidence omitted,Q093,../eval/reports/fixed.jsonl#Q093,ranking,2,4,2,4.0,Retrieve exclusion sub-items,review,,Retrieval,The required clause may be absent from the ranked candidates.,coverage evidence omitted,4,2,fixed.jsonl#Q093,ranking,Retrieve exclusion sub-items,0
+F10,FP5–FP7,fact evidence omitted,Q066,../eval/reports/fixed.jsonl#Q066,assembly,2,4,2,4.0,Match numeric tokens,review,,Agentic,Selected wording can omit a condition even when retrieval finds it.,fact evidence omitted,4,2,fixed.jsonl#Q066,assembly,Match numeric tokens,0
+F11,FP5–FP7,Lost after retrieval,Q004,../eval/reports/fixed.jsonl#Q004,assembly,45,5,3,75.0,Verify evidence after selection,review,,Agentic,Selected wording can omit a condition even when retrieval finds it.,Lost after retrieval,5,3,fixed.jsonl#Q004,assembly,Verify evidence after selection,31
+F12,FP1–FP4,No gold in context,Q001,../eval/reports/fixed.jsonl#Q001,ranking,25,5,2,62.5,Test hybrid candidates,review,,Retrieval,The required clause may be absent from the ranked candidates.,No gold in context,5,2,fixed.jsonl#Q001,ranking,Test hybrid candidates,11

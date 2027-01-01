@@ -1,0 +1,17 @@
+# Step 13 paired protocol · Pending independent approval
+
+The V8.1 release custodian keeps the 60 protected records closed. Development scripts accept no protected split. The reserve contains 25 facts, 25 exact lookups and 10 controls. The synthetic PL82 probes are a separate operational workload.
+
+## Design
+
+Use the frozen candidate in [manifest.json](manifest.json), the original ordered release, identical edition access and quote mode. The three arms are a single V9 retrieval with mandatory safety and citation checks, frozen V8.2 Automatic, and V9 with up to three rounds. The primary contrast is V9 versus single pass. The secondary contrast against V8.2 is descriptive. Record timings separately because execution order and warm caches can affect them. Never tune against this test.
+
+## Later procedure
+
+1. Agree the rubric and record approval outside the app. Resolve any reference disputes independently of system outputs. Verify the candidate digest with `bash ops/v9.sh manifest`. The release custodian must explicitly authorize unsealing. No dashboard control releases cases.
+2. After approval only, a custodian supplies the ordered original records to `eval.v9.paired.prepare(cases, approval)`. Approval fields are `approved` (true), `protocol_id` (the approval record) and `candidate` (the printed digest). This is a procedural check, not identity authentication. The runner checks the original file digest, composition, weights and code. The private output folder is created once. An interrupted run requires investigation and a new protocol decision.
+3. Give independent reviewers only the shuffled review file and the corresponding original editions. Withhold the mapping, system identities and draft judgments. Wording style can still reveal clues. Have each reviewer check every factual claim against the original edition, including qualifications, units, exceptions, cells and claim applicability. Include factual statements embedded in partial answers, refusals or abstentions. Mark unsupported if at least one claim is contradicted or lacks support. A response without factual claims has no hallucination and still counts in the action breakdown. Incorrectly abstaining is a separate failure.
+4. Reconcile disagreements through the Lead. Keep raw decisions and supporting evidence private. Supply one final record per ticket with a Boolean `unsupported` field to `eval.v9.paired.finalize(labels)`. Missing, duplicated or unmatched judgments invalidate scoring. A service failure cannot substitute for a review. Preserve the original labels alongside the private results.
+5. Report all 60 pairs, each arm's answer, refusal, clarification, insufficient and abstention counts, false abstentions over answerable questions and correct refusals over expected refusals. Report by type. The paired table counts neither, both, fixed and new unsupported responses. Difference equals (new − fixed) / 60. Resample question pairs 10,000 times using seed 1308 for the percentile 95% interval. The two-sided exact McNemar test doubles the smaller binomial tail conditional on discordances, capped at one. Zero discordances yield p = 1. A reduction requires fewer new than fixed cases and primary p < 0.05. Interpret abstention shifts and limited power alongside the result.
+
+Only cleared aggregate results may leave private storage. This comparison cannot establish visual or multi-hop quality. Report those diagnostics separately. No significance or hallucination result is available yet.

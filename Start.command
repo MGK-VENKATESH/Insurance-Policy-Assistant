@@ -9,7 +9,7 @@ ready() {
     curl -fsS --max-time 3 "$url/health" 2>/dev/null |
         .venv/bin/python -B -c 'import json,sys
 health=json.load(sys.stdin)
-cfg=json.load(open("config/v82.json"))
+cfg=json.load(open("config/v9.json"))
 sys.exit(any(health.get(k)!=cfg[k] for k in ("version","snapshot")))' 2>/dev/null
 }
 if ready; then

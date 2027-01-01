@@ -40,7 +40,7 @@ def events(row):
         from eval.v82.probes import cases
         query={c["id"]:c["question"] for c in cases()}[row["probe"]]
         answer=dict(action=row["action"],linked_sources=len(row["citations"]))
-    batch=[event("root","trace-create",dict(id=tid,timestamp=stamp(),name="PolicyLens V8.2",
+    batch=[event("root","trace-create",dict(id=tid,timestamp=stamp(),name="PolicyLens V9.0" if row["version"]=="9.0.0" else "PolicyLens V8.2",
         input=query,output=answer,metadata=meta,tags=[row["traffic"]],public=False))]
     for i,s in enumerate(row["spans"]):
         begin=s["offset_ms"]

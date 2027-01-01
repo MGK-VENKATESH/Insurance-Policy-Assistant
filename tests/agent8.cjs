@@ -11,7 +11,7 @@ const {chromium}=require('playwright')
     page.on('pageerror',e=>errors.push(e.message))
     await page.goto(url)
     await page.waitForSelector('#providersChart canvas')
-    assert.match(await page.locator('#badge').innerText(),/V8\.2/)
+    assert.match(await page.locator('#badge').innerText(),/V9\.0/)
     await page.evaluate(()=>go(1))
     await page.click('#newChat')
     const question='What waiting period applies to pre-existing diseases?'

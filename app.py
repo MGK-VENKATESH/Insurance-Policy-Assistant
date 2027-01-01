@@ -12,7 +12,7 @@ from datetime import datetime
 from contextlib import closing
 import hashlib
 import os,sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v82.json').read_text())['version'])
+app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v9.json').read_text())['version'])
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -126,9 +126,30 @@ def handle(p,q,kind="query"):
     safe_q=next((x['question'] for x in questions.values() if x['question']==q),'[redacted]')
     save(kind,dict(time=datetime.now().isoformat(timespec='seconds'),question=safe_q,**{k:v for k,v in r.items() if k!='related'},restrictions={k:[x['id'] for x in v] for k,v in r['related'].items()}))
     return r
-from agent import observe82
+from agent import observe82, graph9
+graph9.install()
 observe82.install_tools()
+
+
+def automatic_settings():
+    return dict(settings(),_corrective=os.getenv("POLICY_CORRECTIVE","1")!="0")
 app.add_middleware(observe82.Observe)
+
+@app.get('/api/correction')
+def correction_report():
+    # Only versioned aggregate diagnostics. This endpoint never opens review or trace storage.
+    names=("development","regression","visual","probes")
+    try:
+        reports={name:artifact(Path("docs/v9")/(name+".json"),{}) for name in names}
+        run=reports["development"].get("run")
+        if not run or any(reports[k].get("run")!=run for k in names[:3]):
+            return {"available":False}
+        if reports["probes"].get("run")!=run:
+            reports["probes"]={}
+        return dict(available=True,enabled=automatic_settings()["_corrective"],**reports)
+    except (ValueError,OSError,AttributeError):
+        return {"available":False}
+
 
 @app.get('/api/observability')
 def observability(traffic: Literal["live","synthetic"]="live"):
@@ -148,7 +169,9 @@ def answer(x:Input,request:Request):
         return result
     from agent.automatic8 import api
     with lock:
-        r=api(x.question,x.policy,settings())
+        r=api(x.question,x.policy,automatic_settings())
+        if "sentence_citations" in r:
+            r["citations_verified"]=bool(r["sentence_citations"])
     # Keep user text and evidence out of telemetry. Saved chat remains local.
     save("benchmark" if request.headers.get("x-lab") else "query",
          dict(time=datetime.now().isoformat(timespec="seconds"),question="[redacted]",
@@ -221,7 +244,7 @@ def js():return FileResponse('web/app.js')
 def charts():return FileResponse('node_modules/echarts/dist/echarts.min.js')
 
 from agent.conversations import attach
-attach(app,sql,lock,settings)
+attach(app,sql,lock,automatic_settings)
 from retrieval import contract
 contract.attach(app,lock)
 from agent.room65 import router as room_router

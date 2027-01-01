@@ -18,8 +18,10 @@ lost=Counter()
 
 
 def path():
-    p=Path(os.getenv("POLICY_OBS_DB",ROOT/"live.sqlite"))
-    if not p.resolve().is_relative_to(ROOT.resolve()) or not ROOT.resolve().is_relative_to(Path.cwd()):
+    current=Path(".runtime/v9")
+    p=Path(os.getenv("POLICY_OBS_DB",current/"live.sqlite"))
+    if not any(p.resolve().is_relative_to(folder.absolute()) and folder.resolve()==folder.absolute()
+               for folder in (ROOT,current)):
         raise ValueError("Use a development-local observability database")
     return p
 
@@ -163,7 +165,12 @@ def metrics(rows):
     probes=[r for r in rows if r.get("reference_hit") is not None]
     retrieved=[r for r in rows if r["candidates"]]
     kept=sum(bool({i["id"] for i in r["candidates"]}&{u["id"] for u in r["citations"]}) for r in retrieved)
-    return dict(n=len(rows),p50=percentile(times,.5),p95=percentile(times,.95),p99=percentile(times,.99),
+    corrected=[t for t in turns if "hops" in t]
+    return dict(n=len(rows),corrective_turns=len(corrected),
+        hops=sum(t["hops"] for t in corrected),recovered=sum(t["recovered"] for t in corrected),
+        verified_claims=sum(t["verified_claims"] for t in corrected),
+        source_fallbacks=sum(t["source_fallback"] for t in corrected),
+        stops=dict(Counter(t["stop"] for t in corrected)),p50=percentile(times,.5),p95=percentile(times,.95),p99=percentile(times,.99),
         probe_pass=sum(bool(r.get("probe_pass")) for r in rows),
         fallbacks=sum(r["action"]=="insufficient" or any(s.get("decision")=="fallback"
                       for s in r["spans"]) for r in rows),

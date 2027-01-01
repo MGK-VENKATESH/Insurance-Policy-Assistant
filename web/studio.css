@@ -57,3 +57,13 @@ aside button.on{box-shadow:inset 3px 0 #58d5bb}
 #monitor82 summary{cursor:pointer;color:var(--accent);font-weight:600}
 #monitor82 p,#monitor82 small{color:var(--mut)}
 @media(max-width:800px){#monitor82 .summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the two score columns visible even in the narrow dashboard drawer. */
+#correction9 th::first-letter { text-transform: uppercase; }
+#correction9 td { font-variant-numeric: tabular-nums; }
+@media (max-width: 540px) {
+  #correction9 table { table-layout: fixed; font-size: 13px; }
+  #correction9 td, #correction9 th { padding: 9px 3px; white-space: normal; overflow-wrap: anywhere; }
+  #correction9 > .scroll th:first-child { width: 46%; }
+  #correction9 > .scroll :is(td,th):not(:first-child) { text-align: right; }
+}

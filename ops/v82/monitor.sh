@@ -9,6 +9,8 @@ export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 RAGAS_DO_NOT_TRACK=true
 export POLICY_DB="$PWD/.runtime/v82/probe-chat.sqlite"
 export POLICY_REVIEW_DB="$PWD/.runtime/v82/unused-review.sqlite"
 export POLICY_REVIEW_DIR="$PWD/.runtime/v82/unused-review"
+# Keep the historical V8.2 commands on their original workflow and spool.
+export POLICY_CORRECTIVE=0 POLICY_OBS_DB="$PWD/.runtime/v82/live.sqlite"
 export POLICY_PORT=8182 POLICY_OBSERVE=1
 python_cmd=(.venv/bin/python -B -m)
 action=${1:-status}

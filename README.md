@@ -1,4 +1,17 @@
-# PolicyLens V8.2 | Active development workspace
+# PolicyLens V9.0 | Active development workspace
+
+Run `bash ops/v8_serve.sh` in this checkout and open [PolicyLens](http://127.0.0.1:8130/). **AI Assistant → Automatic → How I checked** shows retrieval rounds, changes in evidence and the reason the workflow stopped. **Evaluation & Quality** separates open diagnostics from pending human assessment.
+
+[Run V9 and reproduce the checks](docs/v9/README.md) · [Results and limitations](docs/v9/REPORT.md) · [Paired protocol](docs/v9/PROTOCOL.md)
+
+| Open check | Earlier replay | V9 |
+| --- | --- | --- |
+| Expected action | 140/220 | 174/220 |
+| All draft sources found | 91/190 | 128/190 |
+| False abstentions | 79/190 | 45/190 |
+| PR regression | 29/30 | 29/30 |
+
+These are development diagnostics. Step 13 statistical acceptance awaits independent paired labels. The CO3 submission remains frozen.
 
 Open **Research & Experiments** and choose **Evaluation & Quality**, **Performance Analytics** or **Query History & Traces**. Select **Synthetic probes** for the development checks. Live traffic starts separately. The dashboard works with Langfuse stopped.
 
@@ -19,7 +32,7 @@ Open **RAG Architectures → [Visual Document RAG](http://127.0.0.1:8130/#visual
 | Project version | Scope | Purpose |
 | --- | --- | --- |
 | CO3 · V6.5.0 · `co3-frozen` | CO1–CO3, snapshot `4cf379a7671f` | Faculty demonstration and preservation of the evidence at the checkpoint |
-| Development · V8.2.0 · `main` | V7 visual retrieval, V7.1 paired evaluation and V8 routing and grading, V8.1 local evaluation and V8.2 operational monitoring | Active development, evaluation and future human review |
+| Development · V9.0.0 · `main` | V7 visual retrieval, V7.1 paired evaluation and V8 routing and grading, V8.1 local evaluation, V8.2 monitoring and V9 corrective retrieval | Active development, evaluation and future human review |
 
 | Local resource | CO3 | Development |
 | --- | --- | --- |

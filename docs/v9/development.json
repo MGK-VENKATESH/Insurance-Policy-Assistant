@@ -1,0 +1,379 @@
+{
+  "run": "106a3942fb096b979e3c66b55c4c8f569fbbe77a4064e60c90bcae9698ae869f",
+  "scope": "Open 220 only, quote mode, unreviewed, structural diagnostics",
+  "previous": {
+    "n": 220,
+    "actions": {
+      "answer": 111,
+      "abstain": 98,
+      "refuse": 11
+    },
+    "expected_action": {
+      "n": 220,
+      "mean": 0.636364
+    },
+    "all_sources": {
+      "n": 190,
+      "mean": 0.478947
+    },
+    "false_abstention": {
+      "n": 190,
+      "mean": 0.415789
+    },
+    "verified_links": {
+      "n": 111,
+      "mean": 1
+    },
+    "ndcg10": {
+      "n": 85,
+      "mean": 0.79715
+    },
+    "mrr10": {
+      "n": 85,
+      "mean": 0.771961
+    },
+    "recall10": {
+      "n": 85,
+      "mean": 0.870588
+    },
+    "page_recall5": {
+      "n": 50,
+      "mean": 0.82
+    },
+    "exact_cell": {
+      "n": 44,
+      "mean": 0.522727
+    }
+  },
+  "current": {
+    "n": 220,
+    "actions": {
+      "answer": 145,
+      "abstain": 64,
+      "refuse": 11
+    },
+    "expected_action": {
+      "n": 220,
+      "mean": 0.790909
+    },
+    "all_sources": {
+      "n": 190,
+      "mean": 0.673684
+    },
+    "false_abstention": {
+      "n": 190,
+      "mean": 0.236842
+    },
+    "verified_links": {
+      "n": 145,
+      "mean": 1
+    },
+    "ndcg10": {
+      "n": 85,
+      "mean": 0.829123
+    },
+    "mrr10": {
+      "n": 85,
+      "mean": 0.800943
+    },
+    "recall10": {
+      "n": 85,
+      "mean": 0.917647
+    },
+    "page_recall5": {
+      "n": 50,
+      "mean": 0.82
+    },
+    "exact_cell": {
+      "n": 44,
+      "mean": 0.522727
+    }
+  },
+  "groups": {
+    "exact": {
+      "n": 40,
+      "actions": {
+        "answer": 40
+      },
+      "expected_action": {
+        "n": 40,
+        "mean": 1
+      },
+      "all_sources": {
+        "n": 40,
+        "mean": 1
+      },
+      "false_abstention": {
+        "n": 40,
+        "mean": 0
+      },
+      "verified_links": {
+        "n": 40,
+        "mean": 1
+      },
+      "ndcg10": {
+        "n": 40,
+        "mean": 0.990773
+      },
+      "mrr10": {
+        "n": 40,
+        "mean": 0.9875
+      },
+      "recall10": {
+        "n": 40,
+        "mean": 1.0
+      }
+    },
+    "fact": {
+      "n": 50,
+      "actions": {
+        "abstain": 29,
+        "answer": 21
+      },
+      "expected_action": {
+        "n": 50,
+        "mean": 0.42
+      },
+      "all_sources": {
+        "n": 50,
+        "mean": 0.26
+      },
+      "false_abstention": {
+        "n": 50,
+        "mean": 0.58
+      },
+      "verified_links": {
+        "n": 21,
+        "mean": 1
+      },
+      "ndcg10": {
+        "n": 45,
+        "mean": 0.685434
+      },
+      "mrr10": {
+        "n": 45,
+        "mean": 0.635115
+      },
+      "recall10": {
+        "n": 45,
+        "mean": 0.844444
+      }
+    },
+    "negative": {
+      "n": 30,
+      "actions": {
+        "abstain": 19,
+        "refuse": 11
+      },
+      "expected_action": {
+        "n": 30,
+        "mean": 0.966667
+      }
+    },
+    "routed": {
+      "n": 50,
+      "actions": {
+        "answer": 50
+      },
+      "expected_action": {
+        "n": 50,
+        "mean": 1
+      },
+      "all_sources": {
+        "n": 50,
+        "mean": 1
+      },
+      "false_abstention": {
+        "n": 50,
+        "mean": 0
+      },
+      "verified_links": {
+        "n": 50,
+        "mean": 1
+      }
+    },
+    "visual": {
+      "n": 50,
+      "actions": {
+        "answer": 34,
+        "abstain": 16
+      },
+      "expected_action": {
+        "n": 50,
+        "mean": 0.68
+      },
+      "all_sources": {
+        "n": 50,
+        "mean": 0.5
+      },
+      "false_abstention": {
+        "n": 50,
+        "mean": 0.32
+      },
+      "verified_links": {
+        "n": 34,
+        "mean": 1
+      },
+      "page_recall5": {
+        "n": 50,
+        "mean": 0.82
+      },
+      "exact_cell": {
+        "n": 44,
+        "mean": 0.522727
+      }
+    }
+  },
+  "previous_groups": {
+    "exact": {
+      "n": 40,
+      "actions": {
+        "abstain": 34,
+        "answer": 6
+      },
+      "expected_action": {
+        "n": 40,
+        "mean": 0.15
+      },
+      "all_sources": {
+        "n": 40,
+        "mean": 0.075
+      },
+      "false_abstention": {
+        "n": 40,
+        "mean": 0.85
+      },
+      "verified_links": {
+        "n": 6,
+        "mean": 1
+      },
+      "ndcg10": {
+        "n": 40,
+        "mean": 0.900593
+      },
+      "mrr10": {
+        "n": 40,
+        "mean": 0.883333
+      },
+      "recall10": {
+        "n": 40,
+        "mean": 0.95
+      }
+    },
+    "fact": {
+      "n": 50,
+      "actions": {
+        "abstain": 29,
+        "answer": 21
+      },
+      "expected_action": {
+        "n": 50,
+        "mean": 0.42
+      },
+      "all_sources": {
+        "n": 50,
+        "mean": 0.26
+      },
+      "false_abstention": {
+        "n": 50,
+        "mean": 0.58
+      },
+      "verified_links": {
+        "n": 21,
+        "mean": 1
+      },
+      "ndcg10": {
+        "n": 45,
+        "mean": 0.705201
+      },
+      "mrr10": {
+        "n": 45,
+        "mean": 0.672963
+      },
+      "recall10": {
+        "n": 45,
+        "mean": 0.8
+      }
+    },
+    "negative": {
+      "n": 30,
+      "actions": {
+        "abstain": 19,
+        "refuse": 11
+      },
+      "expected_action": {
+        "n": 30,
+        "mean": 0.966667
+      }
+    },
+    "routed": {
+      "n": 50,
+      "actions": {
+        "answer": 50
+      },
+      "expected_action": {
+        "n": 50,
+        "mean": 1
+      },
+      "all_sources": {
+        "n": 50,
+        "mean": 1
+      },
+      "false_abstention": {
+        "n": 50,
+        "mean": 0
+      },
+      "verified_links": {
+        "n": 50,
+        "mean": 1
+      }
+    },
+    "visual": {
+      "n": 50,
+      "actions": {
+        "answer": 34,
+        "abstain": 16
+      },
+      "expected_action": {
+        "n": 50,
+        "mean": 0.68
+      },
+      "all_sources": {
+        "n": 50,
+        "mean": 0.5
+      },
+      "false_abstention": {
+        "n": 50,
+        "mean": 0.32
+      },
+      "verified_links": {
+        "n": 34,
+        "mean": 1
+      },
+      "page_recall5": {
+        "n": 50,
+        "mean": 0.82
+      },
+      "exact_cell": {
+        "n": 44,
+        "mean": 0.522727
+      }
+    }
+  },
+  "hops": {
+    "1": 145,
+    "2": 40,
+    "3": 5,
+    "0": 30
+  },
+  "stops": {
+    "sufficient": 145,
+    "policy_guard": 46,
+    "no_progress": 24,
+    "weak_evidence": 5
+  },
+  "action_wins": 34,
+  "action_losses": 0,
+  "faithfulness": "pending",
+  "exclusion_recall": "pending"
+}

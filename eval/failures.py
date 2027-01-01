@@ -1,5 +1,5 @@
 from corpus import *
-import csv
+from eval.failure_schema import catalogue
 R=Path('eval/reports')
 rows=read(R/'fixed.jsonl')
 latest={x['id']:x for x in read(R/'hybrid.jsonl')} if (R/'hybrid.jsonl').exists() else {}
@@ -21,7 +21,6 @@ for cat,fix in [('semantic','Expand insurance synonyms'),('definition','Filter b
     record(cat+' evidence omitted',[r for r in rows if r['category']==cat and r['missing']],4,2,fix)
 record('Lost after retrieval',[r for r in rows if r['missing'] and r['context_recall']==1],5,3,'Verify evidence after selection')
 record('No gold in context',[r for r in rows if r['gold'] and not r['context_recall']],5,2,'Test hybrid candidates',True)
-with open('docs/failures.csv','w') as f:
-    w=csv.DictWriter(f,cases[0]);w.writeheader();w.writerows(cases)
+catalogue(cases)
 write(R/'probes.jsonl',probes)
 print(len(cases),len(probes))
