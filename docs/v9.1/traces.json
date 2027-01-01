@@ -1,0 +1,7 @@
+{
+  "unique_synthetic": 60,
+  "published": 0,
+  "scope": "latest local record per registered probe",
+  "source_check": "synthetic questions and summary-only answers",
+  "approved": false
+}

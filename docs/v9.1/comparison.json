@@ -1,0 +1,24 @@
+{
+  "n": 160,
+  "questions": "30d3984dba9fae5ac38bc540d1863ff439179d4cecb973c7e2690c7e89377e70",
+  "run": "d6c9665ae6ccf7039f2e5886cf1a7c35f7d12e834e8e8fa4daf2f8408fc5c4df",
+  "families": 113,
+  "types": {
+    "visual": 37,
+    "routed": 36,
+    "fact": 36,
+    "exact": 29,
+    "negative": 22
+  },
+  "providers": {
+    "nia": 73,
+    "lic": 68,
+    "ergo": 19
+  },
+  "alpha": 0.05,
+  "external_clearance": false,
+  "frontier_version": null,
+  "paired_result": null,
+  "cost_usd": null,
+  "review": "pending"
+}

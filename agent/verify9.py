@@ -61,6 +61,7 @@ def grounded(s,a):
         raise ValueError("Mismatched edition")
     if a["coverage"] and (not a["checks"] or any(not c["searched"] for c in a["checks"])):
         raise ValueError("Missing exclusion check")
+    release=s["settings"].get("_v91")
     records=[]
     if s["path"] in ("sql","visual"):
         r=refs[0]
@@ -117,16 +118,38 @@ def grounded(s,a):
             if r["policy"]!=refs[0]["policy"] or not valid(r,s["scope"]):
                 raise ValueError("Unverified exclusion")
             related.append(r)
+            if release:
+                ids.add(r["id"])
         if related:
             a["message"]+="\n\nRelated restrictions to check (applicability depends on the schedule)"
-            for r in related[:3]:
+            for r in (related if release else related[:3]):
                 a["message"]+=f'\n“{r["text"]}” [page {r["page"]}, {r["id"]}]'
                 records.append(citation(r,"restriction"))
-            if len(related)>3:
+            if not release and len(related)>3:
                 a["message"]+=f"\nReview {len(related)-3} more candidates under the exclusion check."
         if any(c.get("unresolved") for c in a["checks"]):
             a["message"]+="\nSome clause references remain unresolved."
         a["message"]+="\nCheck the schedule and exclusions. This wording cannot establish individual coverage."
+    if release:
+        # Offsets address the rendered answer, not PDF byte positions.
+        sources={r["id"]:r for r in refs+a["related"]["exclusion"]}
+        markers=list(re.finditer(r" \[page (\d+), ([^\]\n]+)\]",a["message"]))
+        cursor=0
+        for record,marker in zip(records,markers,strict=True):
+            ref=sources[record["id"]]
+            label=marker[2]
+            if int(marker[1])!=ref["page"] or (label!=ref["id"] if record["kind"]=="restriction"
+                    else not label.isdecimal() or not 1<=int(label)<=len(refs)
+                    or refs[int(label)-1]["id"]!=ref["id"]):
+                raise ValueError("Mismatched citation marker")
+            fragment=a["message"][cursor:marker.start()]
+            start=cursor+len(fragment)-len(fragment.lstrip())
+            if record["kind"] in ("quotation","restriction"):
+                start=a["message"].find("“",start,marker.start())
+                if start<0 or a["message"][start+1:marker.start()-1] not in ref["text"]:
+                    raise ValueError("Unmatched quotation")
+            record.update(start=start,end=marker.start(),text=a["message"][start:marker.start()])
+            cursor=marker.end()
     if a.get("visual"):
         a["visual"]["message"]=a["message"]
     return records

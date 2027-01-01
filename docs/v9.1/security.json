@@ -1,0 +1,8 @@
+{
+  "denied": 20,
+  "roles": 2,
+  "protected_paths": 9,
+  "controls": 2,
+  "foreign_payloads": 0,
+  "port": 8194
+}

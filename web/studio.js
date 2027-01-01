@@ -199,7 +199,7 @@ async function research(i){
  if(i===7)app.insertAdjacentHTML('afterbegin',evaluation81(s.v81)+agentReport(s.v8))
  if(i===8)app.insertAdjacentHTML('afterbegin',benchmark65(s.load65,s.quality65)+retrievalTiming(s.load64,s.wide64,s.library_prepared))
  if([7,8,10].includes(i))monitorPanel(i)
- if(i===7)correctionPanel()
+ if(i===7){correctionPanel();releasePanel91()}
 }
 
 const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}
@@ -356,4 +356,30 @@ async function correctionPanel(){
       (m?' · Operational probes passed '+m.probe_pass+' / '+m.n:'')+'</p>'+
       Object.entries(reg.failures).map(([k,s])=>'<p>'+esc(k)+' · '+esc(s)+'</p>').join(''))
  }catch{panel.textContent='Matching V9 replay reports are unavailable. Run the development evaluation to refresh them.'}
+}
+
+async function releasePanel91(){
+ app.insertAdjacentHTML('afterbegin',card('V9.1 · Private deployment',
+  '<section id="release91" aria-live="polite">Checking release evidence…</section>'))
+ const panel=$('#release91')
+ try{
+  const data=await api('release91')
+  if(!panel.isConnected)return
+  if(!data.available)throw Error()
+  const d=data.development,a=d.audit,r=data.regression.current
+  const counts={'Draft regressions':r.passed+' / '+r.n,'Citations located':a.located+' / '+a.records,
+   'Text rankings retained':a.retained_text||0,'Open questions':d.open.n}
+  const rows=Object.entries(data.load.warm||{}).map(([route,s])=>({
+   route,requests:s.n,errors:s.errors,p99_ms:s.p99_ms,target_ms:s.target_ms,
+   status:s.errors?'Errors':s.p99_ms<s.target_ms?'Within time target':'Missed time target'
+  }))
+  panel.innerHTML='<span class="tag">Local study only</span><div class="summary">'+
+   Object.entries(counts).map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>'+
+   '<p>Fixed set of '+d.fixed_n+' text questions · NDCG@10 '+d.ndcg10.ranking.toFixed(4)+
+   '. Earlier matches are diagnostic. A missing table value still requires an abstention.</p>'+
+   (rows.length?table(rows,['route','requests','errors','p99_ms','target_ms','status']):'<p>Load test pending.</p>')+
+   '<p>Cross-role checks passed · '+esc(data.security.denied??'Pending')+
+   ' · Comparison questions prepared · '+esc(data.comparison.n??'Pending')+'</p>'+
+   '<p>Source locations are checked automatically. Claim support, exclusion completeness, T13-08 and the blinded comparison await review.</p>'
+ }catch{panel.textContent='V9.1 evidence unavailable. Run the private development replay.'}
 }

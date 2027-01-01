@@ -1,0 +1,73 @@
+{
+  "run": "d6c9665ae6ccf7039f2e5886cf1a7c35f7d12e834e8e8fa4daf2f8408fc5c4df",
+  "open": {
+    "n": 220,
+    "actions": {
+      "answer": 145,
+      "abstain": 64,
+      "refuse": 11
+    },
+    "expected_action": {
+      "n": 220,
+      "mean": 0.790909
+    },
+    "all_sources": {
+      "n": 190,
+      "mean": 0.673684
+    },
+    "false_abstention": {
+      "n": 190,
+      "mean": 0.236842
+    },
+    "verified_links": {
+      "n": 145,
+      "mean": 1
+    },
+    "ndcg10": {
+      "n": 90,
+      "mean": 0.823904
+    },
+    "mrr10": {
+      "n": 90,
+      "mean": 0.793113
+    },
+    "recall10": {
+      "n": 90,
+      "mean": 0.922222
+    },
+    "page_recall5": {
+      "n": 50,
+      "mean": 0.82
+    },
+    "exact_cell": {
+      "n": 44,
+      "mean": 0.522727
+    }
+  },
+  "audit": {
+    "answers": 145,
+    "cited_answers": 145,
+    "records": 1079,
+    "located": 1079,
+    "coverage": 128,
+    "searched": 128,
+    "coverage_answers_pending_labels": 96,
+    "retained_text": 5
+  },
+  "fixed_n": 90,
+  "ndcg10": {
+    "first_ranking": 0.8025693334612429,
+    "final_ranking": 0.7830604435234207,
+    "ranking": 0.8239039727851144
+  },
+  "visual": {
+    "n": 40,
+    "page_hits": 36,
+    "correct": 37,
+    "tables": 32,
+    "cell_hits": 30
+  },
+  "faithfulness": null,
+  "exclusion_recall": null,
+  "claim_support": null
+}

@@ -1,0 +1,28 @@
+{
+  "run": "d6c9665ae6ccf7039f2e5886cf1a7c35f7d12e834e8e8fa4daf2f8408fc5c4df",
+  "runs": [
+    {
+      "n": 30,
+      "passed": 29,
+      "failures": {
+        "T13-08": "source alignment"
+      },
+      "ranked": 18,
+      "ndcg10": 0.8461673061033989,
+      "p99_ms": 5379.34
+    },
+    {
+      "n": 30,
+      "passed": 29,
+      "failures": {
+        "T13-08": "source alignment"
+      },
+      "ranked": 18,
+      "ndcg10": 0.8461673061033989,
+      "p99_ms": 5090.11
+    }
+  ],
+  "scope": "Fresh predictions, two sweeps, warm text process",
+  "ndcg10_spread": 0.0,
+  "p99_ms_spread": 289.2300000000005
+}

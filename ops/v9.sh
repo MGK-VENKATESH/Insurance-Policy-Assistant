@@ -3,6 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 077
+if [[ -e config/v91.json ]]; then
+    echo "V9.0 is archived at 06a3e41. Use ops/v91.sh in this development checkout." >&2
+    exit 2
+fi
 if [[ -L .runtime || -L .runtime/v9 ]]; then exit 2; fi
 mkdir -p .runtime/v9
 export POLICY_DB="$PWD/.runtime/v9/bench.sqlite" POLICY_REVIEW_DB="$PWD/.runtime/v9/unused.sqlite"

@@ -1,5 +1,7 @@
 > Historical record. [V6.5 decisions](../v6.5/REPORT.md#decisions) supersede ADR-005 and ADR-006 for snapshot 4cf379a7671f. See the [release profile](../v6.2/DATA-AUDIT.md).
 
+[V9.1 review of ADR-001 through ADR-009](../v9.1/ADR.md) covers the isolated study profile, monitoring and retrieval recovery.
+
 # Decision register · CO3
 
 | ID | Decision | Evidence and consequence |

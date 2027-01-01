@@ -12,7 +12,7 @@ from datetime import datetime
 from contextlib import closing
 import hashlib
 import os,sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v9.json').read_text())['version'])
+app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v91.json').read_text())['version'])
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -132,8 +132,18 @@ observe82.install_tools()
 
 
 def automatic_settings():
-    return dict(settings(),_corrective=os.getenv("POLICY_CORRECTIVE","1")!="0")
+    return dict(settings(),_v91=True,_corrective=os.getenv("POLICY_CORRECTIVE","1")!="0")
 app.add_middleware(observe82.Observe)
+
+@app.get('/api/release91')
+def release91():
+    folder=Path("docs/v9.1")
+    data={name:artifact(folder/(name+".json"),{}) for name in ("regression","development","load","security","comparison")}
+    run=data["development"].get("run")
+    if not run or data["regression"].get("run")!=run:
+        return {"available":False}
+    return dict(available=True,**data)
+
 
 @app.get('/api/correction')
 def correction_report():

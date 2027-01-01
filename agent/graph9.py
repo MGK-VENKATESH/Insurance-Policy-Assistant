@@ -29,10 +29,16 @@ class State(old.State,total=False):
     follow:dict
     anchors:list
     linked:list
+    rank_rounds:list
 
 
 def route(s):
     result=old.route(s)
+    # Life-policy exclusions and conditions also apply to these topics, even
+    # when the question never uses the words "coverage" or "benefit".
+    if s["settings"].get("_v91") and re.search(
+            r"\b(?:suicide|self[- ]inflicted|loans?|foreclosure|surrender|lapse|revival)\b",s["q"],re.I):
+        result["coverage"]=True
     if result["route"]=="visual" and not s["visual"] and recovery.term(s["q"]):
         result.update(route="hybrid",path="hybrid")
     result.update(seen=set(),visited=set(),mode="initial",query=s["q"],anchors=[],stop="policy_guard")
@@ -63,6 +69,9 @@ def retrieve(s):
     except old.ERRORS as exc:
         out["error"]=type(exc).__name__
     ids={r["id"] for r in out["evidence"]}
+    if s["settings"].get("_v91"):
+        out["rank_rounds"]=[*s.get("rank_rounds",[]),
+                            dict(path=s["path"],mode=mode,ids=list(out["ranking"]))]
     out["fresh"]=len(ids-s["seen"])
     out["seen"]=s["seen"]|ids
     out["visited"]=s["visited"]|{(s["path"],mode,s["query"])}
@@ -183,6 +192,20 @@ def finish(s):
     elif a["status"]=="abstain" and s["route"]=="duration":
         a["message"]="I need a single verified time rule and its conditions. Check the payment frequency, elapsed period and any changes in the schedule."
     history=a["history"]
+    if s["settings"].get("_v91"):
+        rounds=s.get("rank_rounds",[])
+        a.update(rank_rounds=rounds,first_ranking=rounds[0]["ids"] if rounds else [],
+                 final_ranking=list(a["ranking"]))
+        # Retain the last text search for diagnosis only, after deciding whether to abstain.
+        if s["route"]=="hybrid" and not a["ranking"]:
+            a["ranking"]=next((r["ids"] for r in reversed(rounds)
+                               if r["path"]=="hybrid" and r["ids"]),[])
+        if history:
+            history[-1]["sentence_citations"]=cites
+        if a["status"]=="abstain" and s["path"]=="visual" and stop=="weak_evidence":
+            a["message"]="I couldn't verify a table entry. Specify the plan tier, benefit and sum insured shown on the schedule."
+            if a.get("visual"):
+                a["visual"]["message"]=a["message"]
     if history:
         history[-1].update(stop=stop,action=a["status"],verified_claims=len(cites),
                            source_fallback=bool(a.get("source_fallback")))

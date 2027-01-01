@@ -1,4 +1,27 @@
-# PolicyLens V9.0 | Active development workspace
+# PolicyLens V9.1 | Active development workspace
+
+[Operator guide](docs/v9.1/README.md) · [Release evidence](docs/v9.1/REPORT.md) · [Paired comparison](docs/v9.1/PROTOCOL.md) · [Deployment decisions](docs/v9.1/ADR.md)
+
+Run the existing dashboard with `bash ops/v8_serve.sh`. The optional private study API starts separately with `bash ops/v91_stage.sh serve`. Keep both on loopback. No external processing or public access is enabled.
+
+<!-- measured-v91 -->
+## V9.1 measured results
+
+| Open development check | Result |
+| --- | --- |
+| Draft regressions | 29/30 |
+| Expected actions | 174/220 |
+| Citation locations | 1079/1079 |
+| Restriction searches on flagged retrieval turns | 128/128 |
+| Operational probes | 43/60 |
+| Fixed 90 text cases, last attempt / retained NDCG@10 | 0.7831 / 0.8239 |
+| Warm retrieval p99 | 31.22 ms at 5.04 requests/s |
+| Mixed assistant p99 | 2050.89 ms at 4.68 requests/s |
+
+These are private, repeated-prompt measurements. Independent claim and exclusion judgments remain pending.
+<!-- end-measured-v91 -->
+
+## V9.0 baseline
 
 Run `bash ops/v8_serve.sh` in this checkout and open [PolicyLens](http://127.0.0.1:8130/). **AI Assistant → Automatic → How I checked** shows retrieval rounds, changes in evidence and the reason the workflow stopped. **Evaluation & Quality** separates open diagnostics from pending human assessment.
 

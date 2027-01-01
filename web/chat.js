@@ -128,13 +128,21 @@ function agentEvidence(context){
    return '<li><b>'+esc(title)+'</b> · '+esc(h.tool)+grade+' · '+esc(h.action)+'<br>'+
     esc(h.reason)+' · '+Number(h.score).toFixed(2)+' · '+Math.round(h.tool_ms)+' ms'+stop+'</li>'
   }).join('')
+  const claims=a.history.flatMap(h=>h.sentence_citations||[])
+  const mapped=claims.length?details('Sentence sources · '+claims.length,claims.map(c=>{
+   const cell=Number.isInteger(c.row)&&Number.isInteger(c.col)&&c.row>=0&&c.col>=0?
+    ' · Row '+(c.row+1)+' · Column '+(c.col+1):''
+   const url='/api/pdf/'+encodeURIComponent(c.policy)+'#page='+Number(c.page)
+   return '<p><a target="_blank" rel="noopener" href="'+url+'">Page '+Number(c.page)+cell+
+    ' ↗</a> · '+esc(c.kind)+' · '+esc(c.id)+'</p><blockquote>'+esc(c.text)+'</blockquote>'
+  }).join('')):''
   const checked=a.checks.reduce((n,c)=>n+c.searched,0)
   const audit=a.coverage&&a.history.length?
    '<div class="agentCheck"><b>Exclusion check</b> · '+(checked?checked.toLocaleString()+' passages checked':'Incomplete')+
     (matches.length?details('Related clauses to review · '+matches.length,matches.map(cite).join('')):
      '<p>I couldn’t verify an applicable exclusion. Check the policy and schedule before relying on this result.</p>')+
     (missed.length?'<p>Unresolved references · '+esc([...new Set(missed)].join(', '))+'</p>':'')+'</div>':''
-  return '<section class="agentEvidence">'+scope+sources+audit+
+  return '<section class="agentEvidence">'+scope+sources+mapped+audit+
    (a.history.length?details('How I checked · '+esc(method[a.route]||a.route)+' · '+(a.ms/1000).toFixed(2)+' s',
     '<p>'+esc(a.tools.join(' → '))+'</p><ol>'+rows+'</ol><small>These scores guide retrieval. They do not estimate coverage. Provisional retry and answer thresholds are '+a.thresholds.map(x=>Number(x).toFixed(2)).join(' and ')+'.</small>'):'')+'</section>'
  }).join('')

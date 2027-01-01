@@ -1,0 +1,130 @@
+{
+  "port": 8194,
+  "target_rps": 5,
+  "users": 3,
+  "traffic": "local quotation mode, repeated prompts",
+  "first_requests": [
+    {
+      "route": "retrieve",
+      "ms": 2827.39
+    },
+    {
+      "route": "hybrid",
+      "ms": 1994.44
+    },
+    {
+      "route": "sql",
+      "ms": 218.6
+    },
+    {
+      "route": "visual",
+      "ms": 6564.03
+    }
+  ],
+  "warm": {
+    "retrieve": {
+      "n": 100,
+      "errors": 0,
+      "actions": {
+        "retrieved": 100
+      },
+      "p50_ms": 25.46,
+      "p95_ms": 28.03,
+      "p99_ms": 36.01,
+      "target_ms": 100,
+      "seconds": 19.83,
+      "rps": 5.04,
+      "routes": {
+        "retrieve": {
+          "n": 100,
+          "errors": 0,
+          "actions": {
+            "retrieved": 100
+          },
+          "p50_ms": 25.46,
+          "p95_ms": 28.03,
+          "p99_ms": 36.01,
+          "target_ms": 100
+        }
+      }
+    },
+    "ask": {
+      "n": 100,
+      "errors": 0,
+      "actions": {
+        "answer": 100
+      },
+      "p50_ms": 33.48,
+      "p95_ms": 57.99,
+      "p99_ms": 60.41,
+      "target_ms": 2000,
+      "seconds": 19.87,
+      "rps": 5.03,
+      "routes": {
+        "hybrid": {
+          "n": 100,
+          "errors": 0,
+          "actions": {
+            "answer": 100
+          },
+          "p50_ms": 33.48,
+          "p95_ms": 57.99,
+          "p99_ms": 60.41,
+          "target_ms": 2000
+        }
+      }
+    },
+    "mixed": {
+      "n": 39,
+      "errors": 0,
+      "actions": {
+        "answer": 36,
+        "abstain": 3
+      },
+      "p50_ms": 33.46,
+      "p95_ms": 1421.8,
+      "p99_ms": 1712.02,
+      "target_ms": 2000,
+      "seconds": 8.93,
+      "rps": 4.37,
+      "routes": {
+        "hybrid": {
+          "n": 33,
+          "errors": 0,
+          "actions": {
+            "answer": 30,
+            "abstain": 3
+          },
+          "p50_ms": 32.07,
+          "p95_ms": 342.88,
+          "p99_ms": 527.09,
+          "target_ms": 2000
+        },
+        "sql": {
+          "n": 3,
+          "errors": 0,
+          "actions": {
+            "answer": 3
+          },
+          "p50_ms": 237.84,
+          "p95_ms": 302.86,
+          "p99_ms": 302.86,
+          "target_ms": 2000
+        },
+        "visual": {
+          "n": 3,
+          "errors": 0,
+          "actions": {
+            "answer": 3
+          },
+          "p50_ms": 1421.8,
+          "p95_ms": 1712.02,
+          "p99_ms": 1712.02,
+          "target_ms": 2000
+        }
+      }
+    }
+  },
+  "external_usd": 0,
+  "generation_tokens": 0
+}

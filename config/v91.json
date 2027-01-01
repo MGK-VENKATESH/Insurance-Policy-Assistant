@@ -1,0 +1,14 @@
+{
+  "version": "9.1.0",
+  "baseline": "06a3e4151f5046dca5921bdfe1b25f913ebcff63",
+  "snapshot": "4cf379a7671f",
+  "public": false,
+  "roles": {
+    "reader": ["189d691d73a98d"],
+    "research": ["06ce9d2853da81", "46915f85ad9db8"]
+  },
+  "deadline": 45,
+  "per_minute": 360,
+  "target_rps": 5,
+  "alpha": 0.05
+}

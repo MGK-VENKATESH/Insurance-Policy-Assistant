@@ -14,7 +14,7 @@ from langchain_core.tracers.context import register_configure_hook
 
 CFG=json.loads(Path("config/v82.json").read_text())
 ROOT=Path(".runtime/v82")
-RELEASE=json.loads(Path("config/v9.json").read_text())
+RELEASE=json.loads(Path("config/v91.json").read_text())
 CURRENT=ContextVar("pl82_request",default=None)
 PROBE=ContextVar("pl82_probe",default=None)  # Set only by the offline driver, never a request header.
 ROUTES={"hybrid","duration","visual","aggregate","sql","personal","clarify","refuse",

@@ -1,3 +1,30 @@
+# PolicyLens V9.1
+
+The trusted local dashboard and the restricted study API use the same corrective graph. The dashboard retains review and experiment routes. The gateway can reach only the separate study process. See the [access matrix](v9.1/README.md) and [decisions](v9.1/ADR.md).
+
+```mermaid
+flowchart TD
+    UI[Local dashboard] --> Smart[Automatic assistant]
+    Study[Local test client] --> Proxy[Loopback container gateway]
+    Proxy --> ACL[Bearer role and edition gate]
+    ACL --> Process[Dedicated role process]
+    Process --> Query[Hybrid retrieval only]
+    Process --> Smart
+    Smart --> Graph[Bounded corrective graph]
+    Graph --> Text[Hybrid search]
+    Graph --> Metal[Mac Metal visual search]
+    Graph --> SQL[Read-only table calculation]
+    Text --> Check[Coverage and restriction check]
+    Metal --> Check
+    SQL --> Check
+    Check --> Grade[Grade and verify citations]
+    Grade --> Final[Answer or abstain]
+    Final --> Filter[Role response filter]
+    Final --> UI
+    Query --> Filter
+    Filter --> Study
+```
+
 # V5 additions
 
 The V5 retrieval contract accepts an explicit edition, language, effective date, version, role and top-k. It returns verified intervals, score, page, optional PDF coordinates, local ACL label and separately identified restriction candidates. PDF coordinates may be null where no exact match is found. The reader and researcher roles share the same single-user local library. User PDF IDs are outside this endpoint.
