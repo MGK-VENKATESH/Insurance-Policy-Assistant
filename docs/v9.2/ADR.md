@@ -47,3 +47,9 @@ See the [original decision register](../adr/decisions.md) and [V9.1 decisions](.
 ## Acceptance policy
 
 The handbook requires strict p99 limits at a declared load. Warm repeated prompts can benefit from a high hit rate. The more varied dashboard probe series and the first visual request are reported separately. Never extrapolate private performance to a live deployment. The 30-case regressions keep their original expectations, including the source mismatch in T13-08. The higher first repeated p99 compared with V9.1 warrants another isolated run before release. No threshold, grading rule or branch protection was relaxed.
+
+## Regression timing incident on the 8 GB Mac
+
+The first commit check on `3943c47` returned 29/30 twice with NDCG@10 of 0.846167 on 18 ranked cases. The first sweep took 22,299.46 ms p99, exceeding the unchanged 7,258.66 ms comparison limit. The second measured 5,426.76 ms. The service still held a 2.1 GB Qwen model on the GPU during the first sweep after the integration suite. The idle model was unloaded at the transition into the second sweep. Memory contention is plausible, although startup costs and filesystem caches can also contribute.
+
+**Decision** · Preserve the failed measurement and block its attestation. On the next isolated attempt use a short keep-alive for the temporary integration-test model service. The quotation-only regression has no dependency on a loaded Qwen model. Keep the visual model, both fresh sweeps, fixed questions, acceptance threshold and deadline unchanged. This setup cannot establish performance when both models must stay resident. Record the second attempt independently under its own Git revision.

@@ -85,3 +85,7 @@ Run `bash ops/v92.sh private` only on the clean reviewed commit with local integ
 ## Recovery
 
 Stop the temporary launchers. Check the active snapshot, model and catalog checksums, key permissions and worker logs before trying again. For rollback provision a separate development checkout at `0869311525272ee70deea37b45151d1594f6c4f5` with an independent copy of its V9.1 runtime and follow its own verification guide. Never reset this checkout or use the frozen CO3 submission. No schema migration is needed.
+
+### Repeating the private gate on a memory-limited Mac
+
+The integration tests use Qwen before the visual replay. Follow the [timing incident decision](ADR.md) and use an isolated local model server for the test suite. If port 11434 is free, run `OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 OLLAMA_KEEP_ALIVE=5s ollama serve` in a separate terminal. If that port is occupied, first arrange an isolated test window. Leave unrelated services alone. Use a disposable development Neo4j copy on 17687. Run `bash ops/v92.sh private` in the checkout. Afterward stop only the temporary processes you started. Retain the first attempt for comparison before repeating a check on the same revision. Inspect both timing results under `.runtime/v92/ci/$(git rev-parse HEAD)/repeat.json` and verify the command exit status.
