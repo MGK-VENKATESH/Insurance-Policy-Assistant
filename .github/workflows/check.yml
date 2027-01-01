@@ -1,4 +1,4 @@
-name: PolicyLens V9.1 regression
+name: PolicyLens V9.2 regression
 on: [push, pull_request]
 permissions:
   contents: read
@@ -11,8 +11,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m compileall -q agent retrieval ingest eval app.py
-      - run: bash -n ops/v91.sh && bash -n ops/v91_stage.sh && bash -n ops/v91_preview.sh
-      - run: python3 ops/v91_public.py
+      - run: bash -n ops/v92.sh && bash -n ops/v92_stage.sh && bash -n ops/v92_preview.sh
+      - run: python3 ops/v92_public.py
       - run: node --check web/app.js
       - run: node --check web/chat.js
       - run: node --check web/studio.js
@@ -45,5 +45,5 @@ jobs:
             jq -e --arg name "$VALIDATOR" --arg sha "$HEAD_SHA" '
               [ .[] | select(.context == "policylens/private-30") ][0] |
               .state == "success" and .creator.login == $name and
-              (.description == ("V9.1 private " + $sha))
-            ' || { echo "::error::Private review missing or failed. Follow docs/v9.1/README.md and rerun this job."; exit 1; }
+              (.description == ("V9.2 private " + $sha))
+            ' || { echo "::error::Private review missing or failed. Follow docs/v9.2/README.md and rerun this job."; exit 1; }

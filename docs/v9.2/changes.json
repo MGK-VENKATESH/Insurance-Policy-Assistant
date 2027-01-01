@@ -1,0 +1,46 @@
+{
+  "run": "4dcb0a788811f5dc7df8446fb17f3e956cf6c55c950bd1e0c08f3d8c92d4b50b",
+  "n": 220,
+  "wins": {
+    "all_sources": 18,
+    "expected_action": 12,
+    "exact_cell": 16,
+    "page_recall5": 6
+  },
+  "losses": {},
+  "cell_misses": {
+    "multi-level header, verify subcolumn": 4,
+    "unresolved row or repeated heading": 1
+  },
+  "probes": {
+    "wins": [
+      "PL82-03",
+      "PL82-04",
+      "PL82-06",
+      "PL82-08",
+      "PL82-21",
+      "PL82-27"
+    ],
+    "losses": [],
+    "remaining": [
+      "PL82-40",
+      "PL82-41",
+      "PL82-42",
+      "PL82-43",
+      "PL82-44",
+      "PL82-45",
+      "PL82-46",
+      "PL82-47",
+      "PL82-48",
+      "PL82-49",
+      "PL82-50"
+    ]
+  },
+  "regression": {
+    "wins": [],
+    "losses": [],
+    "remaining": [
+      "T13-08"
+    ]
+  }
+}

@@ -199,7 +199,7 @@ async function research(i){
  if(i===7)app.insertAdjacentHTML('afterbegin',evaluation81(s.v81)+agentReport(s.v8))
  if(i===8)app.insertAdjacentHTML('afterbegin',benchmark65(s.load65,s.quality65)+retrievalTiming(s.load64,s.wide64,s.library_prepared))
  if([7,8,10].includes(i))monitorPanel(i)
- if(i===7){correctionPanel();releasePanel91()}
+ if(i===7){correctionPanel();releasePanel91();releasePanel92()}
 }
 
 const methodNames={bm25:'Sparse · BM25',dense:'Dense · vectors',hybrid:'Hybrid · RRF'}
@@ -382,4 +382,64 @@ async function releasePanel91(){
    ' · Comparison questions prepared · '+esc(data.comparison.n??'Pending')+'</p>'+
    '<p>Source locations are checked automatically. Claim support, exclusion completeness, T13-08 and the blinded comparison await review.</p>'
  }catch{panel.textContent='V9.1 evidence unavailable. Run the private development replay.'}
+}
+
+async function releasePanel92(){
+ app.insertAdjacentHTML('afterbegin',card('V9.2 · Evidence quality & response time',
+  '<section id="release92" aria-live="polite">Checking local results…</section>'))
+ const panel=$('#release92')
+ try{
+  const data=await api('release92')
+  if(!panel.isConnected)return
+  if(!data.available)throw Error()
+  const d=data.development, a=d.audit, old=data.previous.development, w=data.load.warm
+  const count=s=>Math.round(s.mean*s.n)+' / '+s.n
+  const score=x=>({
+   'Expected action':count(x.open.expected_action),
+   'All draft sources':count(x.open.all_sources),
+   'False abstentions':count(x.open.false_abstention),
+   'Final text NDCG@10':x.ndcg10.final_ranking.toFixed(4),
+   'Visual page hits':count(x.open.page_recall5),
+   'Exact table cells':count(x.open.exact_cell),
+   'Original visual set · cells':x.visual.cell_hits+' / '+x.visual.tables,
+   'Original visual set · pages':x.visual.page_hits+' / '+x.visual.n
+  })
+  const prev=score(old)
+  const rows=Object.entries(score(d)).map(([measure,current])=>({measure,previous:prev[measure],current}))
+  const timing=(route,s,prior)=>({route,requests:s.n,previous_ms:prior?.p99_ms??'—',
+   p99_ms:s.p99_ms,rate:s.rps??'—',errors:s.errors,
+   status:s.errors?'Errors':s.p99_ms>=s.target_ms?'Missed latency':
+     (s.rps??Infinity)<data.load.target_rps?'Missed rate':s.rps?'Met':'Route only'})
+  const times=w?Object.entries(w).map(([k,s])=>timing(k==='mixed'?'Mixed traffic':k,s,data.previous.load.warm[k])):[]
+  if(w)for(const [k,s] of Object.entries(w.mixed.routes))times.push(timing('Mixed · '+k,s,data.previous.load.warm.mixed.routes[k]))
+  const trials=data.trials.worker===data.load.worker?(data.trials.trials||[]):[]
+  const p=data.probes.overall
+  const cold=data.load.first_requests||[]
+  const initial=cold.map(r=>({route:r.route,ms:r.ms,
+    status:r.ms<(r.route==='retrieve'?100:2000)?'Within time target':'Missed time target'}))
+  const paired=data.retrieval.metrics?Object.entries(data.retrieval.metrics).map(([metric,m])=>({
+   metric,baseline:m.tagged,candidate:m.candidate,delta:m.delta.mean
+  })):[]
+  trials.forEach((s,i)=>times.push(timing('Trial '+(i+1),s)))
+  const counts={'Draft regressions':data.regression.current.passed+' / 30','Citations located':a.located+' / '+a.records,
+    'Exclusion searches':a.searched+' / '+a.coverage,'Operational probes':data.probes.overall?.passed!=null?data.probes.overall.passed+' / 60':'Pending'}
+  panel.innerHTML='<span class="tag">Private tests · provisional labels</span><div class="summary">'+
+    Object.entries(counts).map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>'+
+    '<h3>V9.1 compared with V9.2</h3>'+table(rows,['measure','previous','current'])+
+    '<h3>Response times · p99 in milliseconds</h3><p>Target of 5 requests/s. Retrieval must finish below 100 ms and answers below 2,000 ms.</p>'+
+    (times.length?table(times,['route','requests','previous_ms','p99_ms','rate','errors','status']):'<p>Load test pending.</p>')+
+    '<h3>First requests after startup</h3>'+table(initial,['route','ms','status'])+
+    (p?'<p>Dashboard probes · '+esc(p.p99)+' ms p99 · '+(p.p99<2000?'Within time target':'Missed time target')+'</p>':'')+
+    (paired.length?'<h3>Retrieval comparison · '+Number(data.retrieval.n)+' provisional queries</h3>'+
+      table(paired,['metric','baseline','candidate','delta']):'')+
+    '<p>'+trials.length+' / 3 extended trials recorded. Repeated prompts benefit from the local cache.</p>'+
+    '<p>Pending review · T13-08, claim support, complete exclusion recall, judge agreement and external comparison. No publication approved.</p>'
+  // Repeat the column names inside wide tables when a phone shows one record at a time.
+  for(const grid of panel.querySelectorAll('table')){
+   const headers=Array.from(grid.rows[0].cells,cell=>cell.textContent)
+   if(headers.length<=3)continue
+   grid.classList.add('wide')
+   for(const cell of grid.querySelectorAll('td'))cell.dataset.label=headers[cell.cellIndex]
+  }
+ }catch{panel.textContent='Results unavailable. Check the release files and run identifiers.'}
 }

@@ -1,8 +1,33 @@
-# PolicyLens V9.1 | Active development workspace
+# PolicyLens V9.2 | Active development workspace
 
-[Operator guide](docs/v9.1/README.md) · [Release evidence](docs/v9.1/REPORT.md) · [Paired comparison](docs/v9.1/PROTOCOL.md) · [Deployment decisions](docs/v9.1/ADR.md)
+[Operator guide](docs/v9.2/README.md) · [Release evidence](docs/v9.2/REPORT.md) · [Paired comparison](docs/v9.2/PROTOCOL.md) · [Deployment decisions](docs/v9.2/ADR.md)
 
-Run the existing dashboard with `bash ops/v8_serve.sh`. The optional private study API starts separately with `bash ops/v91_stage.sh serve`. Keep both on loopback. No external processing or public access is enabled.
+Run the existing dashboard with `bash ops/v8_serve.sh`. The optional private study API starts separately with `bash ops/v92_stage.sh serve`. Keep both on loopback. No external processing or public access is enabled.
+
+Use **Research & Experiments → Evaluation & Quality** to compare V9.1 and V9.2. The active dashboard keeps room-rent calculations in Automatic mode. The separate CO3 submission remains frozen. No reviewer decisions were made for this release.
+
+<!-- measured-v92 -->
+## V9.2 measured results
+
+| Open development check | Result |
+| --- | --- |
+| Draft regressions | 29/30 |
+| Expected actions | 186/220 |
+| Citation locations | 1122/1122 |
+| Restriction searches on flagged retrieval turns | 128/128 |
+| Operational probes | 49/60 |
+| Fixed 90 text cases, last attempt / retained NDCG@10 | 0.7981 / 0.8246 |
+| Warm retrieval p99 | 30.89 ms at 5.04 requests/s |
+| Mixed assistant p99 | 367.38 ms at 5.04 requests/s |
+| Extended trials | 3/3 within latency and rate targets, 4500 requests |
+| First visual request after startup | 8097.7 ms |
+| Operational probe p99 | 3294.65 ms |
+| Exact cells in open visual questions | 39/44 |
+
+These private study workloads reuse prompts and cached evidence. The first visual request and the more diverse dashboard probes exceeded two seconds. Independent claim and exclusion judgments remain pending.
+<!-- end-measured-v92 -->
+
+### Previous release
 
 <!-- measured-v91 -->
 ## V9.1 measured results

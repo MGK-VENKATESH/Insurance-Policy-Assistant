@@ -1,0 +1,175 @@
+{
+  "run": "4dcb0a788811f5dc7df8446fb17f3e956cf6c55c950bd1e0c08f3d8c92d4b50b",
+  "pairs": {
+    "Form field": {
+      "n": 4,
+      "text": 0,
+      "automatic": 3,
+      "difference": 0.75,
+      "interval": [
+        0.25,
+        1.0
+      ],
+      "wins": [
+        "V7-33",
+        "V7-34",
+        "V7-35"
+      ],
+      "losses": []
+    },
+    "Paragraph": {
+      "n": 2,
+      "text": 2,
+      "automatic": 2,
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": [],
+      "losses": []
+    },
+    "Photograph": {
+      "n": 1,
+      "text": 0,
+      "automatic": 0,
+      "difference": 0.0,
+      "interval": null,
+      "wins": [],
+      "losses": []
+    },
+    "Scan": {
+      "n": 1,
+      "text": 0,
+      "automatic": 1,
+      "difference": 1.0,
+      "interval": null,
+      "wins": [
+        "V7-37"
+      ],
+      "losses": []
+    },
+    "Table cell": {
+      "n": 32,
+      "text": 4,
+      "automatic": 31,
+      "difference": 0.8438,
+      "interval": [
+        0.7188,
+        0.9688
+      ],
+      "wins": [
+        "V7-01",
+        "V7-02",
+        "V7-05",
+        "V7-07",
+        "V7-08",
+        "V7-09",
+        "V7-10",
+        "V7-11",
+        "V7-12",
+        "V7-13",
+        "V7-14",
+        "V7-15",
+        "V7-16",
+        "V7-19",
+        "V7-20",
+        "V7-21",
+        "V7-22",
+        "V7-23",
+        "V7-24",
+        "V7-25",
+        "V7-26",
+        "V7-27",
+        "V7-28",
+        "V7-29",
+        "V7-30",
+        "V7-31",
+        "V7-32"
+      ],
+      "losses": []
+    },
+    "Overall": {
+      "n": 40,
+      "text": 6,
+      "automatic": 37,
+      "difference": 0.775,
+      "interval": [
+        0.65,
+        0.9
+      ],
+      "wins": [
+        "V7-01",
+        "V7-02",
+        "V7-05",
+        "V7-07",
+        "V7-08",
+        "V7-09",
+        "V7-10",
+        "V7-11",
+        "V7-12",
+        "V7-13",
+        "V7-14",
+        "V7-15",
+        "V7-16",
+        "V7-19",
+        "V7-20",
+        "V7-21",
+        "V7-22",
+        "V7-23",
+        "V7-24",
+        "V7-25",
+        "V7-26",
+        "V7-27",
+        "V7-28",
+        "V7-29",
+        "V7-30",
+        "V7-31",
+        "V7-32",
+        "V7-33",
+        "V7-34",
+        "V7-35",
+        "V7-37"
+      ],
+      "losses": []
+    }
+  },
+  "storage_bytes": {
+    "images": 1303732487,
+    "colpali-v13-metal": 772823924,
+    "visual.sqlite": 165863424
+  },
+  "totals": {
+    "text": {
+      "median_ms": 74.07,
+      "p99_ms": 1364.25,
+      "statuses": {
+        "abstain": 32,
+        "answer": 8
+      },
+      "image_tokens": 0,
+      "tokens_unknown": 0,
+      "paid_api_usd": 0,
+      "visual_calls": 0,
+      "page_hits": 0,
+      "cell_hits": 0,
+      "retries": 33
+    },
+    "automatic": {
+      "median_ms": 1471.74,
+      "p99_ms": 2733.4,
+      "statuses": {
+        "answer": 39,
+        "abstain": 1
+      },
+      "image_tokens": 4480,
+      "tokens_unknown": 0,
+      "paid_api_usd": 0,
+      "visual_calls": 36,
+      "page_hits": 36,
+      "cell_hits": 30,
+      "retries": 3
+    }
+  },
+  "charts": null
+}

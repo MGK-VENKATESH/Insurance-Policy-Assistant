@@ -68,6 +68,19 @@ def grounded(s,a):
         source=s["payload"]["citation"]
         if any(source.get(k)!=r.get(k) for k in ("id","page","row","col","policy")):
             raise ValueError("Changed visual coordinate")
+        if s["settings"].get("_v92"):
+            with t.connect() as db:
+                hit=t.visual7.locate(db,r["id"],r.get("row") if r.get("row") is not None else -1,
+                                    r.get("col") if r.get("col") is not None else -1)
+                if any(hit.get(k)!=source.get(k) for k in ("box","body","header","unit","policy","page")):
+                    raise ValueError("Changed region, header or unit")
+                t.visual7.check_image(db,r["policy"],r["page"])
+            if s["path"]=="visual" and not s["payload"].get("location_only"):
+                message=s["payload"]["message"]
+                if "“"+r["text"]+"”" not in message:
+                    verified=t.daily(s["scope"],s["request"])
+                    if verified["message"].partition(" See page")[0]!=message.partition(" See page")[0]:
+                        raise ValueError("Unverified transcription")
         if s["path"]=="sql":
             # Recompute from the typed, read-only cell operation before display.
             verified=t.daily(s["scope"],s["request"])
@@ -120,6 +133,10 @@ def grounded(s,a):
             related.append(r)
             if release:
                 ids.add(r["id"])
+        if s["settings"].get("_v92"):
+            # Keep exceptions alongside conditions without removing any candidate.
+            from agent.evidence92 import EXCEPTION
+            related.sort(key=lambda r:(not bool(EXCEPTION.search(r["text"])),r["page"]))
         if related:
             a["message"]+="\n\nRelated restrictions to check (applicability depends on the schedule)"
             for r in (related if release else related[:3]):

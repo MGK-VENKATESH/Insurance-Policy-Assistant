@@ -18,10 +18,10 @@ lost=Counter()
 
 
 def path():
-    current=Path(".runtime/v91")
+    current=Path(".runtime/v92")
     p=Path(os.getenv("POLICY_OBS_DB",current/"live.sqlite"))
     if not any(p.resolve().is_relative_to(folder.absolute()) and folder.resolve()==folder.absolute()
-               for folder in (ROOT,current,Path(".runtime/v9"))):
+               for folder in (ROOT,current,Path(".runtime/v91"),Path(".runtime/v9"))):
         raise ValueError("Use a development-local observability database")
     return p
 

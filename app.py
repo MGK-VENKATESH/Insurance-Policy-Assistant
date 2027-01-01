@@ -12,7 +12,7 @@ from datetime import datetime
 from contextlib import closing
 import hashlib
 import os,sqlite3,socket,csv,threading
-app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v91.json').read_text())['version'])
+app=FastAPI(title='PolicyLens · T13',version=json.loads(Path('config/v92.json').read_text())['version'])
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 V=Path('eval/v2')
 R=V/'reports'
@@ -132,7 +132,7 @@ observe82.install_tools()
 
 
 def automatic_settings():
-    return dict(settings(),_v91=True,_corrective=os.getenv("POLICY_CORRECTIVE","1")!="0")
+    return dict(settings(),_v91=True,_v92=True,_corrective=os.getenv("POLICY_CORRECTIVE","1")!="0")
 app.add_middleware(observe82.Observe)
 
 @app.get('/api/release91')
@@ -143,6 +143,21 @@ def release91():
     if not run or data["regression"].get("run")!=run:
         return {"available":False}
     return dict(available=True,**data)
+
+
+@app.get('/api/release92')
+def release92():
+    folder=Path("docs/v9.2")
+    # Allow-list aggregates only. Private review packets and questions never enter this response.
+    data={name:artifact(folder/(name+".json"),{}) for name in (
+        "regression","development","load","trials","security","comparison","probes","retrieval")}
+    run=data["development"].get("run")
+    if not run or any(data[k] and data[k].get("run")!=run for k in ("regression","comparison","probes","retrieval")):
+        return {"available":False}
+    prior=release91()
+    if not prior["available"]:
+        return {"available":False}
+    return dict(available=True,previous=prior,**data)
 
 
 @app.get('/api/correction')

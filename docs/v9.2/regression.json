@@ -1,0 +1,23 @@
+{
+  "run": "4dcb0a788811f5dc7df8446fb17f3e956cf6c55c950bd1e0c08f3d8c92d4b50b",
+  "current": {
+    "n": 30,
+    "passed": 29,
+    "failures": {
+      "T13-08": "source alignment"
+    },
+    "ranked": 18,
+    "ndcg10": 0.8461673061033989,
+    "p99_ms": 5878.37
+  },
+  "previous": {
+    "n": 30,
+    "passed": 29,
+    "failures": {
+      "T13-08": "source alignment"
+    },
+    "ranked": 18,
+    "ndcg10": 0.8461673061033989,
+    "p99_ms": 5693.38
+  }
+}

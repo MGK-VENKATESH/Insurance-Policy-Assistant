@@ -55,6 +55,14 @@ function sources(d){
  const r=byId(d.policy)
  return details('Sources & restrictions · '+d.citations.length,'<small>'+esc(r.insurer)+' · '+esc(r.uin||'UIN unavailable')+' · '+esc(r.version||'Version unavailable')+'</small>'+d.citations.map((u,i)=>'<p class="tag">['+(i+1)+'] '+(!d.support?.includes(u.id)?'Check applicability · '+esc(u.tags.join(' / ')):'Answer source')+'</p>'+cite(u)).join('')+details('All restriction candidates',Object.entries(d.restrictions).map(([tag,ids])=>'<p>'+esc(tag)+' · '+ids.length+'</p>'+ids.map(id=>'<a href="/api/pdf/'+d.policy+'#page='+id.split(':')[1]+'" target="_blank">'+esc(id)+'</a> ').join('')).join('')))
 }
+function wording92(text){
+ const split='Related restrictions to check (applicability depends on the schedule)'
+ const at=text.indexOf('\n\n'+split)
+ if(at<0)return '<p>'+esc(text)+'</p>'
+ const body=text.slice(at+2+split.length).trim()
+ return '<p>'+esc(text.slice(0,at))+'</p><p>Check the schedule, exceptions and linked clauses before relying on this wording.</p>'+
+  details(split,'<p style="white-space:pre-line">'+esc(body)+'</p>')
+}
 function answerHTML(run){
  if(run.documents?.[0]?.pdf){
   const d=run.documents[0],url='/api/uploads/'+d.pdf.id
@@ -63,7 +71,7 @@ function answerHTML(run){
  if(run.error)return '<p role="alert">'+esc(run.error)+'</p>'
  let a=run.documents
  const head=d=>policyLink(d.policy)+'<br><small>'+esc(byId(d.policy).version||byId(d.policy).uin||'Edition on file')+'</small>'
- if(a.length===1)return '<h3>'+head(a[0])+'</h3><p>'+esc(a[0].response)+'</p>'+sources(a[0])
+ if(a.length===1)return '<h3>'+head(a[0])+'</h3>'+wording92(a[0].response)+sources(a[0])
  return '<div class="scroll"><table class="compareAnswer"><tr>'+a.map(d=>'<th>'+head(d)+'</th>').join('')+'</tr><tr>'+a.map(d=>'<td>'+esc(d.response)+'</td>').join('')+'</tr></table></div>'+a.map(d=>d.primary?'<small>'+esc(edition(byId(d.policy)))+'</small>'+sources(d):'').join('')
 }
 function roomEvidence(item){
@@ -114,6 +122,11 @@ function agentEvidence(context){
  if(!context.agent)return ''
  return context.agent.map(a=>{
   const matches=a.checks.flatMap(c=>c.exclusions||[])
+  const groups=a.history.flatMap(h=>h.restriction_groups||[])
+  const byIdRef=new Map(matches.map(r=>[r.id,r]))
+  const grouped=groups.filter(g=>byIdRef.has(g.ids[0])).map(g=>
+   '<h4>'+esc(g.kind)+' · '+esc(g.clause)+'</h4>'+cite(byIdRef.get(g.ids[0]))+
+   (g.ids.length>1?details('Other locations · '+(g.ids.length-1),g.ids.slice(1).map(id=>byIdRef.get(id)).filter(Boolean).map(cite).join('')):''))
   const missed=a.checks.flatMap(c=>c.unresolved||[])
   const method={hybrid:'Hybrid text search',visual:'Visual search',sql:'Table calculation',duration:'Duration calculation',aggregate:'Cross-policy search'}
   const scope=a.screen.length?details('Editions checked · '+a.screen.length,
@@ -139,7 +152,8 @@ function agentEvidence(context){
   const checked=a.checks.reduce((n,c)=>n+c.searched,0)
   const audit=a.coverage&&a.history.length?
    '<div class="agentCheck"><b>Exclusion check</b> · '+(checked?checked.toLocaleString()+' passages checked':'Incomplete')+
-    (matches.length?details('Related clauses to review · '+matches.length,matches.map(cite).join('')):
+    (matches.length?(grouped.length?grouped[0]+(grouped.length>1?details('Other clause groups · '+(grouped.length-1),grouped.slice(1).join('')):''):
+      details('Related clauses to review · '+matches.length,matches.map(cite).join(''))):
      '<p>I couldn’t verify an applicable exclusion. Check the policy and schedule before relying on this result.</p>')+
     (missed.length?'<p>Unresolved references · '+esc([...new Set(missed)].join(', '))+'</p>':'')+'</div>':''
   return '<section class="agentEvidence">'+scope+sources+mapped+audit+

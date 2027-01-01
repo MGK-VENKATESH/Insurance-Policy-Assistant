@@ -1,0 +1,10 @@
+{
+  "denied": 20,
+  "roles": 2,
+  "protected_paths": 9,
+  "controls": 2,
+  "aggregate_roles_checked": 2,
+  "blocked_canaries": 3,
+  "foreign_payloads": 0,
+  "port": 8194
+}

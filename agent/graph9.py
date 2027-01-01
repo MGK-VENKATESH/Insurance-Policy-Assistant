@@ -9,6 +9,7 @@ from langgraph.graph import StateGraph, START, END
 from langsmith import tracing_context
 from agent import graph8 as old, tools8 as t, recovery9 as recovery, verify9
 from retrieval.clauses import parts
+from agent import evidence92
 
 CONFIG=json.loads(Path("config/v9.json").read_text())
 if (CONFIG["lower"],CONFIG["upper"],CONFIG["snapshot"])!=(old.LOW,old.HIGH,t.live.snap):
@@ -64,6 +65,11 @@ def retrieve(s):
         else:
             # Retry is controlled here. V8's own term-stripping rewrite is disabled.
             out.update(old.retrieve(dict(s,retry=0)))
+            if s["settings"].get("_v92"):
+                if s["path"]=="hybrid" and s["route"]=="hybrid":
+                    evidence92.anchor(s,out)
+                if s["path"]=="visual":
+                    evidence92.visual(s,out)
     except PermissionError:
         raise
     except old.ERRORS as exc:
@@ -87,6 +93,9 @@ def follow_up(s,linked,complete):
         return None
     if route=="duration" and not complete and s["mode"]=="initial":
         return ("duration","duration_rule",q)
+    if s["settings"].get("_v92") and (s["payload"].get("anchor") or
+            s["path"]=="visual" and evidence92.axes(q)):
+        return None
     if route=="hybrid" and s["path"]=="hybrid":
         # A cross-reference is a dependency on the first result, not another blind search.
         if s["mode"]!="linked" and s["evidence"] and not recovery.term(q) and (
@@ -118,6 +127,10 @@ def grade(s):
     blocked=(s["route"]=="aggregate" or bool(t.DIRECT.search(q)) or
              s["coverage"] and not s["checks"] or s["payload"].get("reader")=="Unverified table layout"
              or s["path"]=="hybrid" and s["route"]!="hybrid")
+    if (s["settings"].get("_v92") and s["route"]==s["path"]=="visual"
+        and evidence92.axes(q) and evidence and not s["error"] and s["checks"]
+        and s["payload"].get("status")=="answer" and "unique row and header" in s["payload"]["method"]):
+        blocked,score,reason=False,1.0,"Exact table quotation only"
     if s["path"] in ("hybrid","duration") and recovery.conflict(evidence):
         blocked=True
         reason="Conflicting time rules"
@@ -139,6 +152,8 @@ def grade(s):
                     word in r["text"].lower() for r in evidence):
                 score=min(score,.49)
                 reason="Missing requested condition"
+    if not blocked and s["settings"].get("_v92") and s["payload"].get("anchor") and evidence:
+        score,reason=1.0,s["payload"]["anchor"]
     grade_name="blocked" if blocked else "incorrect" if score<old.LOW else "ambiguous" if score<old.HIGH else "correct"
     complete=grade_name=="correct" and bool(evidence) and not s["error"]
     linked=[]
@@ -191,6 +206,12 @@ def finish(s):
         a["message"]="I found conflicting durations. Check the applicable clause and any endorsements."
     elif a["status"]=="abstain" and s["route"]=="duration":
         a["message"]="I need a single verified time rule and its conditions. Check the payment frequency, elapsed period and any changes in the schedule."
+    if s["settings"].get("_v92"):
+        evidence92.clarify(s,a)
+        if s.get("checks") and a["status"] in ("answer","abstain"):
+            a["restriction_groups"]=evidence92.groups(s,a)
+            if a["history"]:
+                a["history"][-1]["restriction_groups"]=a["restriction_groups"]
     history=a["history"]
     if s["settings"].get("_v91"):
         rounds=s.get("rank_rounds",[])
